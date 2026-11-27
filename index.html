@@ -17,14 +17,16 @@
 --text:#201b16;--muted:#655d52;--line:rgba(55,42,27,.17);
 --accent:#966638;--accent2:#c59b65;--nav:rgba(246,239,226,.94);
 --card:rgba(255,252,246,.82);--shadow:0 25px 70px rgba(57,39,19,.13);
---input:#fffaf1
+--input:#fffaf1;
+--neon:rgba(197,155,101,.9);
 }
 html[data-theme="night"]{
 --bg:#111310;--surface:#191b17;--surface2:#25271f;
 --text:#f5eee2;--muted:#c0b7a9;--line:rgba(239,222,195,.17);
 --accent:#d5a76b;--accent2:#edc58c;--nav:rgba(17,19,16,.95);
 --card:rgba(255,255,255,.055);--shadow:0 25px 70px rgba(0,0,0,.38);
---input:#20221d
+--input:#20221d;
+--neon:rgba(237,197,140,.95);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -40,12 +42,110 @@ section{position:relative}
 .title{font:600 clamp(38px,5vw,67px)/1.08 'Playfair Display',serif;letter-spacing:-1.6px}
 .copy{font-size:14px;line-height:1.9;color:var(--muted)}
 .gold{color:var(--accent)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--accent);color:#fff;padding:17px 24px;border:1px solid var(--accent);font-size:10px;font-weight:800;letter-spacing:1px;transition:.3s}
-.btn:hover{background:transparent;color:var(--text);transform:translateY(-3px)}
-.btn-outline{display:inline-flex;align-items:center;gap:12px;padding:16px 22px;border:1px solid var(--line);font-size:10px;font-weight:800;letter-spacing:.7px;transition:.3s}
-.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
-#animationLayer{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:0;pointer-events:none}
-.site{position:relative;z-index:1}
+
+/* BUTTON FOUNDATION */
+.btn,.btn-outline,.nav-cta,.theme-toggle,.menu-btn,.footer-socials a,.whatsapp-float{
+position:relative;
+isolation:isolate;
+transform-style:preserve-3d;
+will-change:transform;
+-webkit-tap-highlight-color:transparent;
+}
+.btn,.btn-outline,.nav-cta{
+display:inline-flex;align-items:center;justify-content:center;gap:14px;
+font-size:10px;font-weight:800;letter-spacing:1px;
+transition:color .35s,background .35s,border-color .35s,box-shadow .35s;
+}
+.btn{
+background:var(--accent);color:#fff;padding:17px 24px;
+border:1px solid var(--accent);
+box-shadow:0 5px 0 rgba(68,42,17,.24),0 9px 20px rgba(150,102,56,.13);
+}
+.btn-outline{
+padding:16px 22px;border:1px solid var(--line);
+color:var(--text);background:transparent;
+box-shadow:0 4px 0 rgba(80,60,35,.08);
+}
+.nav-cta{
+background:var(--accent);color:white;padding:14px 17px;
+border:1px solid var(--accent);
+box-shadow:0 4px 0 rgba(68,42,17,.2);
+}
+.btn:hover,.nav-cta:hover{
+color:white;
+box-shadow:0 7px 0 rgba(68,42,17,.22),0 12px 32px rgba(197,155,101,.3);
+}
+.btn-outline:hover{
+color:var(--accent);border-color:var(--accent);
+box-shadow:0 7px 0 rgba(150,102,56,.09),0 10px 28px rgba(197,155,101,.18);
+}
+.btn:active,.btn-outline:active,.nav-cta:active,
+.theme-toggle:active,.menu-btn:active,.footer-socials a:active{
+transform:translateY(4px) scale(.96)!important;
+box-shadow:0 1px 0 rgba(68,42,17,.2)!important;
+}
+
+/* ANIMATED NEON BORDER */
+.btn:before,.btn-outline:before,.nav-cta:before,
+.theme-toggle:before,.menu-btn:before,.footer-socials a:before{
+content:"";position:absolute;inset:-2px;border-radius:inherit;
+background:conic-gradient(from var(--neon-angle,0deg),
+transparent 0deg,transparent 55deg,var(--accent2) 100deg,
+#fff1cf 125deg,var(--accent) 155deg,transparent 210deg,
+transparent 360deg);
+z-index:-2;opacity:.85;
+animation:neonRotate 4s linear infinite;
+}
+.btn:after,.btn-outline:after,.nav-cta:after{
+content:"";position:absolute;inset:1px;z-index:-1;
+background:inherit;pointer-events:none;
+}
+.btn,.nav-cta{overflow:visible}
+.btn:after,.nav-cta:after{background:var(--accent)}
+.btn-outline:after{background:var(--bg)}
+@keyframes neonRotate{
+to{--neon-angle:360deg}
+}
+@property --neon-angle{
+syntax:"<angle>";initial-value:0deg;inherits:false;
+}
+
+/* BUTTON LIGHT REFLECTION */
+.btn,.nav-cta{overflow:hidden}
+.btn .button-shine,.nav-cta .button-shine{
+position:absolute;top:-80%;left:-70%;width:35%;height:260%;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+transform:rotate(25deg);pointer-events:none;
+animation:shinePass 4.5s ease-in-out infinite;
+}
+@keyframes shinePass{
+0%,35%{left:-70%}
+75%,100%{left:150%}
+}
+
+/* ICON AND TEXT MOTION */
+.btn,.btn-outline,.nav-cta,.location-actions a{
+overflow:hidden;
+}
+.btn,.btn-outline,.nav-cta{gap:14px}
+.btn:hover,.btn-outline:hover,.nav-cta:hover{letter-spacing:1.25px}
+.btn,.btn-outline,.nav-cta{background-clip:padding-box}
+.btn:hover{filter:brightness(1.08)}
+.btn-outline:hover{background:rgba(197,155,101,.055)}
+
+/* THEME AND MENU CONTROLS */
+.theme-toggle,.menu-btn{
+width:41px;height:41px;border:1px solid var(--line);
+border-radius:50%;background:var(--card);color:var(--text);font-size:18px;
+transition:background .3s,color .3s;
+}
+.theme-toggle:after,.menu-btn:after,.footer-socials a:after{
+content:"";position:absolute;inset:1px;border-radius:inherit;
+background:var(--card);z-index:-1;
+}
+.theme-toggle:hover,.menu-btn:hover{background:var(--accent);color:white}
+.menu-btn{display:none;border-radius:5px}
+.menu-btn:before{border-radius:5px}
 
 /* HEADER */
 header{position:fixed;top:0;left:0;width:100%;z-index:100;padding:18px 0;background:var(--nav);backdrop-filter:blur(22px);border-bottom:1px solid var(--line);transition:.35s}
@@ -60,10 +160,6 @@ header.scrolled{padding:10px 0}
 .nav-links a{font-size:10px;font-weight:800;letter-spacing:.7px;color:var(--muted);transition:.25s}
 .nav-links a:hover{color:var(--accent)}
 .nav-actions{display:flex;align-items:center;gap:10px}
-.theme-toggle,.menu-btn{width:41px;height:41px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--text);font-size:18px}
-.theme-toggle:hover{background:var(--accent);color:white}
-.nav-cta{background:var(--accent);color:white;padding:14px 17px;font-size:9px;font-weight:800;letter-spacing:.7px}
-.menu-btn{display:none;border-radius:5px}
 
 /* HERO */
 .hero{min-height:790px;padding:155px 0 90px;display:flex;align-items:center;overflow:hidden;isolation:isolate}
@@ -213,7 +309,9 @@ header.scrolled{padding:10px 0}
 .service-icon{font-size:26px;color:var(--accent);margin-bottom:28px}
 .service h3{font:600 23px 'Playfair Display',serif;margin-bottom:13px}
 .service p{font-size:12px;line-height:1.8;color:var(--muted)}
-.service a{display:inline-block;margin-top:20px;font-size:10px;font-weight:800;color:var(--accent);letter-spacing:1px}
+.service a{display:inline-block;margin-top:20px;font-size:10px;font-weight:800;color:var(--accent);letter-spacing:1px;position:relative;width:fit-content}
+.service a:after,.footer-links a:after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--accent);transition:width .35s}
+.service a:hover:after,.footer-links a:hover:after{width:100%}
 
 /* ABOUT */
 .about{padding:115px 0}
@@ -306,179 +404,68 @@ footer{padding:75px 0 25px;background:var(--surface);border-top:1px solid var(--
 .footer-tagline{font:500 19px 'Playfair Display',serif;color:var(--accent);margin-top:18px}
 .footer-socials{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
 .footer-socials a{width:34px;height:34px;border:1px solid var(--line);display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--muted);transition:.25s}
-.footer-socials a:hover{background:var(--accent);border-color:var(--accent);color:white;transform:translateY(-3px)}
-footer h4{font-size:10px;letter-spacing:2px;margin-bottom:21px}
+.footer-socials a:hover{background:var(--accent);border-color:var(--accent);color:white}
 .footer-links{display:flex;flex-direction:column;gap:14px}
-.footer-links a,.footer-links p{font-size:11px;line-height:1.7;color:var(--muted)}
+.footer-links a,.footer-links p{font-size:11px;line-height:1.7;color:var(--muted);position:relative;width:fit-content}
 .footer-links a:hover{color:var(--accent)}
+footer h4{font-size:10px;letter-spacing:2px;margin-bottom:21px}
 .visitor-count{display:inline-flex;align-items:center;gap:9px;margin-top:22px;padding:11px 13px;border:1px solid var(--line);font-size:10px;color:var(--muted)}
 .visitor-count strong{font-size:15px;color:var(--accent)}
 .footer-bottom{border-top:1px solid var(--line);padding-top:21px;display:flex;justify-content:space-between;gap:25px;font-size:10px;color:var(--muted);line-height:1.8}
 .disclaimer{max-width:570px;text-align:right}
 
 /* WHATSAPP */
-.whatsapp-float{position:fixed;right:23px;bottom:23px;z-index:150;width:59px;height:59px;border-radius:50%;background:#20bd68;color:white;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.23);transition:.3s}
-.whatsapp-float:hover{transform:translateY(-5px) scale(1.05)}
-.whatsapp-float svg{width:29px;height:29px;fill:currentColor}
-.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
-.reveal.show{opacity:1;transform:translateY(0)}
-
-/* =========================================
-   PREMIUM CONTINUOUS BUTTON ANIMATIONS
-========================================= */
-
-/* Main buttons shimmer */
-.btn,.nav-cta{
-position:relative;
-isolation:isolate;
-overflow:hidden;
-background-image:linear-gradient(
-110deg,
-transparent 0%,
-rgba(255,255,255,.02) 35%,
-rgba(255,255,255,.25) 50%,
-rgba(255,255,255,.02) 65%,
-transparent 100%
-);
-background-size:220% 100%;
-animation:buttonShimmer 4s ease-in-out infinite,buttonGlow 3s ease-in-out infinite;
-}
-
-/* Shimmer movement */
-@keyframes buttonShimmer{
-0%{background-position:200% center}
-100%{background-position:-200% center}
-}
-
-/* Subtle gold glow */
-@keyframes buttonGlow{
-0%,100%{box-shadow:0 0 0 rgba(197,155,101,0)}
-50%{box-shadow:0 5px 20px rgba(197,155,101,.24)}
-}
-
-/* Outline button animated border */
-.btn-outline{
-position:relative;
-isolation:isolate;
-animation:outlineGlow 3.5s ease-in-out infinite;
-}
-
-@keyframes outlineGlow{
-0%,100%{box-shadow:inset 0 0 0 rgba(197,155,101,0);border-color:var(--line)}
-50%{box-shadow:inset 0 0 15px rgba(197,155,101,.08);border-color:var(--accent)}
-}
-
-/* Theme and menu buttons */
-.theme-toggle,.menu-btn{
-animation:iconPulse 3s ease-in-out infinite;
-}
-
-@keyframes iconPulse{
-0%,100%{box-shadow:0 0 0 0 rgba(197,155,101,0)}
-50%{box-shadow:0 0 0 5px rgba(197,155,101,.10)}
-}
-
-/* Social links */
-.footer-socials a{
-position:relative;
-transition:background .3s,border-color .3s,color .3s,transform .3s;
-}
-
-.footer-socials a:hover{
-animation:socialBounce .45s ease;
-}
-
-@keyframes socialBounce{
-0%,100%{transform:translateY(-3px)}
-50%{transform:translateY(-7px)}
-}
-
-/* Animated underline on text links */
-.service a,.footer-links a{
-position:relative;
-width:fit-content;
-}
-
-.service a:after,.footer-links a:after{
-content:"";
-position:absolute;
-left:0;
-bottom:-4px;
-width:0;
-height:1px;
-background:var(--accent);
-transition:width .35s ease;
-}
-
-.service a:hover:after,.footer-links a:hover:after{
-width:100%;
-}
-
-/* WhatsApp continuous pulse */
 .whatsapp-float{
+position:fixed;right:23px;bottom:23px;z-index:150;
+width:59px;height:59px;border-radius:50%;background:#20bd68;
+color:white;display:grid;place-items:center;
+box-shadow:0 10px 30px rgba(0,0,0,.23);
+transition:box-shadow .3s;
 animation:whatsappPulse 2.2s ease-in-out infinite;
 }
-
-.whatsapp-float:before,.whatsapp-float:after{
-content:"";
-position:absolute;
-inset:-5px;
-border:1px solid rgba(32,189,104,.55);
-border-radius:50%;
-animation:whatsappRing 2.2s ease-out infinite;
-pointer-events:none;
+.whatsapp-float:before{
+content:"";position:absolute;inset:-5px;border:2px solid rgba(32,189,104,.6);
+border-radius:50%;animation:whatsappRing 2.2s ease-out infinite;pointer-events:none;
 }
-
 .whatsapp-float:after{
-animation-delay:1.1s;
+content:"";position:absolute;inset:-5px;border:1px solid rgba(32,189,104,.45);
+border-radius:50%;animation:whatsappRing 2.2s ease-out infinite 1.1s;pointer-events:none;
 }
-
+.whatsapp-float svg{width:29px;height:29px;fill:currentColor;position:relative;z-index:2}
 @keyframes whatsappPulse{
 0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.23),0 0 0 0 rgba(32,189,104,.25)}
 50%{box-shadow:0 10px 30px rgba(0,0,0,.23),0 0 0 8px rgba(32,189,104,.10)}
 }
+@keyframes whatsappRing{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.55);opacity:0}}
 
-@keyframes whatsappRing{
-0%{transform:scale(.85);opacity:.8}
-100%{transform:scale(1.55);opacity:0}
+/* PARTICLE BURST */
+.button-particle{
+position:fixed;left:0;top:0;width:7px;height:7px;
+border-radius:50%;pointer-events:none;z-index:9999;
+background:var(--particle-color,var(--accent2));
+box-shadow:0 0 9px var(--particle-color,var(--accent2)),0 0 18px rgba(197,155,101,.45);
+animation:particleFly var(--duration,750ms) cubic-bezier(.15,.7,.25,1) forwards;
 }
-
-/* Form button */
-.form-submit{
-animation:buttonShimmer 4s ease-in-out infinite,buttonGlow 3s ease-in-out infinite;
+@keyframes particleFly{
+0%{transform:translate(0,0) scale(1);opacity:1}
+75%{opacity:.9}
+100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}
 }
-
-/* Button press feedback */
-.btn:active,.btn-outline:active,.nav-cta:active,
-.theme-toggle:active,.menu-btn:active,.footer-socials a:active{
-transform:scale(.96);
-}
-
-/* Keyboard accessibility */
-a:focus-visible,button:focus-visible{
-outline:2px solid var(--accent);
-outline-offset:4px;
-}
-
-/* Ripple effect */
-.ripple-effect{
-position:absolute;
-width:12px;
-height:12px;
-border-radius:50%;
-background:rgba(255,255,255,.45);
-pointer-events:none;
+.button-flash{
+position:fixed;pointer-events:none;z-index:9998;border-radius:50%;
+background:radial-gradient(circle,rgba(255,240,200,.55),rgba(197,155,101,.18) 35%,transparent 70%);
 transform:translate(-50%,-50%) scale(0);
-animation:rippleAnimation .65s ease-out forwards;
-z-index:10;
+animation:flashPop .48s ease-out forwards;
+}
+@keyframes flashPop{
+0%{transform:translate(-50%,-50%) scale(0);opacity:.9}
+100%{transform:translate(-50%,-50%) scale(4);opacity:0}
 }
 
-@keyframes rippleAnimation{
-to{
-transform:translate(-50%,-50%) scale(15);
-opacity:0;
-}
-}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 
 /* RESPONSIVE */
 @media(max-width:1050px){
@@ -589,21 +576,17 @@ header{padding:12px 0}
 .loan-mini strong{font-size:18px}
 }
 
-/* Respect device accessibility settings */
+/* Reduced motion accessibility */
 @media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-animation:none!important;
-transition:none!important;
-scroll-behavior:auto!important;
-}
+*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .reveal{opacity:1;transform:none}
-.ripple-effect{display:none}
+.button-particle,.button-flash{display:none}
 }
 </style>
 </head>
 
 <body>
-<iframe id="animationLayer" src="./animation.html" title="NS Credit animated background"></iframe>
+<iframe id="animationLayer" src="./animation.html" title="NS Credit animated background" style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:0;pointer-events:none"></iframe>
 <div class="site">
 
 <header id="header">
@@ -613,14 +596,7 @@ scroll-behavior:auto!important;
 <div><div class="brand-name">NS <span>CREDIT</span></div><small>SOLUTIONS</small></div>
 </a>
 <nav class="nav-links" id="navLinks">
-<a href="#home">HOME</a>
-<a href="#about">ABOUT</a>
-<a href="#services">SERVICES</a>
-<a href="#loan-readiness">LOAN CHECK</a>
-<a href="#process">PROCESS</a>
-<a href="#results">RESULTS</a>
-<a href="#location">LOCATION</a>
-<a href="#contact">CONTACT</a>
+<a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#services">SERVICES</a><a href="#loan-readiness">LOAN CHECK</a><a href="#process">PROCESS</a><a href="#results">RESULTS</a><a href="#location">LOCATION</a><a href="#contact">CONTACT</a>
 </nav>
 <div class="nav-actions">
 <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
@@ -644,7 +620,6 @@ scroll-behavior:auto!important;
 <div class="hero-trust"><i></i> RESTORING CREDIT · REBUILDING TRUST</div>
 <div class="hero-bottom-note"><b>✦</b> PROFESSIONAL CREDIT GUIDANCE SINCE 2017</div>
 </div>
-
 <div class="hero-visual reveal">
 <div class="hero-photo">
 <img src="https://nscreditconsultant.com/public/images/header/Indian-man.png" alt="NS Credit Solutions credit guidance">
@@ -655,10 +630,7 @@ scroll-behavior:auto!important;
 <div class="hero-side-note">RESTORING CREDIT · REBUILDING TRUST</div>
 <div class="score-card">
 <div class="score-card-top"><small>YOUR CREDIT PROFILE</small><span class="sample-label">SAMPLE</span></div>
-<div class="score-card-main">
-<div class="score-ring"><strong>750</strong></div>
-<div class="score-info"><small>ILLUSTRATIVE SCORE</small><strong>Know Your Score</strong><span>UNDERSTAND YOUR PROFILE</span></div>
-</div>
+<div class="score-card-main"><div class="score-ring"><strong>750</strong></div><div class="score-info"><small>ILLUSTRATIVE SCORE</small><strong>Know Your Score</strong><span>UNDERSTAND YOUR PROFILE</span></div></div>
 <div class="score-card-foot"><span>Example visual · Not a live score</span><b>LEARN MORE ↗</b></div>
 </div>
 </div>
@@ -844,20 +816,16 @@ scroll-behavior:auto!important;
 </div>
 <div class="visitor-count"><span>◉</span><span>Total Visitors</span><strong>155,252</strong></div>
 </div>
-
 <div><h4>QUICK LINKS</h4><div class="footer-links">
 <a href="#home">Home</a><a href="https://nscreditconsultant.com/about" target="_blank" rel="noopener noreferrer">About Us ↗</a><a href="https://nscreditconsultant.com/career" target="_blank" rel="noopener noreferrer">Career ↗</a><a href="https://nscreditconsultant.com/contact" target="_blank" rel="noopener noreferrer">Contact Us ↗</a><a href="https://nscreditconsultant.com/branch" target="_blank" rel="noopener noreferrer">Branches ↗</a><a href="https://nscreditconsultant.com/blog" target="_blank" rel="noopener noreferrer">Blog ↗</a>
 </div></div>
-
 <div><h4>OUR SERVICES</h4><div class="footer-links">
 <a href="https://nscreditconsultant.com/get-credit-score" target="_blank" rel="noopener noreferrer">Check Credit Score ↗</a><a href="https://nscreditconsultant.com/franchise-register" target="_blank" rel="noopener noreferrer">Franchise Registration ↗</a><a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">Credit Report Analysis ↗</a><a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">Dispute Resolution ↗</a><a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">CIBIL Score Improvement ↗</a><a href="#loan-readiness">Loan Readiness Tool</a>
 </div></div>
-
 <div><h4>CONTACT US</h4><div class="footer-links">
 <a href="tel:08069277222">08069277222</a><a href="mailto:support@nscreditconsultant.com">support@nscreditconsultant.com</a><p><strong>Head Office</strong></p><p>H/o Sunil Mahto, Murram,<br>Opp. Parallax Honda Showroom,<br>Ramgarh Cantt, Jharkhand-829122</p><a href="https://wa.me/918069277222" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="#location">View Office on Map ↗</a>
 </div></div>
 </div>
-
 <div class="footer-bottom">
 <p>© 2026 NS Credit Solutions. All Rights Reserved.</p>
 <p class="disclaimer">Disclaimer: NS Credit Solutions is a credit consultancy, not a bank or NBFC. Credit score improvement and loan approval are not guaranteed. Results may vary depending on individual credit profiles and lender policies. Visitor count shown is a reference snapshot from the official website, not a live counter.</p>
@@ -882,27 +850,22 @@ if(frame.contentWindow){
 frame.contentWindow.postMessage({type:"NS_THEME",theme},"*");
 }
 }
-
 let initial="day";
 try{initial=localStorage.getItem("ns-credit-theme")||"day"}catch(e){}
 setTheme(initial);
-
 frame.addEventListener("load",()=>{
 frame.contentWindow.postMessage({type:"NS_THEME",theme:root.getAttribute("data-theme")},"*");
 });
-
 toggle.addEventListener("click",()=>{
 setTheme(root.getAttribute("data-theme")==="day"?"night":"day");
 });
 
 const menu=document.getElementById("menuBtn");
 const links=document.getElementById("navLinks");
-
 menu.addEventListener("click",()=>{
 links.classList.toggle("open");
 menu.textContent=links.classList.contains("open")?"×":"☰";
 });
-
 links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
 links.classList.remove("open");
 menu.textContent="☰";
@@ -910,7 +873,7 @@ menu.textContent="☰";
 
 window.addEventListener("scroll",()=>{
 document.getElementById("header").classList.toggle("scrolled",window.scrollY>35);
-});
+},{passive:true});
 
 if("IntersectionObserver" in window){
 const observer=new IntersectionObserver(entries=>{
@@ -921,7 +884,6 @@ observer.unobserve(entry.target);
 }
 });
 },{threshold:.12});
-
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 }else{
 document.querySelectorAll(".reveal").forEach(el=>el.classList.add("show"));
@@ -930,46 +892,107 @@ document.querySelectorAll(".reveal").forEach(el=>el.classList.add("show"));
 /* CONSULTATION FORM */
 document.getElementById("consultForm").addEventListener("submit",function(e){
 e.preventDefault();
-
 const name=document.getElementById("fullName").value.trim();
 const mobile=document.getElementById("mobile").value.trim();
 const city=document.getElementById("city").value.trim();
 const issue=document.getElementById("issue").value;
 const status=document.getElementById("formStatus");
-
 if(!/^[0-9]{10}$/.test(mobile)){
 status.textContent="Please enter a valid 10-digit mobile number.";
 return;
 }
-
 const message="Hello NS Credit Solutions, I would like a free credit consultation.\n\nName: "+name+"\nMobile: "+mobile+"\nCity: "+city+"\nIssue: "+issue;
 status.textContent="Opening WhatsApp with your consultation details...";
-
 const url="https://wa.me/918069277222?text="+encodeURIComponent(message);
 window.open(url,"_blank","noopener");
 });
 
-/* RIPPLE EFFECT FOR CLICKABLE BUTTONS */
-document.addEventListener("click",function(e){
-const target=e.target.closest(
-".btn,.btn-outline,.nav-cta,.theme-toggle,.menu-btn,.footer-socials a"
+/* MAGNETIC MOVEMENT + 3D TILT */
+const interactiveButtons=document.querySelectorAll(
+".btn,.btn-outline,.nav-cta,.theme-toggle,.menu-btn,.footer-socials a,.whatsapp-float"
 );
+const finePointer=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if(!target)return;
-if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+if(finePointer&&!reducedMotion){
+interactiveButtons.forEach(button=>{
+button.addEventListener("pointermove",e=>{
+if(e.pointerType!=="mouse")return;
+const rect=button.getBoundingClientRect();
+const x=e.clientX-rect.left-rect.width/2;
+const y=e.clientY-rect.top-rect.height/2;
+const strength=button.classList.contains("whatsapp-float")?0.12:0.16;
+const moveX=Math.max(-12,Math.min(12,x*strength));
+const moveY=Math.max(-10,Math.min(10,y*strength));
+const tiltX=Math.max(-9,Math.min(9,-y/rect.height*10));
+const tiltY=Math.max(-10,Math.min(10,x/rect.width*12));
+button.style.transform=`translate3d(${moveX}px,${moveY}px,0) perspective(600px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+});
+button.addEventListener("pointerleave",()=>{
+button.style.transform="";
+});
+button.addEventListener("pointerdown",()=>{
+button.style.transform="translateY(4px) scale(.96)";
+});
+button.addEventListener("pointerup",()=>{
+button.style.transform="";
+});
+});
+}
 
-const rect=target.getBoundingClientRect();
-const ripple=document.createElement("span");
+/* PARTICLE BURST */
+function createParticleBurst(x,y,button){
+if(reducedMotion)return;
+const rect=button.getBoundingClientRect();
+const centerX=x||rect.left+rect.width/2;
+const centerY=y||rect.top+rect.height/2;
+const colors=["#f5d7a0","#c59b65","#fff1cf","#d5a76b","#ffffff"];
+const particleCount=window.innerWidth<600?12:20;
 
-ripple.className="ripple-effect";
-ripple.style.left=(e.clientX ? e.clientX-rect.left : rect.width/2)+"px";
-ripple.style.top=(e.clientY ? e.clientY-rect.top : rect.height/2)+"px";
+const flash=document.createElement("span");
+flash.className="button-flash";
+flash.style.left=centerX+"px";
+flash.style.top=centerY+"px";
+flash.style.width="24px";
+flash.style.height="24px";
+document.body.appendChild(flash);
+flash.addEventListener("animationend",()=>flash.remove(),{once:true});
 
-target.appendChild(ripple);
+for(let i=0;i<particleCount;i++){
+const particle=document.createElement("span");
+particle.className="button-particle";
+const angle=(Math.PI*2*i/particleCount)+(Math.random()-.5)*.3;
+const distance=35+Math.random()*65;
+const dx=Math.cos(angle)*distance;
+const dy=Math.sin(angle)*distance;
+const size=3+Math.random()*5;
+particle.style.left=centerX+"px";
+particle.style.top=centerY+"px";
+particle.style.width=size+"px";
+particle.style.height=size+"px";
+particle.style.setProperty("--dx",dx+"px");
+particle.style.setProperty("--dy",dy+"px");
+particle.style.setProperty("--duration",(550+Math.random()*450)+"ms");
+particle.style.setProperty("--particle-color",colors[Math.floor(Math.random()*colors.length)]);
+document.body.appendChild(particle);
+particle.addEventListener("animationend",()=>particle.remove(),{once:true});
+}
+}
 
-ripple.addEventListener("animationend",()=>{
-ripple.remove();
-},{once:true});
+document.addEventListener("click",e=>{
+const button=e.target.closest(".btn,.btn-outline,.nav-cta,.theme-toggle,.menu-btn,.footer-socials a,.whatsapp-float");
+if(!button)return;
+createParticleBurst(e.clientX,e.clientY,button);
+});
+
+/* FORM SUBMIT BUTTON: VISUAL PRESS FEEDBACK */
+document.querySelectorAll("button[type='submit']").forEach(button=>{
+button.addEventListener("pointerdown",()=>{
+button.style.filter="brightness(.88)";
+});
+["pointerup","pointerleave","pointercancel"].forEach(eventName=>{
+button.addEventListener(eventName,()=>button.style.filter="");
+});
 });
 </script>
 </body>
