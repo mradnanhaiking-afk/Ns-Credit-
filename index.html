@@ -909,6 +909,61 @@ scroll-behavior:auto!important
 .button-shine{display:none}
 }
 </style>
+ /* PREMIUM BUTTON SHINE — REFINED */
+.button-shine {
+    position: absolute !important;
+    top: -60% !important;
+    left: -85% !important;
+    width: 32% !important;
+    height: 220% !important;
+
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255,255,255,0.04) 20%,
+        rgba(255,255,255,0.20) 42%,
+        rgba(255,255,255,0.48) 50%,
+        rgba(255,255,255,0.20) 58%,
+        rgba(255,255,255,0.04) 80%,
+        transparent 100%
+    ) !important;
+
+    transform: skewX(-22deg);
+    pointer-events: none !important;
+    z-index: 2 !important;
+    opacity: 0;
+    mix-blend-mode: screen;
+
+    animation: premiumButtonShine 6s ease-in-out infinite;
+}
+
+@keyframes premiumButtonShine {
+    0%, 72% {
+        left: -85%;
+        opacity: 0;
+    }
+
+    76% {
+        opacity: 0.65;
+    }
+
+    91% {
+        left: 150%;
+        opacity: 0.45;
+    }
+
+    100% {
+        left: 150%;
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .button-shine {
+        animation: none !important;
+        display: none !important;
+    }
+}
 </head>
 
 <body>
