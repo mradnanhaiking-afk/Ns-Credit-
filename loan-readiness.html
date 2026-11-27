@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11110f">
+<title>Loan Readiness Checker | NS Credit Solutions</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root{
+  --bg:#11110f;
+  --panel:#1b1b18;
+  --panel2:#22221e;
+  --text:#f5f1e8;
+  --muted:#aaa69b;
+  --gold:#c9a96e;
+  --gold2:#ead4a5;
+  --line:rgba(201,169,110,.22);
+  --green:#8ac9a0;
+  --red:#e69b8e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body:before{
+  content:"NS CREDIT";
+  position:fixed;
+  top:35%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:clamp(90px,18vw,250px);
+  font-weight:700;
+  letter-spacing:-12px;
+  white-space:nowrap;
+  color:rgba(255,255,255,.018);
+  pointer-events:none;
+  z-index:-1;
+}
+header{
+  height:82px;
+  padding:0 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  color:var(--text);
+  text-decoration:none;
+  font-weight:700;
+  letter-spacing:2px;
+  font-size:18px;
+}
+.brand span{color:var(--gold)}
+.back{
+  color:var(--gold2);
+  text-decoration:none;
+  font-size:13px;
+  border:1px solid var(--line);
+  padding:11px 18px;
+  border-radius:30px;
+}
+main{
+  max-width:1120px;
+  padding:65px 22px 80px;
+  margin:auto;
+}
+.intro{text-align:center;margin-bottom:38px}
+.eyebrow{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:700;
+  margin-bottom:17px;
+}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.1;
+  font-weight:500;
+  margin-bottom:17px;
+}
+h1 span{color:var(--gold)}
+.intro p{
+  color:var(--muted);
+  max-width:600px;
+  margin:auto;
+  line-height:1.8;
+  font-size:14px;
+}
+.layout{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:22px;
+  align-items:start;
+}
+.card{
+  background:linear-gradient(145deg,rgba(35,35,30,.97),rgba(22,22,19,.98));
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:30px;
+  box-shadow:0 20px 70px rgba(0,0,0,.22);
+}
+.card h2{
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  font-weight:500;
+  margin-bottom:8px;
+}
+.sub{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin-bottom:27px;
+}
+.field{margin-bottom:21px}
+label{
+  display:block;
+  font-size:12px;
+  color:#ded8ca;
+  margin-bottom:9px;
+  font-weight:600;
+}
+.input-wrap{position:relative}
+.currency{
+  position:absolute;
+  left:15px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--gold);
+  font-weight:700;
+}
+input,select{
+  width:100%;
+  height:52px;
+  border:1px solid rgba(255,255,255,.12);
+  background:#11110f;
+  color:var(--text);
+  border-radius:10px;
+  padding:0 15px;
+  outline:none;
+  font:inherit;
+  font-size:14px;
+}
+input.money{padding-left:35px}
+input:focus,select:focus{border-color:var(--gold)}
+small.hint{
+  display:block;
+  color:#858176;
+  font-size:11px;
+  margin-top:7px;
+}
+.calculate{
+  width:100%;
+  height:54px;
+  border:0;
+  border-radius:10px;
+  background:linear-gradient(110deg,#b9955b,#e2c58e);
+  color:#17140e;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition:.25s;
+}
+.calculate:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.result-card{
+  min-height:100%;
+  position:relative;
+  overflow:hidden;
+}
+.result-card:after{
+  content:"";
+  position:absolute;
+  width:220px;height:220px;
+  border-radius:50%;
+  border:1px solid rgba(201,169,110,.12);
+  right:-90px;top:-90px;
+  box-shadow:0 0 0 25px rgba(201,169,110,.025),
+             0 0 0 50px rgba(201,169,110,.02);
+  pointer-events:none;
+}
+.result-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:30px;
+}
+.status{
+  font-size:10px;
+  letter-spacing:1.5px;
+  color:var(--gold);
+  border:1px solid var(--line);
+  padding:8px 11px;
+  border-radius:30px;
+}
+.placeholder{
+  text-align:center;
+  padding:45px 10px;
+  color:var(--muted);
+}
+.placeholder .symbol{
+  font-size:44px;
+  color:var(--gold);
+  margin-bottom:15px;
+}
+.placeholder p{font-size:13px;line-height:1.8}
+#result{display:none}
+.result-label{
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:8px;
+}
+.amount{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(35px,5vw,49px);
+  color:var(--gold2);
+  margin-bottom:7px;
+  word-break:break-word;
+}
+.amount-note{
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:28px;
+}
+.metrics{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.metric{
+  padding:17px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:12px;
+}
+.metric span{
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:8px;
+}
+.metric strong{font-size:18px;color:var(--text)}
+.progress-title{
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--muted);
+  margin:24px 0 10px;
+}
+.progress{
+  height:7px;
+  background:#37352e;
+  border-radius:10px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#a9844d,#e7ca91);
+  border-radius:10px;
+  transition:width .8s ease;
+}
+.message{
+  font-size:12px;
+  line-height:1.7;
+  color:var(--muted);
+  margin-top:20px;
+  padding:14px;
+  border-left:2px solid var(--gold);
+  background:rgba(201,169,110,.06);
+}
+.whatsapp{
+  display:none;
+  margin-top:18px;
+  width:100%;
+  text-align:center;
+  text-decoration:none;
+  padding:15px;
+  border-radius:10px;
+  color:#111;
+  background:#c9a96e;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:.6px;
+}
+.disclaimer{
+  max-width:760px;
+  margin:28px auto 0;
+  text-align:center;
+  font-size:11px;
+  line-height:1.8;
+  color:#817d73;
+}
+footer{
+  border-top:1px solid var(--line);
+  text-align:center;
+  padding:25px 15px;
+  color:#827e74;
+  font-size:11px;
+}
+@media(max-width:760px){
+  header{height:70px;padding:0 5%}
+  main{padding:48px 16px 55px}
+  .layout{grid-template-columns:1fr}
+  .card{padding:23px}
+  .intro{margin-bottom:28px}
+  body:before{font-size:90px;letter-spacing:-5px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="./index.html">NS <span>CREDIT.</span></a>
+  <a class="back" href="./index.html">← Back to Home</a>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="eyebrow">SMART FINANCIAL PLANNING</div>
+    <h1>Check Your Loan<br><span>Readiness.</span></h1>
+    <p>
+      Get a basic estimate of your monthly repayment capacity
+      and understand how your existing EMIs may affect your
+      potential loan affordability.
+    </p>
+  </section>
+
+  <section class="layout">
+
+    <div class="card">
+      <h2>Your Financial Details</h2>
+      <p class="sub">
+        Enter approximate figures below. No PAN, Aadhaar or
+        bank account details are required.
+      </p>
+
+      <form id="loanForm">
+
+        <div class="field">
+          <label for="income">MONTHLY TAKE-HOME INCOME</label>
+          <div class="input-wrap">
+            <span class="currency">₹</span>
+            <input class="money" id="income" type="number"
+              min="1" max="100000000" placeholder="e.g. 50000" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="emi">CURRENT MONTHLY EMI</label>
+          <div class="input-wrap">
+            <span class="currency">₹</span>
+            <input class="money" id="emi" type="number"
+              min="0" max="100000000" placeholder="e.g. 10000" required>
+          </div>
+          <small class="hint">Enter 0 if you have no existing EMIs.</small>
+        </div>
+
+        <div class="field">
+          <label for="loan">LOAN AMOUNT YOU NEED</label>
+          <div class="input-wrap">
+            <span class="currency">₹</span>
+            <input class="money" id="loan" type="number"
+              min="1" max="1000000000" placeholder="e.g. 500000" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="tenure">PREFERRED LOAN TENURE</label>
+          <select id="tenure">
+            <option value="1">1 Year</option>
+            <option value="2">2 Years</option>
+            <option value="3" selected>3 Years</option>
+            <option value="4">4 Years</option>
+            <option value="5">5 Years</option>
+            <option value="6">6 Years</option>
+            <option value="7">7 Years</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="rate">ASSUMED ANNUAL INTEREST RATE</label>
+          <select id="rate">
+            <option value="8">8%</option>
+            <option value="9">9%</option>
+            <option value="10">10%</option>
+            <option value="11">11%</option>
+            <option value="12" selected>12%</option>
+            <option value="13">13%</option>
+            <option value="14">14%</option>
+            <option value="15">15%</option>
+            <option value="16">16%</option>
+            <option value="18">18%</option>
+            <option value="20">20%</option>
+            <option value="24">24%</option>
+          </select>
+        </div>
+
+        <button class="calculate" type="submit">
+          CALCULATE MY READINESS ↗
+        </button>
+
+      </form>
+    </div>
+
+    <div class="card result-card">
+      <div class="result-top">
+        <div>
+          <div class="eyebrow">YOUR ESTIMATE</div>
+          <h2>Readiness Report</h2>
+        </div>
+        <span class="status">PREVIEW</span>
+      </div>
+
+      <div class="placeholder" id="placeholder">
+        <div class="symbol">◈</div>
+        <p>
+          Your estimated loan affordability will appear here.<br>
+          Complete the details and calculate your result.
+        </p>
+      </div>
+
+      <div id="result">
+        <div class="result-label">ESTIMATED AFFORDABLE LOAN AMOUNT</div>
+        <div class="amount" id="maxLoan">₹0</div>
+        <div class="amount-note">
+          Illustrative estimate based on the details entered.
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <span>Estimated New EMI</span>
+            <strong id="newEmi">₹0</strong>
+          </div>
+          <div class="metric">
+            <span>Current EMI</span>
+            <strong id="currentEmi">₹0</strong>
+          </div>
+          <div class="metric">
+            <span>Available EMI Capacity</span>
+            <strong id="capacity">₹0</strong>
+          </div>
+          <div class="metric">
+            <span>Estimated EMI Ratio</span>
+            <strong id="ratio">0%</strong>
+          </div>
+        </div>
+
+        <div class="progress-title">
+          <span>Estimated repayment capacity</span>
+          <span id="ratioText">0%</span>
+        </div>
+        <div class="progress">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="message" id="message"></div>
+
+        <a class="whatsapp" id="whatsapp" target="_blank"
+           rel="noopener noreferrer">
+          DISCUSS WITH NS CREDIT ↗
+        </a>
+      </div>
+    </div>
+
+  </section>
+
+  <p class="disclaimer">
+    IMPORTANT DISCLAIMER: This calculator provides an illustrative
+    estimate only. It is not a loan offer, credit score check,
+    eligibility confirmation or approval guarantee. Actual lending
+    decisions depend on lender policies, credit history, income
+    verification, obligations and other factors. Interest rates and
+    repayment terms may vary. No information entered here is saved
+    or sent to a server by this calculator.
+  </p>
+</main>
+
+<footer>
+  © <span id="year"></span> NS Credit Solutions. All Rights Reserved.
+  <br><br>
+  Improve Your Credit. Improve Your Life.
+</footer>
+
+<script>
+const form = document.getElementById('loanForm');
+
+const money = value => '₹' + Math.round(value).toLocaleString('en-IN');
+
+function calculateEMI(principal, annualRate, years){
+  const months = years * 12;
+  const monthlyRate = annualRate / 12 / 100;
+
+  if(monthlyRate === 0) return principal / months;
+
+  const factor = Math.pow(1 + monthlyRate, months);
+
+  return principal * monthlyRate * factor / (factor - 1);
+}
+
+function loanFromEMI(emi, annualRate, years){
+  const months = years * 12;
+  const monthlyRate = annualRate / 12 / 100;
+
+  if(monthlyRate === 0) return emi * months;
+
+  const factor = Math.pow(1 + monthlyRate, months);
+
+  return emi * (factor - 1) / (monthlyRate * factor);
+}
+
+form.addEventListener('submit', function(event){
+  event.preventDefault();
+
+  const income = Number(document.getElementById('income').value);
+  const existingEMI = Number(document.getElementById('emi').value);
+  const requestedLoan = Number(document.getElementById('loan').value);
+  const years = Number(document.getElementById('tenure').value);
+  const rate = Number(document.getElementById('rate').value);
+
+  if(!Number.isFinite(income) || !Number.isFinite(existingEMI) ||
+     !Number.isFinite(requestedLoan) || income <= 0 ||
+     existingEMI < 0 || requestedLoan <= 0){
+    alert('Please enter valid financial details.');
+    return;
+  }
+
+  if(existingEMI > income){
+    alert('Current EMI cannot be higher than monthly income.');
+    return;
+  }
+
+  // Illustrative assumption: total EMIs capped at 50% of income.
+  const allowedTotalEMI = income * 0.50;
+  const availableEMI = Math.max(0, allowedTotalEMI - existingEMI);
+
+  const estimatedLoan = loanFromEMI(availableEMI, rate, years);
+  const requestedEMI = calculateEMI(requestedLoan, rate, years);
+  const totalEMI = existingEMI + requestedEMI;
+  const emiRatio = (totalEMI / income) * 100;
+
+  document.getElementById('placeholder').style.display = 'none';
+  document.getElementById('result').style.display = 'block';
+
+  document.getElementById('maxLoan').textContent = money(estimatedLoan);
+  document.getElementById('newEmi').textContent = money(requestedEMI);
+  document.getElementById('currentEmi').textContent = money(existingEMI);
+  document.getElementById('capacity').textContent = money(availableEMI);
+  document.getElementById('ratio').textContent = emiRatio.toFixed(1) + '%';
+  document.getElementById('ratioText').textContent = emiRatio.toFixed(1) + '%';
+
+  const progress = Math.min(100, Math.max(0, emiRatio));
+  document.getElementById('progressFill').style.width = progress + '%';
+
+  let message = '';
+
+  if(availableEMI <= 0){
+    message = 'Your existing EMIs are already at or above the illustrative repayment limit used here. Consider reviewing your current obligations before taking on additional debt.';
+  }else if(requestedEMI <= availableEMI){
+    message = 'Based on this simplified estimate, your requested EMI is within the assumed repayment capacity. This does not guarantee lender approval.';
+  }else{
+    message = 'Your requested EMI is above the assumed repayment capacity. You may explore a lower loan amount, a longer tenure or review your existing obligations.';
+  }
+
+  document.getElementById('message').textContent = message;
+
+  const whatsappText =
+    'Hello NS Credit Solutions, I used the Loan Readiness Checker. ' +
+    'Monthly income: ' + money(income) +
+    ', Current EMI: ' + money(existingEMI) +
+    ', Requested loan: ' + money(requestedLoan) +
+    ', Estimated new EMI: ' + money(requestedEMI) +
+    ', Tenure: ' + years + ' years. I would like to discuss my options.';
+
+  document.getElementById('whatsapp').href =
+    'https://wa.me/918069277222?text=' + encodeURIComponent(whatsappText);
+
+  document.getElementById('whatsapp').style.display = 'block';
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
