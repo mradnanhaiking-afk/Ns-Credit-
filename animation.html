@@ -1,102 +1,124 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NS Credit Background Animation</title>
+<title>NS Credit — Ambient Background</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;background:transparent}
 #scene{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+:root{
+--line:rgba(155,112,72,.12);
+--glow:rgba(194,154,107,.12);
+--dot:rgba(155,112,72,.65);
+}
+html[data-theme="night"]{
+--line:rgba(194,154,107,.15);
+--glow:rgba(194,154,107,.12);
+--dot:rgba(224,188,140,.7);
+}
 .grid{
- position:absolute;inset:-50%;
- background-image:
- linear-gradient(rgba(37,99,235,.075) 1px,transparent 1px),
- linear-gradient(90deg,rgba(37,99,235,.075) 1px,transparent 1px);
- background-size:65px 65px;
- transform:perspective(600px) rotateX(58deg) scale(1.5);
- animation:gridMove 22s linear infinite;
- mask-image:linear-gradient(to bottom,transparent,black 25%,black 75%,transparent);
+position:absolute;inset:-50%;
+background-image:
+linear-gradient(var(--line) 1px,transparent 1px),
+linear-gradient(90deg,var(--line) 1px,transparent 1px);
+background-size:75px 75px;
+transform:perspective(650px) rotateX(58deg) scale(1.5);
+animation:gridMove 28s linear infinite;
+mask-image:linear-gradient(to bottom,transparent,black 25%,black 75%,transparent);
 }
 .glow{
- position:absolute;width:480px;height:480px;border-radius:50%;
- filter:blur(90px);opacity:.15;
- animation:floatGlow 18s ease-in-out infinite alternate;
+position:absolute;width:520px;height:520px;border-radius:50%;
+background:var(--glow);filter:blur(100px);
+animation:floatGlow 20s ease-in-out infinite alternate;
 }
-.glow.one{background:#2563eb;top:-180px;left:-150px}
-.glow.two{background:#10b981;right:-180px;bottom:-220px;animation-delay:-7s}
-.glow.three{background:#f59e0b;width:240px;height:240px;left:45%;top:45%;opacity:.07;animation-delay:-4s}
+.glow.one{top:-220px;right:-130px}
+.glow.two{bottom:-260px;left:-180px;animation-delay:-8s}
+.glow.three{
+width:260px;height:260px;left:42%;top:38%;
+background:rgba(155,112,72,.06);animation-delay:-5s
+}
 .orbit{
- position:absolute;width:440px;height:440px;border:1px solid rgba(37,99,235,.10);
- border-radius:50%;top:50%;left:50%;
- transform:translate(-50%,-50%);
- animation:orbit 45s linear infinite;
+position:absolute;width:560px;height:560px;
+border:1px solid var(--line);border-radius:50%;
+top:50%;left:50%;transform:translate(-50%,-50%);
+animation:orbit 70s linear infinite;
 }
 .orbit:before,.orbit:after{
- content:"";position:absolute;border:1px solid rgba(16,185,129,.12);
- border-radius:50%;inset:45px;
+content:"";position:absolute;inset:55px;
+border:1px solid var(--line);border-radius:50%;
 }
-.orbit:after{inset:100px;border-color:rgba(37,99,235,.12)}
+.orbit:after{inset:120px}
 .light-line{
- position:absolute;left:-100%;top:30%;width:70%;height:1px;
- background:linear-gradient(90deg,transparent,rgba(37,99,235,.35),transparent);
- animation:lineMove 12s ease-in-out infinite;
+position:absolute;left:-100%;top:28%;width:70%;height:1px;
+background:linear-gradient(90deg,transparent,var(--dot),transparent);
+animation:lineMove 16s ease-in-out infinite;
 }
-.light-line.second{top:72%;animation-delay:-6s;animation-duration:16s}
+.light-line.second{top:74%;animation-delay:-8s;animation-duration:21s}
 .particle{
- position:absolute;width:4px;height:4px;border-radius:50%;
- background:#2563eb;box-shadow:0 0 12px rgba(37,99,235,.8);
- animation:particleFloat 10s ease-in-out infinite;
+position:absolute;width:3px;height:3px;border-radius:50%;
+background:var(--dot);box-shadow:0 0 12px var(--dot);
+animation:particleFloat 12s ease-in-out infinite;
 }
-@keyframes gridMove{
- from{background-position:0 0}
- to{background-position:0 260px}
-}
+@keyframes gridMove{to{background-position:0 300px}}
 @keyframes floatGlow{
- from{transform:translate3d(-25px,-15px,0) scale(.9)}
- to{transform:translate3d(80px,60px,0) scale(1.2)}
+from{transform:translate(-25px,-15px) scale(.9)}
+to{transform:translate(80px,60px) scale(1.2)}
 }
 @keyframes orbit{to{rotate:360deg}}
 @keyframes lineMove{
- 0%{transform:translateX(0);opacity:0}
- 20%{opacity:1}
- 80%{opacity:.7}
- 100%{transform:translateX(300%);opacity:0}
+0%{transform:translateX(0);opacity:0}
+20%{opacity:.8}
+80%{opacity:.7}
+100%{transform:translateX(300%);opacity:0}
 }
 @keyframes particleFloat{
- 0%,100%{transform:translate(0,0);opacity:.2}
- 50%{transform:translate(35px,-55px);opacity:.8}
+0%,100%{transform:translate(0,0);opacity:.15}
+50%{transform:translate(35px,-55px);opacity:.8}
 }
 @media(max-width:600px){
- .orbit{width:280px;height:280px}
- .glow{width:300px;height:300px;filter:blur(70px)}
- .grid{background-size:45px 45px}
+.orbit{width:320px;height:320px}
+.glow{width:320px;height:320px;filter:blur(75px)}
+.grid{background-size:50px 50px}
 }
 @media(prefers-reduced-motion:reduce){
- .grid,.glow,.orbit,.light-line,.particle{animation:none!important}
+.grid,.glow,.orbit,.light-line,.particle{animation:none!important}
 }
 </style>
 </head>
 <body>
 <div id="scene">
- <div class="grid"></div>
- <div class="glow one"></div>
- <div class="glow two"></div>
- <div class="glow three"></div>
- <div class="orbit"></div>
- <div class="light-line"></div>
- <div class="light-line second"></div>
+<div class="grid"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+<div class="glow three"></div>
+<div class="orbit"></div>
+<div class="light-line"></div>
+<div class="light-line second"></div>
 </div>
 <script>
+function applyTheme(theme){
+document.documentElement.setAttribute("data-theme",theme);
+}
+window.addEventListener("message",event=>{
+if(event.data && event.data.type==="NS_THEME"){
+applyTheme(event.data.theme==="night"?"night":"day");
+}
+});
+try{
+const saved=localStorage.getItem("ns-credit-theme");
+if(saved)applyTheme(saved);
+}catch(e){}
 const scene=document.getElementById("scene");
-for(let i=0;i<32;i++){
- const p=document.createElement("span");
- p.className="particle";
- p.style.left=Math.random()*100+"%";
- p.style.top=Math.random()*100+"%";
- p.style.animationDelay=(-Math.random()*12)+"s";
- p.style.animationDuration=(7+Math.random()*9)+"s";
- scene.appendChild(p);
+for(let i=0;i<38;i++){
+const p=document.createElement("span");
+p.className="particle";
+p.style.left=Math.random()*100+"%";
+p.style.top=Math.random()*100+"%";
+p.style.animationDelay=(-Math.random()*14)+"s";
+p.style.animationDuration=(8+Math.random()*12)+"s";
+scene.appendChild(p);
 }
 </script>
 </body>
