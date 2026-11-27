@@ -3,813 +3,1113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07111f">
-<title>NS CREDIT | Financial Clarity. A Better Future.</title>
-<meta name="description" content="Explore credit consulting, credit report analysis and credit improvement support with NS Credit Consultant.">
+<meta name="theme-color" content="#ffffff">
+
+<title>NS CREDIT | Credit Score & Financial Solutions</title>
+<meta name="description" content="NS Credit Consultant - Credit report analysis, credit improvement guidance, dispute resolution and financial consulting.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#07111f;
-  --bg2:#0a192a;
-  --panel:#102239;
-  --white:#f4f7fb;
-  --muted:#9aaabd;
-  --gold:#d7b77a;
-  --gold2:#f1d9a8;
-  --line:rgba(255,255,255,.11);
+:root{
+--black:#101114;
+--white:#fff;
+--blue:#4169f5;
+--green:#16a779;
+--orange:#f18a4c;
+--yellow:#f4c65d;
+--light:#f5f6f8;
+--gray:#737780;
+--border:#e8e9ed;
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
+
 html{scroll-behavior:smooth}
+
 body{
-  font-family:'DM Sans',sans-serif;
-  background:var(--bg);
-  color:var(--white);
-  overflow-x:hidden;
+font-family:'DM Sans',sans-serif;
+background:white;
+color:var(--black);
+overflow-x:hidden;
 }
+
 a{text-decoration:none;color:inherit}
-button{font:inherit}
-::selection{background:var(--gold);color:#07111f}
+button{font:inherit;cursor:pointer}
+::selection{background:var(--blue);color:white}
 
-/* ATMOSPHERIC BACKGROUND */
+/* BACKGROUND */
 
-.ambient{
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:-2;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 75% 25%,rgba(30,89,132,.17),transparent 42%),
-    radial-gradient(ellipse at 10% 85%,rgba(27,57,91,.2),transparent 45%),
-    #07111f;
+.background{
+position:fixed;
+inset:0;
+z-index:-2;
+pointer-events:none;
+overflow:hidden;
+background:#fff;
 }
-.ambient:before{
-  content:"";
-  position:absolute;
-  width:650px;height:650px;
-  right:-250px;top:100px;
-  border-radius:50%;
-  background:radial-gradient(circle,rgba(215,183,122,.11),transparent 68%);
-  filter:blur(35px);
-  animation:ambientMove 12s ease-in-out infinite alternate;
+
+.background:before{
+content:"";
+position:absolute;
+width:600px;
+height:600px;
+border-radius:50%;
+background:rgba(65,105,245,.045);
+filter:blur(100px);
+top:10%;
+right:-250px;
+animation:floatbg 14s ease-in-out infinite alternate;
 }
-.ambient:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  opacity:.13;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+
+.background:after{
+content:"";
+position:absolute;
+width:450px;
+height:450px;
+border-radius:50%;
+background:rgba(22,167,121,.045);
+filter:blur(100px);
+bottom:-100px;
+left:-200px;
+animation:floatbg 12s ease-in-out infinite alternate-reverse;
 }
-@keyframes ambientMove{
-  from{transform:translate(0,0) scale(1)}
-  to{transform:translate(-100px,100px) scale(1.25)}
+
+@keyframes floatbg{
+to{transform:translate(-100px,100px) scale(1.3)}
 }
 
 /* NAVIGATION */
 
 header{
-  position:fixed;
-  top:0;left:0;width:100%;
-  z-index:100;
-  padding:24px 7%;
-  transition:.4s ease;
-  border-bottom:1px solid transparent;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:100;
+padding:22px 7%;
+transition:.35s;
+background:rgba(255,255,255,.82);
+backdrop-filter:blur(16px);
+border-bottom:1px solid transparent;
 }
+
 header.scrolled{
-  padding:15px 7%;
-  background:rgba(7,17,31,.91);
-  backdrop-filter:blur(22px);
-  border-bottom:1px solid var(--line);
+padding:13px 7%;
+border-bottom:1px solid var(--border);
+background:rgba(255,255,255,.96);
 }
+
 .nav{
-  max-width:1400px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+max-width:1400px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
 }
+
 .logo{
-  display:flex;
-  align-items:center;
-  gap:11px;
+display:flex;
+align-items:center;
+gap:10px;
 }
-.logo-mark{
-  width:42px;height:42px;
-  border:1px solid rgba(215,183,122,.7);
-  display:grid;
-  place-items:center;
-  color:var(--gold2);
-  font-family:'Manrope',sans-serif;
-  font-size:15px;
-  font-weight:800;
-  transform:rotate(-3deg);
+
+.logo-icon{
+height:42px;
+width:42px;
+display:grid;
+place-items:center;
+background:var(--black);
+color:white;
+font-family:'Manrope',sans-serif;
+font-size:15px;
+font-weight:800;
+border-radius:10px;
 }
-.logo-name{
-  font-family:'Manrope',sans-serif;
-  font-size:20px;
-  font-weight:800;
-  letter-spacing:2px;
+
+.logo-text{
+font-family:'Manrope',sans-serif;
+font-size:20px;
+font-weight:800;
+letter-spacing:-1px;
 }
-.logo-name span{color:var(--gold)}
+
+.logo-text span{color:var(--blue)}
+
 .logo small{
-  display:block;
-  font-size:8px;
-  color:var(--muted);
-  letter-spacing:2.2px;
-  margin-top:3px;
+display:block;
+font-size:8px;
+letter-spacing:2px;
+color:var(--gray);
+margin-top:2px;
 }
+
 .nav-links{
-  display:flex;
-  align-items:center;
-  gap:31px;
+display:flex;
+align-items:center;
+gap:30px;
 }
+
 .nav-links a{
-  color:#c2ccda;
-  font-size:12px;
-  font-weight:600;
-  transition:.3s;
+font-size:12px;
+font-weight:700;
+color:#4d515a;
+transition:.3s;
 }
-.nav-links a:hover{color:var(--gold2)}
-.nav-cta,.primary-btn{
-  background:linear-gradient(110deg,#d1ad70,#f0d8a5);
-  color:#101a25;
-  font-size:12px;
-  font-weight:800;
-  padding:15px 23px;
-  display:inline-flex;
-  align-items:center;
-  gap:15px;
-  border:0;
-  cursor:pointer;
-  transition:.3s;
+
+.nav-links a:hover{color:var(--blue)}
+
+.nav-button{
+background:var(--black);
+color:white;
+padding:14px 21px;
+font-size:12px;
+font-weight:700;
+border-radius:5px;
+transition:.3s;
 }
-.nav-cta:hover,.primary-btn:hover{
-  transform:translateY(-3px);
-  box-shadow:0 12px 35px rgba(215,183,122,.23);
+
+.nav-button:hover{
+background:var(--blue);
+transform:translateY(-3px);
 }
-.menu-btn{
-  display:none;
-  background:none;
-  border:1px solid var(--line);
-  color:white;
-  padding:9px 12px;
-  font-size:22px;
-  cursor:pointer;
+
+.menu-button{
+display:none;
+border:1px solid var(--border);
+background:white;
+padding:9px 13px;
+border-radius:5px;
+font-size:21px;
 }
 
 /* HERO */
 
 .hero{
-  min-height:850px;
-  padding:175px 7% 110px;
-  display:flex;
-  align-items:center;
-  position:relative;
-  overflow:hidden;
+min-height:780px;
+padding:165px 7% 100px;
+display:flex;
+align-items:center;
+position:relative;
+overflow:hidden;
 }
-.hero-inner{
-  max-width:1400px;
-  margin:auto;
-  width:100%;
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  align-items:center;
-  gap:60px;
+
+.hero-container{
+width:100%;
+max-width:1400px;
+margin:auto;
+display:grid;
+grid-template-columns:1.05fr .95fr;
+align-items:center;
+gap:55px;
 }
+
 .eyebrow{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  color:var(--gold);
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  margin-bottom:28px;
+display:inline-flex;
+align-items:center;
+gap:10px;
+font-size:10px;
+font-weight:800;
+letter-spacing:2px;
+text-transform:uppercase;
+color:var(--blue);
+margin-bottom:25px;
 }
+
 .eyebrow:before{
-  content:"";
-  width:32px;height:1px;
-  background:var(--gold);
+content:"";
+height:2px;
+width:24px;
+background:var(--blue);
 }
+
 .hero h1{
-  font-family:'Manrope',sans-serif;
-  font-size:clamp(48px,6.1vw,86px);
-  line-height:1.07;
-  letter-spacing:-4px;
-  font-weight:600;
-  max-width:700px;
+font-family:'Manrope',sans-serif;
+font-size:clamp(48px,6vw,80px);
+line-height:1.08;
+letter-spacing:-4px;
+font-weight:800;
+max-width:700px;
 }
-.hero h1 span{
-  color:var(--gold2);
-  font-weight:800;
+
+.hero h1 .blue{color:var(--blue)}
+.hero h1 .green{color:var(--green)}
+
+.hero-description{
+font-size:15px;
+line-height:1.9;
+color:var(--gray);
+max-width:530px;
+margin:25px 0 32px;
 }
-.hero-copy{
-  max-width:520px;
-  color:var(--muted);
-  font-size:15px;
-  line-height:1.9;
-  margin:28px 0 34px;
-}
+
 .hero-actions{
-  display:flex;
-  gap:15px;
-  align-items:center;
-  flex-wrap:wrap;
-}
-.secondary-btn{
-  padding:15px 22px;
-  border:1px solid var(--line);
-  font-size:12px;
-  font-weight:700;
-  transition:.3s;
-}
-.secondary-btn:hover{
-  border-color:var(--gold);
-  color:var(--gold2);
-}
-.hero-note{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin-top:48px;
-  color:var(--muted);
-  font-size:11px;
-}
-.note-dot{
-  width:7px;height:7px;
-  border-radius:50%;
-  background:var(--gold);
-  box-shadow:0 0 15px var(--gold);
+display:flex;
+align-items:center;
+gap:14px;
+flex-wrap:wrap;
 }
 
-/* ABSTRACT CREDIT VISUAL */
-
-.hero-visual{
-  min-height:500px;
-  position:relative;
-  display:grid;
-  place-items:center;
-  perspective:1000px;
-}
-.visual-glow{
-  position:absolute;
-  width:390px;height:390px;
-  background:rgba(28,98,144,.17);
-  filter:blur(70px);
-  border-radius:50%;
-  animation:pulse 5s infinite alternate;
-}
-@keyframes pulse{
-  to{transform:scale(1.25);opacity:.6}
-}
-.orbit{
-  position:absolute;
-  width:420px;height:420px;
-  border:1px solid rgba(215,183,122,.16);
-  border-radius:50%;
-  transform:rotateX(65deg) rotate(-20deg);
-  animation:orbit 22s linear infinite;
-}
-.orbit.two{
-  width:340px;height:340px;
-  border-color:rgba(255,255,255,.13);
-  transform:rotateX(65deg) rotate(35deg);
-  animation-direction:reverse;
-}
-@keyframes orbit{to{transform:rotateX(65deg) rotate(340deg)}}
-.orbit-dot{
-  position:absolute;
-  top:10%;left:15%;
-  width:9px;height:9px;
-  border-radius:50%;
-  background:var(--gold2);
-  box-shadow:0 0 20px var(--gold);
-}
-.score-card{
-  width:min(360px,90%);
-  padding:32px;
-  position:relative;
-  z-index:3;
-  background:linear-gradient(145deg,rgba(25,48,72,.94),rgba(9,24,41,.96));
-  border:1px solid rgba(215,183,122,.3);
-  box-shadow:0 35px 90px rgba(0,0,0,.38);
-  backdrop-filter:blur(20px);
-  transform:rotateY(-8deg) rotateX(3deg);
-  animation:cardFloat 6s ease-in-out infinite;
-}
-@keyframes cardFloat{
-  0%,100%{transform:translateY(0) rotateY(-8deg) rotateX(3deg)}
-  50%{transform:translateY(-17px) rotateY(-4deg) rotateX(1deg)}
-}
-.card-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-.card-top span{
-  font-size:10px;
-  color:var(--muted);
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-}
-.card-symbol{
-  color:var(--gold);
-  font-size:22px;
-}
-.card-title{
-  font-family:'Manrope',sans-serif;
-  font-size:24px;
-  font-weight:700;
-  margin-top:35px;
-}
-.card-description{
-  color:var(--muted);
-  font-size:11px;
-  margin-top:8px;
-  line-height:1.7;
-}
-.card-graphic{
-  height:155px;
-  margin:25px 0 20px;
-  position:relative;
-  display:grid;
-  place-items:center;
-}
-.ring{
-  width:135px;height:135px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  background:conic-gradient(var(--gold) 0deg,rgba(215,183,122,.12) 230deg,rgba(215,183,122,.12) 360deg);
-  position:relative;
-}
-.ring:before{
-  content:"";
-  position:absolute;
-  inset:9px;
-  background:#102239;
-  border-radius:50%;
-}
-.ring-content{
-  z-index:1;
-  text-align:center;
-}
-.ring-content strong{
-  display:block;
-  font-family:'Manrope',sans-serif;
-  font-size:27px;
-}
-.ring-content small{
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1px;
-}
-.card-footer{
-  display:flex;
-  justify-content:space-between;
-  border-top:1px solid var(--line);
-  padding-top:19px;
-}
-.card-footer span{
-  font-size:10px;
-  color:var(--muted);
-}
-.floating-tag{
-  position:absolute;
-  z-index:4;
-  padding:14px 18px;
-  background:rgba(18,39,59,.92);
-  border:1px solid rgba(215,183,122,.2);
-  box-shadow:0 15px 40px rgba(0,0,0,.25);
-  font-size:11px;
-  color:#e4e9ef;
-  animation:tagFloat 5s ease-in-out infinite;
-}
-.floating-tag.one{top:12%;right:-1%}
-.floating-tag.two{bottom:12%;left:0;animation-delay:1.5s}
-.floating-tag b{color:var(--gold2)}
-@keyframes tagFloat{
-  50%{transform:translateY(-12px)}
+.primary-button{
+display:inline-flex;
+align-items:center;
+gap:15px;
+padding:17px 23px;
+background:var(--blue);
+color:white;
+font-size:12px;
+font-weight:800;
+border-radius:5px;
+transition:.3s;
 }
 
-/* TRUST STRIP */
+.primary-button:hover{
+background:#244bd4;
+transform:translateY(-4px);
+box-shadow:0 15px 30px rgba(65,105,245,.22);
+}
 
-.trust-strip{
-  padding:30px 7%;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  background:rgba(255,255,255,.018);
+.secondary-button{
+padding:16px 22px;
+border:1px solid var(--border);
+border-radius:5px;
+font-size:12px;
+font-weight:700;
+transition:.3s;
 }
-.trust-inner{
-  max-width:1400px;
-  margin:auto;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:25px;
+
+.secondary-button:hover{
+border-color:var(--black);
 }
+
+.hero-trust{
+display:flex;
+align-items:center;
+gap:12px;
+margin-top:40px;
+color:var(--gray);
+font-size:11px;
+}
+
+.trust-indicator{
+height:9px;
+width:9px;
+border-radius:50%;
+background:var(--green);
+box-shadow:0 0 0 5px rgba(22,167,121,.12);
+}
+
+/* DASHBOARD */
+
+.hero-art{
+position:relative;
+min-height:500px;
+display:grid;
+place-items:center;
+}
+
+.art-blob{
+position:absolute;
+width:370px;
+height:370px;
+border-radius:50%;
+background:linear-gradient(135deg,#e6ecff,#d8f7ed);
+filter:blur(2px);
+animation:blob 8s ease-in-out infinite alternate;
+}
+
+@keyframes blob{
+to{transform:scale(1.12) rotate(20deg)}
+}
+
+.dashboard{
+position:relative;
+z-index:2;
+width:min(430px,95%);
+padding:28px;
+background:white;
+border:1px solid #e9ebf1;
+border-radius:15px;
+box-shadow:0 35px 90px rgba(30,40,70,.12);
+animation:dashboardFloat 6s ease-in-out infinite;
+}
+
+@keyframes dashboardFloat{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-14px)}
+}
+
+.dashboard-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.dashboard-brand{
+font-size:11px;
+font-weight:800;
+letter-spacing:1px;
+}
+
+.dashboard-tag{
+background:#edf1ff;
+color:var(--blue);
+font-size:9px;
+padding:7px 10px;
+border-radius:20px;
+font-weight:800;
+}
+
+.dashboard-title{
+font-family:'Manrope',sans-serif;
+font-size:21px;
+font-weight:800;
+margin-top:28px;
+}
+
+.dashboard-subtitle{
+font-size:10px;
+color:var(--gray);
+margin-top:5px;
+}
+
+.score-area{
+display:flex;
+align-items:center;
+justify-content:center;
+padding:30px 0;
+}
+
+.score-circle{
+width:165px;
+height:165px;
+border-radius:50%;
+background:conic-gradient(var(--green) 0deg 260deg,#e9edf0 260deg);
+display:grid;
+place-items:center;
+position:relative;
+}
+
+.score-circle:before{
+content:"";
+position:absolute;
+inset:11px;
+border-radius:50%;
+background:white;
+}
+
+.score-number{
+position:relative;
+z-index:1;
+text-align:center;
+}
+
+.score-number strong{
+font-family:'Manrope',sans-serif;
+font-size:43px;
+font-weight:800;
+display:block;
+}
+
+.score-number small{
+font-size:9px;
+color:var(--gray);
+letter-spacing:1px;
+}
+
+.dashboard-stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.stat-box{
+padding:15px;
+border-radius:9px;
+background:#f6f7f9;
+}
+
+.stat-box small{
+display:block;
+font-size:9px;
+color:var(--gray);
+}
+
+.stat-box strong{
+font-size:15px;
+display:block;
+margin-top:7px;
+}
+
+.stat-box.green{background:#eaf8f1}
+.stat-box.green strong{color:var(--green)}
+.stat-box.blue{background:#edf1ff}
+.stat-box.blue strong{color:var(--blue)}
+
+.dashboard-bottom{
+display:flex;
+justify-content:space-between;
+border-top:1px solid var(--border);
+padding-top:18px;
+margin-top:20px;
+font-size:9px;
+color:var(--gray);
+}
+
+.float-label{
+position:absolute;
+z-index:3;
+padding:13px 16px;
+background:white;
+border:1px solid var(--border);
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+border-radius:8px;
+font-size:10px;
+font-weight:700;
+animation:labelFloat 5s infinite ease-in-out;
+}
+
+.float-label b{color:var(--blue)}
+.float-one{top:12%;right:0}
+.float-two{bottom:12%;left:0;animation-delay:1.5s}
+
+@keyframes labelFloat{
+50%{transform:translateY(-12px)}
+}
+
+/* TRUST BAR */
+
+.trust-bar{
+padding:28px 7%;
+background:var(--black);
+color:white;
+}
+
+.trust-container{
+max-width:1400px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:20px;
+}
+
 .trust-item{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  color:#c4ced9;
-  font-size:11px;
+display:flex;
+align-items:center;
+gap:11px;
+font-size:11px;
+font-weight:600;
+color:#e4e6eb;
 }
-.trust-icon{color:var(--gold);font-size:20px}
 
-/* COMMON SECTION */
-
-section.content-section{
-  padding:120px 7%;
-  position:relative;
+.trust-icon{
+height:29px;
+width:29px;
+display:grid;
+place-items:center;
+border-radius:7px;
+font-size:14px;
 }
-.container{max-width:1400px;margin:auto}
+
+.blue-bg{background:var(--blue)}
+.green-bg{background:var(--green)}
+.orange-bg{background:var(--orange)}
+.yellow-bg{background:#d6a72c}
+
+/* COMMON SECTIONS */
+
+.section{
+padding:110px 7%;
+}
+
+.container{
+max-width:1400px;
+margin:auto;
+}
+
 .section-heading{
-  max-width:680px;
-  margin-bottom:55px;
+max-width:680px;
+margin-bottom:55px;
 }
+
 .section-heading.center{
-  text-align:center;
-  margin-left:auto;
-  margin-right:auto;
+text-align:center;
+margin-left:auto;
+margin-right:auto;
 }
-.section-heading.center .eyebrow{justify-content:center}
+
+.section-heading.center .eyebrow{
+justify-content:center;
+}
+
 .section-heading h2{
-  font-family:'Manrope',sans-serif;
-  font-size:clamp(34px,4.5vw,58px);
-  letter-spacing:-2px;
-  line-height:1.15;
-  font-weight:600;
+font-family:'Manrope',sans-serif;
+font-size:clamp(34px,4.3vw,58px);
+line-height:1.16;
+letter-spacing:-2px;
+font-weight:800;
 }
-.section-heading h2 span{color:var(--gold2)}
+
+.section-heading h2 span{color:var(--blue)}
+
 .section-heading p{
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.9;
-  margin-top:20px;
-  max-width:590px;
+font-size:14px;
+line-height:1.9;
+color:var(--gray);
+margin-top:18px;
+max-width:590px;
 }
 
 /* SERVICES */
 
 .services-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
 }
+
 .service-card{
-  padding:35px 29px;
-  background:linear-gradient(145deg,rgba(19,42,64,.8),rgba(9,24,40,.75));
-  border:1px solid var(--line);
-  min-height:265px;
-  position:relative;
-  overflow:hidden;
-  transition:.4s;
+padding:32px;
+min-height:265px;
+border:1px solid var(--border);
+border-radius:12px;
+background:white;
+transition:.4s;
+position:relative;
+overflow:hidden;
 }
-.service-card:after{
-  content:"";
-  position:absolute;
-  width:170px;height:170px;
-  right:-90px;bottom:-100px;
-  background:rgba(215,183,122,.09);
-  filter:blur(35px);
-  transition:.4s;
-}
+
 .service-card:hover{
-  transform:translateY(-8px);
-  border-color:rgba(215,183,122,.45);
+transform:translateY(-8px);
+box-shadow:0 22px 50px rgba(20,30,50,.08);
 }
-.service-card:hover:after{transform:scale(1.8)}
+
 .service-icon{
-  width:48px;height:48px;
-  display:grid;
-  place-items:center;
-  border:1px solid rgba(215,183,122,.3);
-  color:var(--gold);
-  font-size:22px;
-  margin-bottom:27px;
+width:53px;
+height:53px;
+display:grid;
+place-items:center;
+font-size:23px;
+border-radius:12px;
+margin-bottom:25px;
 }
-.service-card h3{
-  font-family:'Manrope',sans-serif;
-  font-size:19px;
-  margin-bottom:13px;
-}
-.service-card p{
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.8;
-  max-width:290px;
-}
+
+.icon-blue{background:#edf1ff;color:var(--blue)}
+.icon-green{background:#e7f7ef;color:var(--green)}
+.icon-orange{background:#fff0e8;color:var(--orange)}
+.icon-yellow{background:#fff6df;color:#c48c18}
+.icon-black{background:#f0f0f1;color:var(--black)}
+
 .service-number{
-  position:absolute;
-  top:27px;right:28px;
-  color:rgba(255,255,255,.2);
-  font-size:11px;
+position:absolute;
+right:28px;
+top:32px;
+font-size:10px;
+color:#a7aab2;
+font-weight:700;
 }
+
+.service-card h3{
+font-family:'Manrope',sans-serif;
+font-size:18px;
+font-weight:800;
+margin-bottom:12px;
+}
+
+.service-card p{
+font-size:12px;
+line-height:1.9;
+color:var(--gray);
+}
+
+/* CREDIT EXPLAINER */
+
+.credit-section{
+background:#f5f6f8;
+}
+
+.credit-layout{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:70px;
+align-items:center;
+}
+
+.credit-info p{
+color:var(--gray);
+font-size:14px;
+line-height:2;
+margin:20px 0;
+}
+
+.credit-points{
+display:grid;
+gap:15px;
+}
+
+.credit-point{
+display:flex;
+align-items:center;
+gap:13px;
+font-size:12px;
+font-weight:700;
+}
+
+.check{
+height:25px;
+width:25px;
+border-radius:50%;
+background:#e1f6eb;
+color:var(--green);
+display:grid;
+place-items:center;
+}
+
+.credit-visual{
+background:var(--black);
+color:white;
+padding:36px;
+border-radius:15px;
+position:relative;
+overflow:hidden;
+}
+
+.credit-visual:after{
+content:"";
+position:absolute;
+height:250px;
+width:250px;
+background:rgba(65,105,245,.25);
+filter:blur(70px);
+right:-100px;
+top:-100px;
+}
+
+.credit-visual h3{
+font-family:'Manrope',sans-serif;
+font-size:22px;
+position:relative;
+z-index:1;
+}
+
+.credit-visual p{
+font-size:11px;
+color:#b5bbc6;
+margin-top:10px;
+line-height:1.8;
+position:relative;
+z-index:1;
+}
+
+.credit-bars{
+display:grid;
+gap:17px;
+margin-top:35px;
+position:relative;
+z-index:1;
+}
+
+.bar-label{
+display:flex;
+justify-content:space-between;
+font-size:10px;
+margin-bottom:8px;
+}
+
+.bar-track{
+height:8px;
+border-radius:20px;
+background:#333a45;
+overflow:hidden;
+}
+
+.bar-fill{
+height:100%;
+border-radius:20px;
+animation:barLoad 1.5s ease both;
+}
+
+@keyframes barLoad{
+from{width:0}
+}
+
+.bar-one{width:85%;background:var(--green)}
+.bar-two{width:70%;background:var(--blue)}
+.bar-three{width:58%;background:var(--orange)}
 
 /* ABOUT */
 
-.about-section{
-  background:linear-gradient(100deg,rgba(14,34,54,.85),rgba(7,17,31,.2));
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-}
 .about-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:90px;
-  align-items:center;
+display:grid;
+grid-template-columns:.9fr 1.1fr;
+align-items:center;
+gap:75px;
 }
+
 .about-visual{
-  min-height:430px;
-  display:grid;
-  place-items:center;
-  position:relative;
-  border:1px solid rgba(215,183,122,.2);
-  background:
-    radial-gradient(circle at 50% 45%,rgba(37,92,129,.3),transparent 55%),
-    linear-gradient(145deg,#10263c,#081524);
-  overflow:hidden;
+min-height:400px;
+border-radius:14px;
+background:linear-gradient(145deg,#e9edff,#e3f7ef);
+display:grid;
+place-items:center;
+position:relative;
+overflow:hidden;
 }
-.about-visual:before,.about-visual:after{
-  content:"";
-  position:absolute;
-  border:1px solid rgba(215,183,122,.16);
-  border-radius:50%;
-  width:310px;height:310px;
-  animation:aboutRotate 20s linear infinite;
+
+.about-symbol{
+font-family:'Manrope',sans-serif;
+font-size:130px;
+font-weight:800;
+letter-spacing:-12px;
+color:var(--black);
+position:relative;
+z-index:1;
 }
-.about-visual:after{
-  width:230px;height:230px;
-  animation-direction:reverse;
+
+.about-label{
+position:absolute;
+bottom:25px;
+left:25px;
+background:white;
+padding:13px 17px;
+font-size:10px;
+font-weight:800;
+border-radius:6px;
 }
-@keyframes aboutRotate{to{transform:rotate(360deg)}}
-.about-emblem{
-  z-index:2;
-  text-align:center;
-}
-.about-emblem strong{
-  display:block;
-  font-family:'Manrope',sans-serif;
-  font-size:70px;
-  letter-spacing:-6px;
-  color:var(--gold2);
-}
-.about-emblem span{
-  font-size:10px;
-  letter-spacing:4px;
-  color:var(--muted);
-}
+
 .about-copy p{
-  color:var(--muted);
-  font-size:14px;
-  line-height:2;
-  margin:22px 0 30px;
+font-size:14px;
+line-height:2;
+color:var(--gray);
+margin:20px 0 27px;
 }
-.about-points{
-  display:grid;
-  gap:18px;
+
+.about-stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
 }
-.about-point{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  font-size:13px;
+
+.about-stat{
+padding:17px;
+background:var(--light);
+border-radius:8px;
 }
-.about-point i{
-  font-style:normal;
-  color:var(--gold);
-  font-size:18px;
+
+.about-stat strong{
+display:block;
+font-family:'Manrope',sans-serif;
+font-size:21px;
+}
+
+.about-stat span{
+font-size:10px;
+color:var(--gray);
 }
 
 /* PROCESS */
 
 .process-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:22px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
 }
+
 .process-card{
-  border-top:1px solid rgba(215,183,122,.5);
-  padding-top:25px;
+padding:25px;
+border:1px solid var(--border);
+border-radius:10px;
+transition:.3s;
 }
-.process-card span{
-  font-size:11px;
-  color:var(--gold);
-  letter-spacing:2px;
+
+.process-card:hover{
+background:var(--black);
+color:white;
+transform:translateY(-6px);
 }
+
+.process-number{
+font-family:'Manrope',sans-serif;
+font-size:30px;
+font-weight:800;
+color:var(--blue);
+}
+
 .process-card h3{
-  font-family:'Manrope',sans-serif;
-  font-size:19px;
-  margin:20px 0 12px;
+font-size:17px;
+margin:18px 0 12px;
 }
+
 .process-card p{
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.9;
+font-size:11px;
+line-height:1.9;
+color:var(--gray);
 }
+
+.process-card:hover p{color:#b9bec8}
 
 /* CTA */
 
-.cta-section{padding:90px 7% 120px}
+.cta-section{
+padding:80px 7% 110px;
+}
+
 .cta-panel{
-  max-width:1400px;
-  margin:auto;
-  padding:75px 8%;
-  text-align:center;
-  border:1px solid rgba(215,183,122,.3);
-  background:
-    radial-gradient(ellipse at 50% 100%,rgba(215,183,122,.12),transparent 60%),
-    linear-gradient(120deg,#112940,#0b1929);
+max-width:1400px;
+margin:auto;
+padding:75px 8%;
+background:var(--blue);
+border-radius:15px;
+color:white;
+text-align:center;
+position:relative;
+overflow:hidden;
 }
+
+.cta-panel:before{
+content:"NS";
+position:absolute;
+right:-20px;
+bottom:-100px;
+font-family:'Manrope',sans-serif;
+font-size:300px;
+font-weight:800;
+color:rgba(255,255,255,.07);
+}
+
 .cta-panel h2{
-  font-family:'Manrope',sans-serif;
-  font-size:clamp(34px,4vw,55px);
-  letter-spacing:-2px;
+font-family:'Manrope',sans-serif;
+font-size:clamp(35px,4.5vw,58px);
+letter-spacing:-2px;
+position:relative;
+z-index:1;
 }
-.cta-panel h2 span{color:var(--gold2)}
+
 .cta-panel p{
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.9;
-  margin:20px auto 30px;
-  max-width:550px;
+font-size:13px;
+line-height:1.9;
+max-width:550px;
+margin:20px auto 30px;
+color:#e4e9ff;
+position:relative;
+z-index:1;
+}
+
+.cta-button{
+display:inline-block;
+padding:16px 25px;
+background:white;
+color:var(--black);
+border-radius:5px;
+font-size:12px;
+font-weight:800;
+position:relative;
+z-index:1;
+transition:.3s;
+}
+
+.cta-button:hover{
+transform:translateY(-4px);
+box-shadow:0 15px 30px rgba(0,0,0,.2);
 }
 
 /* FOOTER */
 
 footer{
-  border-top:1px solid var(--line);
-  padding:65px 7% 25px;
-  background:#050d17;
-}
-.footer-grid{
-  max-width:1400px;
-  margin:auto;
-  display:grid;
-  grid-template-columns:1.5fr 1fr 1fr;
-  gap:60px;
-}
-.footer-about p{
-  max-width:340px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.9;
-  margin-top:20px;
-}
-.footer-col h4{
-  font-family:'Manrope',sans-serif;
-  font-size:13px;
-  margin-bottom:23px;
-}
-.footer-col a{
-  display:block;
-  font-size:12px;
-  color:var(--muted);
-  margin-bottom:14px;
-  transition:.3s;
-}
-.footer-col a:hover{color:var(--gold2)}
-.footer-bottom{
-  max-width:1400px;
-  margin:55px auto 0;
-  padding-top:22px;
-  border-top:1px solid var(--line);
-  color:#718196;
-  font-size:10px;
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
+padding:65px 7% 25px;
+background:#101114;
+color:white;
 }
 
-/* ANIMATION ON SCROLL */
+.footer-grid{
+max-width:1400px;
+margin:auto;
+display:grid;
+grid-template-columns:1.5fr 1fr 1fr;
+gap:50px;
+}
+
+.footer-about p{
+font-size:12px;
+line-height:1.9;
+color:#a5a8b0;
+max-width:330px;
+margin-top:20px;
+}
+
+.footer-col h4{
+font-size:12px;
+margin-bottom:22px;
+letter-spacing:1px;
+}
+
+.footer-col a{
+display:block;
+font-size:11px;
+color:#a5a8b0;
+margin-bottom:14px;
+transition:.3s;
+}
+
+.footer-col a:hover{color:white}
+
+.footer-bottom{
+max-width:1400px;
+margin:50px auto 0;
+border-top:1px solid #303136;
+padding-top:22px;
+display:flex;
+justify-content:space-between;
+gap:20px;
+font-size:10px;
+color:#858992;
+}
+
+/* ANIMATION */
 
 .reveal{
-  opacity:0;
-  transform:translateY(35px);
-  transition:opacity .9s ease,transform .9s ease;
+opacity:0;
+transform:translateY(35px);
+transition:.8s ease;
 }
+
 .reveal.visible{
-  opacity:1;
-  transform:translateY(0);
+opacity:1;
+transform:translateY(0);
 }
+
 .delay-1{transition-delay:.12s}
 .delay-2{transition-delay:.24s}
 .delay-3{transition-delay:.36s}
 
-.hero-content{animation:heroEnter 1s ease both}
-.hero-visual{animation:heroEnter 1.2s .15s ease both}
-@keyframes heroEnter{
-  from{opacity:0;transform:translateY(35px)}
-  to{opacity:1;transform:translateY(0)}
+.hero-content{animation:enter 1s ease both}
+.hero-art{animation:enter 1.2s .2s ease both}
+
+@keyframes enter{
+from{opacity:0;transform:translateY(35px)}
+to{opacity:1;transform:translateY(0)}
 }
 
 /* RESPONSIVE */
 
 @media(max-width:1050px){
-  .nav-links{gap:17px}
-  .nav-links a{font-size:11px}
-  .hero-inner{gap:20px}
-  .hero h1{font-size:65px}
-  .about-grid{gap:40px}
+.nav-links{gap:15px}
+.nav-links a{font-size:11px}
+.hero-container{gap:25px}
+.hero h1{font-size:65px}
+.credit-layout,.about-grid{gap:35px}
 }
+
 @media(max-width:800px){
-  header{padding:18px 6%}
-  header.scrolled{padding:13px 6%}
-  .menu-btn{display:block}
-  .nav-links{
-    display:none;
-    position:absolute;
-    top:75px;left:5%;width:90%;
-    padding:25px;
-    background:#0c1c2e;
-    border:1px solid var(--line);
-    flex-direction:column;
-    align-items:stretch;
-    gap:22px;
-  }
-  .nav-links.open{display:flex}
-  .nav-links a{font-size:13px}
-  .nav-cta{display:none}
-  .hero{
-    padding:140px 6% 70px;
-    min-height:auto;
-  }
-  .hero-inner{grid-template-columns:1fr}
-  .hero h1{font-size:clamp(47px,10vw,72px)}
-  .hero-visual{min-height:430px;margin-top:20px}
-  .floating-tag.one{right:0}
-  .trust-strip{padding:25px 6%}
-  .trust-inner{justify-content:flex-start}
-  section.content-section{padding:85px 6%}
-  .services-grid{grid-template-columns:repeat(2,1fr)}
-  .about-grid{grid-template-columns:1fr}
-  .about-visual{min-height:340px}
-  .process-grid{grid-template-columns:repeat(2,1fr)}
-  .cta-section{padding:65px 6% 85px}
-  .footer-grid{grid-template-columns:1fr 1fr;gap:35px}
-  .footer-about{grid-column:1/-1}
+header{padding:16px 6%}
+header.scrolled{padding:12px 6%}
+.menu-button{display:block}
+
+.nav-links{
+display:none;
+position:absolute;
+top:75px;
+left:5%;
+width:90%;
+background:white;
+padding:25px;
+border:1px solid var(--border);
+border-radius:10px;
+box-shadow:0 20px 40px rgba(0,0,0,.08);
+flex-direction:column;
+align-items:stretch;
+gap:22px;
 }
+
+.nav-links.open{display:flex}
+.nav-links a{font-size:13px}
+.nav-button{display:none}
+
+.hero{
+padding:135px 6% 75px;
+min-height:auto;
+}
+
+.hero-container{grid-template-columns:1fr}
+.hero h1{font-size:clamp(47px,10vw,70px)}
+.hero-art{min-height:440px;margin-top:15px}
+
+.trust-bar{padding:25px 6%}
+.trust-container{justify-content:flex-start}
+
+.section{padding:85px 6%}
+.services-grid{grid-template-columns:repeat(2,1fr)}
+.credit-layout,.about-grid{grid-template-columns:1fr}
+.credit-visual{order:2}
+.about-visual{min-height:330px}
+.process-grid{grid-template-columns:repeat(2,1fr)}
+.cta-section{padding:60px 6% 85px}
+.footer-grid{grid-template-columns:1fr 1fr;gap:35px}
+.footer-about{grid-column:1/-1}
+}
+
 @media(max-width:500px){
-  .logo-name{font-size:17px}
-  .hero h1{letter-spacing:-2.5px}
-  .hero-copy{font-size:13px}
-  .hero-visual{min-height:370px}
-  .score-card{padding:23px}
-  .orbit{width:310px;height:310px}
-  .orbit.two{width:255px;height:255px}
-  .floating-tag{font-size:9px;padding:11px}
-  .services-grid{grid-template-columns:1fr}
-  .service-card{min-height:230px}
-  .process-grid{grid-template-columns:1fr}
-  .about-emblem strong{font-size:55px}
-  .cta-panel{padding:55px 7%}
-  .footer-grid{grid-template-columns:1fr}
-  .footer-about{grid-column:auto}
-  .footer-bottom{flex-direction:column}
+.logo-text{font-size:17px}
+.hero h1{letter-spacing:-2.5px}
+.hero-description{font-size:13px}
+.hero-art{min-height:370px}
+.dashboard{padding:22px}
+.art-blob{width:290px;height:290px}
+.float-label{font-size:9px;padding:10px}
+.services-grid,.process-grid{grid-template-columns:1fr}
+.service-card{min-height:220px}
+.section-heading h2{letter-spacing:-1px}
+.about-symbol{font-size:100px}
+.credit-visual{padding:25px}
+.cta-panel{padding:55px 7%}
+.footer-grid{grid-template-columns:1fr}
+.footer-about{grid-column:auto}
+.footer-bottom{flex-direction:column}
 }
+
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms!important;
-    animation-iteration-count:1!important;
-    scroll-behavior:auto!important;
-    transition-duration:.01ms!important;
-  }
+*,*::before,*::after{
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+scroll-behavior:auto!important;
+transition-duration:.01ms!important;
+}
 }
 </style>
 </head>
 
 <body>
 
-<div class="ambient"></div>
+<div class="background"></div>
 
 <header id="header">
-  <nav class="nav">
-    <a href="#home" class="logo">
-      <div class="logo-mark">NS</div>
-      <div>
-        <div class="logo-name">NS <span>CREDIT</span></div>
-        <small>FINANCIAL CONSULTANCY</small>
-      </div>
-    </a>
+<nav class="nav">
 
-    <div class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#about">About Us</a>
-      <a href="#services">Services</a>
-      <a href="#process">Our Process</a>
-      <a href="#contact">Contact</a>
-    </div>
+<a href="#home" class="logo">
+<div class="logo-icon">NS</div>
+<div>
+<div class="logo-text">NS <span>CREDIT</span></div>
+<small>CREDIT & FINANCIAL CONSULTANCY</small>
+</div>
+</a>
 
-    <a href="#contact" class="nav-cta">GET CONSULTATION ↗</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
-  </nav>
+<div class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#about">About Us</a>
+<a href="#services">Our Services</a>
+<a href="#credit">Credit Score</a>
+<a href="#process">How It Works</a>
+<a href="#contact">Contact</a>
+</div>
+
+<a href="#contact" class="nav-button">FREE CONSULTATION ↗</a>
+<button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+
+</nav>
 </header>
 
 <main>
@@ -817,235 +1117,368 @@ footer{
 <!-- HERO -->
 
 <section class="hero" id="home">
-  <div class="hero-inner">
+<div class="hero-container">
 
-    <div class="hero-content">
-      <div class="eyebrow">YOUR CREDIT. YOUR FUTURE.</div>
+<div class="hero-content">
 
-      <h1>
-        A Clearer Path<br>
-        To Your <span>Financial</span><br>
-        Confidence.
-      </h1>
+<div class="eyebrow">NS CREDIT CONSULTANT PVT. LTD.</div>
 
-      <p class="hero-copy">
-        Understand your credit. Discover the right way forward.
-        Get professional guidance for credit report analysis,
-        credit improvement and financial readiness with NS CREDIT.
-      </p>
+<h1>
+Your Credit.<br>
+Your <span class="blue">Future.</span><br>
+Our <span class="green">Guidance.</span>
+</h1>
 
-      <div class="hero-actions">
-        <a href="#contact" class="primary-btn">GET FREE CONSULTATION <span>↗</span></a>
-        <a href="#services" class="secondary-btn">EXPLORE SERVICES →</a>
-      </div>
+<p class="hero-description">
+Understand your credit score, identify report concerns
+and explore smarter financial decisions with professional
+credit consulting and personalized guidance.
+</p>
 
-      <div class="hero-note">
-        <span class="note-dot"></span>
-        Professional credit consulting and guidance
-      </div>
-    </div>
+<div class="hero-actions">
+<a href="#contact" class="primary-button">
+GET FREE CONSULTATION <span>↗</span>
+</a>
+<a href="#services" class="secondary-button">
+EXPLORE OUR SERVICES →
+</a>
+</div>
 
-    <div class="hero-visual">
-      <div class="visual-glow"></div>
-      <div class="orbit"><span class="orbit-dot"></span></div>
-      <div class="orbit two"></div>
+<div class="hero-trust">
+<span class="trust-indicator"></span>
+Credit consulting. Report analysis. Financial guidance.
+</div>
 
-      <div class="floating-tag one">✦ <b>Credit Clarity</b><br>Know where you stand</div>
-      <div class="floating-tag two">↗ <b>Better Decisions</b><br>Move forward with confidence</div>
+</div>
 
-      <div class="score-card">
-        <div class="card-top">
-          <span>NS Credit Insights</span>
-          <div class="card-symbol">✧</div>
-        </div>
+<div class="hero-art">
 
-        <div class="card-title">Your Credit Journey</div>
-        <div class="card-description">
-          A clearer understanding of your credit profile starts here.
-        </div>
+<div class="art-blob"></div>
 
-        <div class="card-graphic">
-          <div class="ring">
-            <div class="ring-content">
-              <strong>NS</strong>
-              <small>INSIGHTS</small>
-            </div>
-          </div>
-        </div>
+<div class="float-label float-one">
+✦ <b>Credit Awareness</b><br>
+Understand your profile
+</div>
 
-        <div class="card-footer">
-          <span>Credit Awareness</span>
-          <span>Financial Guidance ↗</span>
-        </div>
-      </div>
-    </div>
+<div class="float-label float-two">
+↗ <b>Financial Clarity</b><br>
+Make informed decisions
+</div>
 
-  </div>
+<div class="dashboard">
+
+<div class="dashboard-top">
+<div class="dashboard-brand">NS CREDIT INSIGHTS</div>
+<div class="dashboard-tag">CREDIT OVERVIEW</div>
+</div>
+
+<div class="dashboard-title">Know Your Credit.</div>
+<div class="dashboard-subtitle">
+A visual example of a credit score overview.
+</div>
+
+<div class="score-area">
+<div class="score-circle">
+<div class="score-number">
+<strong>NS</strong>
+<small>CREDIT PROFILE</small>
+</div>
+</div>
+</div>
+
+<div class="dashboard-stats">
+<div class="stat-box green">
+<small>Credit awareness</small>
+<strong>Know more</strong>
+</div>
+
+<div class="stat-box blue">
+<small>Report analysis</small>
+<strong>Explore</strong>
+</div>
+</div>
+
+<div class="dashboard-bottom">
+<span>Financial guidance</span>
+<span>NS CREDIT ↗</span>
+</div>
+
+</div>
+</div>
+
+</div>
 </section>
 
-<!-- TRUST STRIP -->
+<!-- TRUST BAR -->
 
-<div class="trust-strip">
-  <div class="trust-inner">
-    <div class="trust-item"><span class="trust-icon">✧</span> Credit Report Analysis</div>
-    <div class="trust-item"><span class="trust-icon">◇</span> Credit Improvement Guidance</div>
-    <div class="trust-item"><span class="trust-icon">◎</span> Dispute Resolution Support</div>
-    <div class="trust-item"><span class="trust-icon">↗</span> Financial Readiness</div>
-  </div>
+<div class="trust-bar">
+<div class="trust-container">
+
+<div class="trust-item">
+<span class="trust-icon blue-bg">◈</span>
+Credit Report Analysis
+</div>
+
+<div class="trust-item">
+<span class="trust-icon green-bg">↗</span>
+Credit Improvement
+</div>
+
+<div class="trust-item">
+<span class="trust-icon orange-bg">◇</span>
+Dispute Resolution
+</div>
+
+<div class="trust-item">
+<span class="trust-icon yellow-bg">◎</span>
+Loan Readiness
+</div>
+
+</div>
 </div>
 
 <!-- SERVICES -->
 
-<section class="content-section" id="services">
-  <div class="container">
-    <div class="section-heading reveal">
-      <div class="eyebrow">WHAT WE DO</div>
-      <h2>Expert Guidance For Your <span>Credit Journey.</span></h2>
-      <p>
-        Explore professional credit consulting services designed
-        to help you understand your credit profile and take informed
-        steps towards your financial goals.
-      </p>
-    </div>
+<section class="section" id="services">
+<div class="container">
 
-    <div class="services-grid">
+<div class="section-heading reveal">
+<div class="eyebrow">OUR SERVICES</div>
+<h2>Everything You Need To Understand Your <span>Credit.</span></h2>
+<p>
+From credit report analysis to dispute resolution,
+explore services designed around your credit-related concerns.
+</p>
+</div>
 
-      <article class="service-card reveal">
-        <span class="service-number">01 / 06</span>
-        <div class="service-icon">◈</div>
-        <h3>Credit Report Analysis</h3>
-        <p>Understand the details of your credit report and identify areas that may need attention.</p>
-      </article>
+<div class="services-grid">
 
-      <article class="service-card reveal delay-1">
-        <span class="service-number">02 / 06</span>
-        <div class="service-icon">⌁</div>
-        <h3>Credit Improvement</h3>
-        <p>Get guidance on responsible credit practices and steps towards improving your credit profile.</p>
-      </article>
+<article class="service-card reveal">
+<span class="service-number">01 / 06</span>
+<div class="service-icon icon-blue">◈</div>
+<h3>Credit Report Analysis</h3>
+<p>Understand your credit report, review important details and identify information that may need attention.</p>
+</article>
 
-      <article class="service-card reveal delay-2">
-        <span class="service-number">03 / 06</span>
-        <div class="service-icon">◇</div>
-        <h3>Dispute Resolution</h3>
-        <p>Get assistance in identifying and addressing potential errors in your credit report.</p>
-      </article>
+<article class="service-card reveal delay-1">
+<span class="service-number">02 / 06</span>
+<div class="service-icon icon-green">↗</div>
+<h3>Credit Improvement</h3>
+<p>Explore responsible credit practices and guidance for building a healthier credit profile.</p>
+</article>
 
-      <article class="service-card reveal">
-        <span class="service-number">04 / 06</span>
-        <div class="service-icon">◎</div>
-        <h3>Loan Readiness</h3>
-        <p>Understand your credit position and prepare for more informed borrowing decisions.</p>
-      </article>
+<article class="service-card reveal delay-2">
+<span class="service-number">03 / 06</span>
+<div class="service-icon icon-orange">◇</div>
+<h3>Dispute Resolution</h3>
+<p>Get assistance in identifying potential report errors and understanding the dispute process.</p>
+</article>
 
-      <article class="service-card reveal delay-1">
-        <span class="service-number">05 / 06</span>
-        <div class="service-icon">⌘</div>
-        <h3>Commercial Credit</h3>
-        <p>Explore business credit reports and commercial credit profile support.</p>
-      </article>
+<article class="service-card reveal">
+<span class="service-number">04 / 06</span>
+<div class="service-icon icon-yellow">◎</div>
+<h3>Loan Readiness</h3>
+<p>Understand your credit position and prepare for more informed borrowing decisions.</p>
+</article>
 
-      <article class="service-card reveal delay-2">
-        <span class="service-number">06 / 06</span>
-        <div class="service-icon">✧</div>
-        <h3>Credit Consultation</h3>
-        <p>Discuss your concerns and understand the possible next steps with professional guidance.</p>
-      </article>
+<article class="service-card reveal delay-1">
+<span class="service-number">05 / 06</span>
+<div class="service-icon icon-black">⌘</div>
+<h3>Commercial Credit</h3>
+<p>Explore commercial credit reports and business credit profile support.</p>
+</article>
 
-    </div>
-  </div>
+<article class="service-card reveal delay-2">
+<span class="service-number">06 / 06</span>
+<div class="service-icon icon-blue">✧</div>
+<h3>Credit Consultation</h3>
+<p>Discuss your concerns and understand possible next steps with professional guidance.</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- CREDIT SCORE EXPLAINER -->
+
+<section class="section credit-section" id="credit">
+<div class="container credit-layout">
+
+<div class="credit-info reveal">
+<div class="eyebrow">UNDERSTAND YOUR CREDIT SCORE</div>
+
+<div class="section-heading">
+<h2>Know What Your <span>Credit Report</span> Says.</h2>
+</div>
+
+<p>
+A credit report contains important information about your
+credit history. Understanding its details can help you make
+more informed financial decisions.
+</p>
+
+<div class="credit-points">
+<div class="credit-point">
+<span class="check">✓</span>
+Understand your credit history
+</div>
+
+<div class="credit-point">
+<span class="check">✓</span>
+Identify possible report discrepancies
+</div>
+
+<div class="credit-point">
+<span class="check">✓</span>
+Learn about credit-related factors
+</div>
+
+<div class="credit-point">
+<span class="check">✓</span>
+Explore responsible credit practices
+</div>
+</div>
+
+</div>
+
+<div class="credit-visual reveal">
+<h3>Understand Your Credit Profile</h3>
+<p>
+Illustrative representation of areas commonly considered
+when reviewing credit information.
+</p>
+
+<div class="credit-bars">
+
+<div>
+<div class="bar-label">
+<span>Payment History</span>
+<span>01</span>
+</div>
+<div class="bar-track"><div class="bar-fill bar-one"></div></div>
+</div>
+
+<div>
+<div class="bar-label">
+<span>Credit Utilization</span>
+<span>02</span>
+</div>
+<div class="bar-track"><div class="bar-fill bar-two"></div></div>
+</div>
+
+<div>
+<div class="bar-label">
+<span>Credit History</span>
+<span>03</span>
+</div>
+<div class="bar-track"><div class="bar-fill bar-three"></div></div>
+</div>
+
+</div>
+</div>
+
+</div>
 </section>
 
 <!-- ABOUT -->
 
-<section class="content-section about-section" id="about">
-  <div class="container about-grid">
+<section class="section" id="about">
+<div class="container about-grid">
 
-    <div class="about-visual reveal">
-      <div class="about-emblem">
-        <strong>NS</strong>
-        <span>BUILT ON TRUST</span>
-      </div>
-    </div>
+<div class="about-visual reveal">
+<div class="about-symbol">NS.</div>
+<div class="about-label">CREDIT CONSULTING SINCE 2017</div>
+</div>
 
-    <div class="about-copy reveal">
-      <div class="eyebrow">ABOUT NS CREDIT</div>
-      <div class="section-heading">
-        <h2>Building A Better Understanding Of <span>Credit.</span></h2>
-      </div>
+<div class="about-copy reveal">
+<div class="eyebrow">ABOUT NS CREDIT</div>
 
-      <p>
-        NS Credit Consultant Pvt. Ltd., formerly known as Naman Services,
-        was established in 2017. The company focuses on credit consulting
-        and helping individuals and businesses better understand their
-        credit profiles.
-      </p>
+<div class="section-heading">
+<h2>Helping You Move Towards <span>Credit Clarity.</span></h2>
+</div>
 
-      <div class="about-points">
-        <div class="about-point"><i>✦</i> Established credit consultancy experience</div>
-        <div class="about-point"><i>✦</i> Individual and business credit support</div>
-        <div class="about-point"><i>✦</i> Guidance focused on informed decisions</div>
-      </div>
+<p>
+NS Credit Consultant Pvt. Ltd., formerly known as Naman Services,
+was established in 2017. The company focuses on credit consulting
+and supporting individuals and businesses in understanding
+their credit profiles.
+</p>
 
-      <br><br>
-      <a href="#contact" class="secondary-btn">DISCOVER NS CREDIT →</a>
-    </div>
+<div class="about-stats">
+<div class="about-stat">
+<strong>2017</strong>
+<span>Year established</span>
+</div>
 
-  </div>
+<div class="about-stat">
+<strong>65+</strong>
+<span>District consultants, as stated on the original website</span>
+</div>
+</div>
+
+</div>
+
+</div>
 </section>
 
 <!-- PROCESS -->
 
-<section class="content-section" id="process">
-  <div class="container">
-    <div class="section-heading center reveal">
-      <div class="eyebrow">HOW IT WORKS</div>
-      <h2>A Clear Process.<br><span>A Confident Beginning.</span></h2>
-      <p>Understand the journey from your first consultation to the next steps.</p>
-    </div>
+<section class="section credit-section" id="process">
+<div class="container">
 
-    <div class="process-grid">
-      <article class="process-card reveal">
-        <span>STEP 01</span>
-        <h3>Connect With Us</h3>
-        <p>Share your credit concerns and tell us what kind of guidance you need.</p>
-      </article>
+<div class="section-heading center reveal">
+<div class="eyebrow">HOW IT WORKS</div>
+<h2>A Simple Journey Towards <span>Clarity.</span></h2>
+<p>Understand the process and explore the next step for your credit concerns.</p>
+</div>
 
-      <article class="process-card reveal delay-1">
-        <span>STEP 02</span>
-        <h3>Understand Your Profile</h3>
-        <p>Review relevant credit information and understand your current position.</p>
-      </article>
+<div class="process-grid">
 
-      <article class="process-card reveal delay-2">
-        <span>STEP 03</span>
-        <h3>Explore Solutions</h3>
-        <p>Discuss suitable actions and possible ways to address identified concerns.</p>
-      </article>
+<article class="process-card reveal">
+<div class="process-number">01</div>
+<h3>Connect With Us</h3>
+<p>Tell us about your credit concerns and the guidance you are looking for.</p>
+</article>
 
-      <article class="process-card reveal delay-3">
-        <span>STEP 04</span>
-        <h3>Move Forward</h3>
-        <p>Follow an informed approach towards your credit and financial goals.</p>
-      </article>
-    </div>
-  </div>
+<article class="process-card reveal delay-1">
+<div class="process-number">02</div>
+<h3>Review Your Profile</h3>
+<p>Understand relevant details of your credit information and report.</p>
+</article>
+
+<article class="process-card reveal delay-2">
+<div class="process-number">03</div>
+<h3>Explore Solutions</h3>
+<p>Discuss possible next steps based on your credit-related concerns.</p>
+</article>
+
+<article class="process-card reveal delay-3">
+<div class="process-number">04</div>
+<h3>Move Forward</h3>
+<p>Follow an informed approach towards your financial goals.</p>
+</article>
+
+</div>
+</div>
 </section>
 
-<!-- CONTACT CTA -->
+<!-- CTA -->
 
 <section class="cta-section" id="contact">
-  <div class="cta-panel reveal">
-    <div class="eyebrow" style="justify-content:center">TAKE THE FIRST STEP</div>
-    <h2>Your Credit Journey<br>Deserves <span>Clarity.</span></h2>
-    <p>
-      Have questions about your credit profile?
-      Connect with NS CREDIT and explore the right guidance for your situation.
-    </p>
-    <a href="https://nscreditconsultant.com/" class="primary-btn">
-      VISIT OFFICIAL WEBSITE ↗
-    </a>
-  </div>
+<div class="cta-panel reveal">
+
+<h2>Ready To Understand<br>Your <span style="color:#c8d4ff">Credit Better?</span></h2>
+
+<p>
+Start a conversation with NS CREDIT and explore
+professional guidance for your credit-related concerns.
+</p>
+
+<a href="https://nscreditconsultant.com/" class="cta-button">
+VISIT OFFICIAL WEBSITE ↗
+</a>
+
+</div>
 </section>
 
 </main>
@@ -1053,87 +1486,91 @@ footer{
 <!-- FOOTER -->
 
 <footer>
-  <div class="footer-grid">
+<div class="footer-grid">
 
-    <div class="footer-about">
-      <a href="#home" class="logo">
-        <div class="logo-mark">NS</div>
-        <div>
-          <div class="logo-name">NS <span>CREDIT</span></div>
-          <small>FINANCIAL CONSULTANCY</small>
-        </div>
-      </a>
-      <p>
-        Credit consulting and financial guidance to help individuals
-        and businesses better understand their credit journey.
-      </p>
-    </div>
+<div class="footer-about">
+<a href="#home" class="logo">
+<div class="logo-icon">NS</div>
+<div>
+<div class="logo-text" style="color:white">NS <span>CREDIT</span></div>
+<small style="color:#999">CREDIT & FINANCIAL CONSULTANCY</small>
+</div>
+</a>
 
-    <div class="footer-col">
-      <h4>EXPLORE</h4>
-      <a href="#home">Home</a>
-      <a href="#about">About Us</a>
-      <a href="#services">Our Services</a>
-      <a href="#process">Our Process</a>
-    </div>
+<p>
+NS Credit Consultant Pvt. Ltd. - Credit consulting,
+report analysis and financial guidance for individuals
+and businesses.
+</p>
+</div>
 
-    <div class="footer-col">
-      <h4>OFFICIAL CONTACT</h4>
-      <a href="tel:08069277222">08069277222</a>
-      <a href="mailto:support@nscreditconsultant.com">Email Us</a>
-      <a href="https://nscreditconsultant.com/">Official Website ↗</a>
-    </div>
+<div class="footer-col">
+<h4>QUICK LINKS</h4>
+<a href="#home">Home</a>
+<a href="#about">About Us</a>
+<a href="#services">Our Services</a>
+<a href="#credit">Credit Score</a>
+<a href="#process">How It Works</a>
+</div>
 
-  </div>
+<div class="footer-col">
+<h4>CONTACT</h4>
+<a href="tel:08069277222">08069277222</a>
+<a href="mailto:support@nscreditconsultant.com">Email Support</a>
+<a href="https://nscreditconsultant.com/">Official Website ↗</a>
+</div>
 
-  <div class="footer-bottom">
-    <span>© 2026 NS CREDIT. Demo website for presentation purposes.</span>
-    <span>Designed with precision. Built for confidence.</span>
-  </div>
+</div>
+
+<div class="footer-bottom">
+<span>© 2026 NS CREDIT. Demo website for presentation purposes.</span>
+<span>Designed for clarity. Built for confidence.</span>
+</div>
+
 </footer>
 
 <script>
-/* NAVBAR SCROLL EFFECT */
 
-const header = document.getElementById("header");
+/* STICKY NAVBAR */
 
-window.addEventListener("scroll", () => {
-  header.classList.toggle("scrolled", window.scrollY > 40);
+const header=document.getElementById("header");
+
+window.addEventListener("scroll",()=>{
+header.classList.toggle("scrolled",window.scrollY>40);
 });
 
 /* MOBILE MENU */
 
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
+const menuButton=document.getElementById("menuButton");
+const navLinks=document.getElementById("navLinks");
 
-menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
-  menuBtn.textContent = navLinks.classList.contains("open") ? "×" : "☰";
+menuButton.addEventListener("click",()=>{
+navLinks.classList.toggle("open");
+menuButton.textContent=navLinks.classList.contains("open")?"×":"☰";
 });
 
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuBtn.textContent = "☰";
-  });
+document.querySelectorAll(".nav-links a").forEach(link=>{
+link.addEventListener("click",()=>{
+navLinks.classList.remove("open");
+menuButton.textContent="☰";
+});
 });
 
-/* SCROLL REVEAL ANIMATIONS */
+/* SCROLL REVEAL */
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, {
-  threshold: 0.12
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+observer.observe(el);
 });
 
-document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
-});
 </script>
 
 </body>
