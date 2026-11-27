@@ -10,216 +10,57 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
 <script src="./analytics.js" defer></script>
 
 <style>
 :root{
---bg:#eee7da;
---surface:#f8f3e9;
---surface2:#e4d8c5;
---text:#201b16;
---muted:#655d52;
---line:rgba(55,42,27,.17);
---accent:#966638;
---accent2:#c59b65;
---nav:rgba(246,239,226,.94);
---card:rgba(255,252,246,.82);
---shadow:0 25px 70px rgba(57,39,19,.13);
---input:#fffaf1;
+--bg:#eee7da;--surface:#f8f3e9;--surface2:#e4d8c5;
+--text:#201b16;--muted:#655d52;--line:rgba(55,42,27,.17);
+--accent:#966638;--accent2:#c59b65;
+--nav:rgba(246,239,226,.94);--card:rgba(255,252,246,.82);
+--shadow:0 25px 70px rgba(57,39,19,.13);--input:#fffaf1;
 }
-
 html[data-theme="night"]{
---bg:#111310;
---surface:#191b17;
---surface2:#25271f;
---text:#f5eee2;
---muted:#c0b7a9;
---line:rgba(239,222,195,.17);
---accent:#d5a76b;
---accent2:#edc58c;
---nav:rgba(17,19,16,.95);
---card:rgba(255,255,255,.055);
---shadow:0 25px 70px rgba(0,0,0,.38);
---input:#20221d;
+--bg:#111310;--surface:#191b17;--surface2:#25271f;
+--text:#f5eee2;--muted:#c0b7a9;--line:rgba(239,222,195,.17);
+--accent:#d5a76b;--accent2:#edc58c;
+--nav:rgba(17,19,16,.95);--card:rgba(255,255,255,.055);
+--shadow:0 25px 70px rgba(0,0,0,.38);--input:#20221d;
 }
-
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{
-font-family:'DM Sans',sans-serif;
-background:var(--bg);
-color:var(--text);
-overflow-x:hidden;
-transition:background .5s,color .5s
-}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .5s,color .5s}
 a{text-decoration:none;color:inherit}
 button,input,select{font:inherit}
 button{cursor:pointer}
 img{max-width:100%;display:block}
 .wrap{width:min(1280px,90%);margin:auto}
 section{position:relative}
-.eyebrow{
-display:flex;align-items:center;gap:12px;
-font-size:10px;letter-spacing:3px;
-text-transform:uppercase;color:var(--accent);
-font-weight:800
-}
-.eyebrow:before{
-content:"";width:30px;height:1px;background:var(--accent)
-}
-.title{
-font:600 clamp(38px,5vw,67px)/1.08 'Playfair Display',serif;
-letter-spacing:-1.6px
-}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);font-weight:800}
+.eyebrow:before{content:"";width:30px;height:1px;background:var(--accent)}
+.title{font:600 clamp(38px,5vw,67px)/1.08 'Playfair Display',serif;letter-spacing:-1.6px}
 .copy{font-size:14px;line-height:1.9;color:var(--muted)}
 .gold{color:var(--accent)}
 
-/* =====================================
-   PREMIUM BUTTON ANIMATION SYSTEM
-===================================== */
-
-.btn,.btn-outline,.nav-cta,.theme-toggle,.menu-btn,
-.footer-socials a,.whatsapp-float,.service a{
-position:relative;
--webkit-tap-highlight-color:transparent;
-}
-
-.btn,.btn-outline,.nav-cta{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-gap:14px;
-font-size:10px;
-font-weight:800;
-letter-spacing:1px;
-transition:
-color .3s ease,
-background .3s ease,
-border-color .3s ease,
-box-shadow .3s ease,
-transform .3s ease,
-letter-spacing .3s ease;
-}
-
-.btn{
-background:var(--accent);
-color:#fff;
-padding:17px 24px;
-border:1px solid var(--accent);
-box-shadow:0 5px 0 rgba(68,42,17,.18),0 9px 20px rgba(150,102,56,.10);
-animation:buttonBreathe 5s ease-in-out infinite;
-}
-
-.btn-outline{
-padding:16px 22px;
-border:1px solid var(--line);
-color:var(--text);
-background:transparent;
-box-shadow:0 4px 0 rgba(80,60,35,.06);
-animation:outlineBreathe 5.8s ease-in-out infinite;
-}
-
-.nav-cta{
-background:var(--accent);
-color:white;
-padding:14px 17px;
-border:1px solid var(--accent);
-box-shadow:0 4px 0 rgba(68,42,17,.16);
-animation:buttonBreathe 5.3s ease-in-out infinite;
-}
-
-@keyframes buttonBreathe{
-0%,100%{
-box-shadow:0 5px 0 rgba(68,42,17,.16),0 8px 18px rgba(150,102,56,.10)
-}
-50%{
-box-shadow:0 5px 0 rgba(68,42,17,.12),0 12px 30px rgba(197,155,101,.34),0 0 17px rgba(197,155,101,.13)
-}
-}
-
-@keyframes outlineBreathe{
-0%,100%{
-box-shadow:0 4px 0 rgba(80,60,35,.05),0 0 0 rgba(197,155,101,0)
-}
-50%{
-box-shadow:0 5px 0 rgba(80,60,35,.04),0 9px 24px rgba(197,155,101,.16)
-}
-}
-
-/* Previous premium hover animation */
-
-.btn:hover,.nav-cta:hover{
-color:white;
-transform:translateY(-3px);
-box-shadow:
-0 7px 0 rgba(68,42,17,.15),
-0 12px 26px rgba(197,155,101,.22);
-letter-spacing:1.2px;
-animation-play-state:paused;
-}
-
-.btn-outline:hover{
-color:var(--accent);
-border-color:var(--accent);
-transform:translateY(-3px);
-box-shadow:0 8px 22px rgba(197,155,101,.13);
-background:rgba(197,155,101,.045);
-letter-spacing:1.2px;
-animation-play-state:paused;
-}
-
-.theme-toggle:hover,.menu-btn:hover{
-background:var(--accent);
-color:white;
-box-shadow:0 5px 16px rgba(197,155,101,.2);
-}
-
-.footer-socials a:hover{
-background:var(--accent);
-border-color:var(--accent);
-color:white;
-transform:translateY(-3px);
-box-shadow:0 6px 17px rgba(197,155,101,.2);
-}
-
-.btn:active,.btn-outline:active,.nav-cta:active,
-.theme-toggle:active,.menu-btn:active,
-.footer-socials a:active,.whatsapp-float:active{
-transform:scale(.96);
-}
-
-.btn:focus-visible,.btn-outline:focus-visible,
-.nav-cta:focus-visible{
-animation-play-state:paused;
-}
-
+/* BUTTONS */
+.btn,.btn-outline,.nav-cta,.theme-toggle,.menu-btn,.footer-socials a,.whatsapp-float,.service a{position:relative;-webkit-tap-highlight-color:transparent}
+.btn,.btn-outline,.nav-cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;font-size:10px;font-weight:800;letter-spacing:1px;transition:all .3s}
+.btn{background:var(--accent);color:#fff;padding:17px 24px;border:1px solid var(--accent);box-shadow:0 5px 0 rgba(68,42,17,.18),0 9px 20px rgba(150,102,56,.1);animation:buttonBreathe 5s ease-in-out infinite}
+.btn-outline{padding:16px 22px;border:1px solid var(--line);color:var(--text);background:transparent;box-shadow:0 4px 0 rgba(80,60,35,.06);animation:outlineBreathe 5.8s ease-in-out infinite}
+.nav-cta{background:var(--accent);color:white;padding:14px 17px;border:1px solid var(--accent);box-shadow:0 4px 0 rgba(68,42,17,.16);animation:buttonBreathe 5.3s ease-in-out infinite}
+@keyframes buttonBreathe{0%,100%{box-shadow:0 5px 0 rgba(68,42,17,.16),0 8px 18px rgba(150,102,56,.1)}50%{box-shadow:0 5px 0 rgba(68,42,17,.12),0 12px 30px rgba(197,155,101,.34),0 0 17px rgba(197,155,101,.13)}}
+@keyframes outlineBreathe{0%,100%{box-shadow:0 4px 0 rgba(80,60,35,.05),0 0 0 rgba(197,155,101,0)}50%{box-shadow:0 5px 0 rgba(80,60,35,.04),0 9px 24px rgba(197,155,101,.16)}}
+.btn:hover,.nav-cta:hover{color:white;transform:translateY(-3px);box-shadow:0 7px 0 rgba(68,42,17,.15),0 12px 26px rgba(197,155,101,.22);animation-play-state:paused}
+.btn-outline:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 22px rgba(197,155,101,.13);background:rgba(197,155,101,.045);animation-play-state:paused}
+.btn:active,.btn-outline:active,.nav-cta:active{transform:scale(.96)}
+.btn:focus-visible,.btn-outline:focus-visible,.nav-cta:focus-visible{animation-play-state:paused}
 .form-submit{width:100%;margin-top:21px}
-
-/* Theme and menu */
-.theme-toggle,.menu-btn{
-width:41px;height:41px;
-border:1px solid var(--line);
-border-radius:50%;
-background:var(--card);
-color:var(--text);
-font-size:18px;
-transition:background .3s,color .3s,box-shadow .3s;
-}
-.menu-btn{
-display:none;
-border-radius:5px;
-}
+.theme-toggle,.menu-btn{width:41px;height:41px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--text);font-size:18px;transition:.3s}
+.menu-btn{display:none;border-radius:5px}
+.theme-toggle:hover,.menu-btn:hover{background:var(--accent);color:white}
 
 /* HEADER */
-header{
-position:fixed;top:0;left:0;width:100%;
-z-index:100;padding:18px 0;
-background:var(--nav);
-backdrop-filter:blur(22px);
-border-bottom:1px solid var(--line);
-transition:.35s
-}
+header{position:fixed;top:0;left:0;width:100%;z-index:100;padding:18px 0;background:var(--nav);backdrop-filter:blur(22px);border-bottom:1px solid var(--line);transition:.35s}
 header.scrolled{padding:10px 0}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
@@ -233,116 +74,47 @@ header.scrolled{padding:10px 0}
 .nav-actions{display:flex;align-items:center;gap:10px}
 
 /* HERO */
-.hero{
-min-height:790px;padding:155px 0 90px;
-display:flex;align-items:center;overflow:hidden;isolation:isolate
-}
-.hero:before{
-content:"";position:absolute;inset:0;pointer-events:none;
-background:linear-gradient(90deg,var(--bg) 0%,transparent 75%);
-opacity:.28
-}
-.hero:after{
-content:"";position:absolute;width:650px;height:650px;
-border:1px solid var(--accent);border-radius:50%;
-right:-260px;top:50%;transform:translateY(-50%);
-opacity:.12;pointer-events:none;animation:heroOrbit 28s linear infinite
-}
-.hero-grid{
-display:grid;grid-template-columns:1.05fr .95fr;
-gap:55px;align-items:center;position:relative;z-index:2
-}
+.hero{min-height:790px;padding:155px 0 90px;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,transparent 75%);opacity:.28}
+.hero:after{content:"";position:absolute;width:650px;height:650px;border:1px solid var(--accent);border-radius:50%;right:-260px;top:50%;transform:translateY(-50%);opacity:.12;pointer-events:none;animation:heroOrbit 28s linear infinite}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center;position:relative;z-index:2}
 .hero-copy{position:relative;z-index:3}
-.hero h1{
-font:600 clamp(54px,7vw,94px)/.99 'Playfair Display',serif;
-letter-spacing:-3px;margin:28px 0
-}
+.hero h1{font:600 clamp(54px,7vw,94px)/.99 'Playfair Display',serif;letter-spacing:-3px;margin:28px 0}
 .hero h1 em{font-weight:500;color:var(--accent)}
 .hero-desc{max-width:540px;color:var(--muted);font-size:15px;line-height:1.9}
 .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:31px}
-.hero-trust{
-display:flex;gap:12px;align-items:center;margin-top:38px;
-font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:700
-}
+.hero-trust{display:flex;gap:12px;align-items:center;margin-top:38px;font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:700}
 .hero-trust i{display:block;width:30px;height:1px;background:var(--accent)}
 .hero-visual{height:525px;position:relative;isolation:isolate}
-.hero-visual:before{
-content:"";position:absolute;width:390px;height:390px;
-border-radius:50%;border:1px solid var(--accent);
-top:45px;left:50%;transform:translateX(-50%);
-opacity:.25;animation:heroPulse 5s ease-in-out infinite;z-index:-1
-}
-.hero-visual:after{
-content:"";position:absolute;width:460px;height:460px;
-border-radius:50%;border:1px dashed var(--accent);
-top:10px;left:50%;transform:translateX(-50%);
-opacity:.13;animation:heroOrbit 45s linear infinite;z-index:-1
-}
-.hero-photo{
-position:absolute;inset:0 25px 20px 0;
-border:1px solid var(--line);padding:12px;
-background:var(--card);box-shadow:var(--shadow);
-animation:photoEnter 1.1s cubic-bezier(.2,.8,.2,1) both
-}
+.hero-visual:before{content:"";position:absolute;width:390px;height:390px;border-radius:50%;border:1px solid var(--accent);top:45px;left:50%;transform:translateX(-50%);opacity:.25;animation:heroPulse 5s ease-in-out infinite;z-index:-1}
+.hero-visual:after{content:"";position:absolute;width:460px;height:460px;border-radius:50%;border:1px dashed var(--accent);top:10px;left:50%;transform:translateX(-50%);opacity:.13;animation:heroOrbit 45s linear infinite;z-index:-1}
+.hero-photo{position:absolute;inset:0 25px 20px 0;border:1px solid var(--line);padding:12px;background:var(--card);box-shadow:var(--shadow);animation:photoEnter 1.1s cubic-bezier(.2,.8,.2,1) both}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.hero-photo:after{
-content:"";position:absolute;inset:12px;
-background:linear-gradient(0deg,rgba(10,12,11,.78),transparent 67%)
-}
+.hero-photo:after{content:"";position:absolute;inset:12px;background:linear-gradient(0deg,rgba(10,12,11,.78),transparent 67%)}
 .photo-caption{position:absolute;bottom:40px;left:38px;z-index:2;color:white}
 .photo-caption small{font-size:9px;letter-spacing:3px}
 .photo-caption h3{font:500 32px 'Playfair Display',serif;margin-top:7px}
-.score-card{
-position:absolute;right:0;bottom:0;z-index:5;
-background:var(--surface);border:1px solid var(--line);
-padding:19px;box-shadow:var(--shadow);width:225px;
-animation:floatCard 5s ease-in-out infinite
-}
+.score-card{position:absolute;right:0;bottom:0;z-index:5;background:var(--surface);border:1px solid var(--line);padding:19px;box-shadow:var(--shadow);width:225px;animation:floatCard 5s ease-in-out infinite}
 .score-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .score-card-top small{font-size:8px;letter-spacing:1.3px;color:var(--muted);font-weight:800}
 .sample-label{font-size:7px;letter-spacing:.8px;padding:5px 7px;background:var(--surface2);color:var(--accent);font-weight:800}
 .score-card-main{display:flex;align-items:center;gap:13px;margin:17px 0 12px}
-.score-ring{
-width:75px;height:75px;border-radius:50%;flex-shrink:0;
-display:grid;place-items:center;position:relative;
-background:conic-gradient(var(--accent) 0 76%,var(--surface2) 76% 100%);
-animation:ringReveal 1.8s ease both
-}
+.score-ring{width:75px;height:75px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;position:relative;background:conic-gradient(var(--accent) 0 76%,var(--surface2) 76% 100%);animation:ringReveal 1.8s ease both}
 .score-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--surface)}
-.score-ring strong{position:relative;z-index:1;font:600 22px 'Playfair Display',serif;color:var(--text)}
+.score-ring strong{position:relative;z-index:1;font:600 22px 'Playfair Display',serif}
 .score-info small{display:block;font-size:8px;letter-spacing:1px;color:var(--muted)}
 .score-info strong{display:block;font:600 16px 'Playfair Display',serif;margin-top:5px}
 .score-info span{font-size:8px;color:var(--accent);font-weight:800}
 .score-card-foot{border-top:1px solid var(--line);padding-top:11px;display:flex;align-items:center;justify-content:space-between}
-.score-card-foot span{font-size:8px;color:var(--muted)}
-.score-card-foot b{font-size:8px;color:var(--accent);letter-spacing:.5px}
-.hero-stamp{
-position:absolute;right:0;top:-18px;width:90px;height:90px;
-border:1px solid var(--accent);border-radius:50%;
-display:grid;place-items:center;text-align:center;
-font-size:8px;letter-spacing:1px;color:var(--accent);
-transform:rotate(12deg);background:var(--surface);z-index:4;
-animation:stampEnter 1s .4s both
-}
-.hero-badge{
-position:absolute;left:-35px;top:85px;z-index:6;
-padding:13px 16px;background:var(--surface);
-border:1px solid var(--line);box-shadow:var(--shadow);
-display:flex;align-items:center;gap:10px;
-animation:floatCard 6s ease-in-out infinite
-}
-.hero-badge-icon{
-width:32px;height:32px;border-radius:50%;
-display:grid;place-items:center;background:var(--surface2);
-color:var(--accent);font-size:15px
-}
+.score-card-foot span,.score-card-foot b{font-size:8px}
+.score-card-foot span{color:var(--muted)}
+.score-card-foot b{color:var(--accent)}
+.hero-stamp{position:absolute;right:0;top:-18px;width:90px;height:90px;border:1px solid var(--accent);border-radius:50%;display:grid;place-items:center;text-align:center;font-size:8px;letter-spacing:1px;color:var(--accent);transform:rotate(12deg);background:var(--surface);z-index:4;animation:stampEnter 1s .4s both}
+.hero-badge{position:absolute;left:-35px;top:85px;z-index:6;padding:13px 16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;animation:floatCard 6s ease-in-out infinite}
+.hero-badge-icon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);color:var(--accent);font-size:15px}
 .hero-badge strong{display:block;font-size:9px;letter-spacing:.5px}
 .hero-badge small{display:block;font-size:8px;color:var(--muted);margin-top:4px}
-.hero-side-note{
-position:absolute;right:-13px;top:145px;z-index:4;
-writing-mode:vertical-rl;font-size:8px;letter-spacing:3px;
-color:var(--accent);font-weight:800
-}
+.hero-side-note{position:absolute;right:-13px;top:145px;z-index:4;writing-mode:vertical-rl;font-size:8px;letter-spacing:3px;color:var(--accent);font-weight:800}
 .hero-bottom-note{display:flex;align-items:center;gap:10px;margin-top:23px;font-size:9px;color:var(--muted);letter-spacing:.7px}
 .hero-bottom-note b{color:var(--accent);font-size:13px}
 @keyframes heroOrbit{to{transform:translateY(-50%) rotate(360deg)}}
@@ -352,36 +124,35 @@ color:var(--accent);font-weight:800
 @keyframes floatCard{0%,100%{translate:0 0}50%{translate:0 -9px}}
 @keyframes ringReveal{from{transform:rotate(-80deg);opacity:.3}to{transform:rotate(0);opacity:1}}
 
-/* MARQUEE */
+/* MARQUEE + STATS */
 .marquee{overflow:hidden;background:var(--surface);border-block:1px solid var(--line);padding:18px 0}
 .marquee-track{display:flex;width:max-content;animation:marquee 32s linear infinite}
 .marquee span{padding:0 32px;white-space:nowrap;font-size:10px;letter-spacing:3px;font-weight:800;color:var(--muted)}
 .marquee b{color:var(--accent);padding-left:25px}
 @keyframes marquee{to{transform:translateX(-50%)}}
-
-/* STATS */
 .stats{padding:55px 0;background:var(--surface);border-bottom:1px solid var(--line)}
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr)}
 .stat{padding:12px 35px;border-right:1px solid var(--line)}
-.stat:first-child{padding-left:0}
-.stat:last-child{border:0}
+.stat:first-child{padding-left:0}.stat:last-child{border:0}
 .stat strong{font:600 clamp(40px,5vw,57px) 'Playfair Display',serif;color:var(--accent)}
 .stat p{font-size:10px;letter-spacing:1.5px;color:var(--muted);margin-top:8px;font-weight:800}
 
+/* FEATURES */
+.features{padding:110px 0;background:var(--surface);border-block:1px solid var(--line)}
+.center-head{text-align:center;max-width:720px;margin:0 auto 53px}
+.center-head .eyebrow{justify-content:center}
+.center-head .title{margin:20px 0}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feature{padding:30px 24px;background:var(--card);border:1px solid var(--line);transition:.35s}
+.feature:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:var(--shadow)}
+.feature-icon{font-size:27px;color:var(--accent);margin-bottom:25px}
+.feature h3{font:600 21px 'Playfair Display',serif;margin-bottom:12px}
+.feature p{font-size:12px;line-height:1.8;color:var(--muted)}
+
 /* LOAN READINESS */
 .loan-section{padding:105px 0;overflow:hidden}
-.loan-panel{
-position:relative;display:grid;grid-template-columns:1.05fr .95fr;
-gap:55px;align-items:center;padding:65px;
-background:var(--surface);border:1px solid var(--line);
-box-shadow:var(--shadow);overflow:hidden
-}
-.loan-panel:before{
-content:"FINANCIAL CLARITY";position:absolute;right:-20px;bottom:-45px;
-font:800 clamp(55px,10vw,125px) 'Manrope',sans-serif;
-letter-spacing:-7px;white-space:nowrap;color:var(--text);
-opacity:.035;pointer-events:none
-}
+.loan-panel{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center;padding:65px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.loan-panel:before{content:"FINANCIAL CLARITY";position:absolute;right:-20px;bottom:-45px;font:800 clamp(55px,10vw,125px) 'Manrope',sans-serif;letter-spacing:-7px;white-space:nowrap;color:var(--text);opacity:.035;pointer-events:none}
 .loan-content{position:relative;z-index:2}
 .loan-content .title{margin:22px 0}
 .loan-content>p{max-width:520px}
@@ -423,27 +194,11 @@ opacity:.035;pointer-events:none
 .field{display:flex;flex-direction:column;gap:9px}
 .field.full{grid-column:1/-1}
 .field label{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted)}
-.field input,.field select{
-width:100%;padding:15px 13px;background:var(--input);
-border:1px solid var(--line);color:var(--text);
-outline:none;font-size:12px;border-radius:0
-}
+.field input,.field select{width:100%;padding:15px 13px;background:var(--input);border:1px solid var(--line);color:var(--text);outline:none;font-size:12px;border-radius:0}
 .field input:focus,.field select:focus{border-color:var(--accent)}
 .field input::placeholder{color:var(--muted);opacity:.8}
 .form-note{font-size:10px!important;color:var(--muted)!important;margin:14px 0 0!important;text-align:center}
 .form-status{font-size:11px;color:var(--accent);margin-top:12px;line-height:1.6}
-
-/* FEATURES */
-.features{padding:110px 0;background:var(--surface);border-block:1px solid var(--line)}
-.center-head{text-align:center;max-width:720px;margin:0 auto 53px}
-.center-head .eyebrow{justify-content:center}
-.center-head .title{margin:20px 0}
-.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.feature{padding:30px 24px;background:var(--card);border:1px solid var(--line);transition:.35s}
-.feature:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:var(--shadow)}
-.feature-icon{font-size:27px;color:var(--accent);margin-bottom:25px}
-.feature h3{font:600 21px 'Playfair Display',serif;margin-bottom:12px}
-.feature p{font-size:12px;line-height:1.8;color:var(--muted)}
 
 /* CREDIT ISSUES */
 .issue{padding:82px 0;background:var(--surface);border-block:1px solid var(--line)}
@@ -452,213 +207,42 @@ outline:none;font-size:12px;border-radius:0
 .issue-item{padding:18px;border:1px solid var(--line);font-size:12px;color:var(--muted);background:var(--card)}
 .issue-item b{color:var(--accent);margin-right:8px}
 
-/* =====================================
-   PREMIUM SERVICE CARDS
-===================================== */
-
+/* PREMIUM SERVICE CARDS */
 .services{padding:115px 0}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:49px}
 .section-head .copy{max-width:420px}
 .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-
-.service{
-min-height:285px;
-padding:30px;
-background:var(--card);
-border:1px solid var(--line);
-position:relative;
-overflow:hidden;
-isolation:isolate;
-display:flex;
-flex-direction:column;
-align-items:flex-start;
-transition:
-transform .45s cubic-bezier(.2,.8,.2,1),
-border-color .4s,
-background .4s,
-box-shadow .4s;
-animation:cardBreathe 6.5s ease-in-out infinite;
-}
-
-.service:nth-child(2),.feature:nth-child(2),
-.review:nth-child(2),.result:nth-child(2){animation-delay:.6s}
-
-.service:nth-child(3),.feature:nth-child(3),
-.review:nth-child(3),.result:nth-child(3){animation-delay:1.2s}
-
-.service:nth-child(4),.feature:nth-child(4),
-.result:nth-child(4){animation-delay:1.8s}
-
-.service:nth-child(5){animation-delay:2.4s}
-.service:nth-child(6){animation-delay:3s}
-.service:nth-child(7){animation-delay:3.6s}
-.service:nth-child(8){animation-delay:4.2s}
-.service:nth-child(9){animation-delay:4.8s}
-
-.service:before{
-content:"";
-position:absolute;
-left:0;top:0;
-width:100%;height:3px;
-background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);
-transform:scaleX(.18);
-transform-origin:left;
-opacity:.55;
-transition:transform .5s ease,opacity .5s;
-z-index:-1
-}
-
-.service:after{
-content:"";
-position:absolute;
-width:190px;height:190px;
-border:1px solid var(--line);
-border-radius:50%;
-right:-115px;bottom:-115px;
-transition:transform .6s ease,border-color .4s;
-z-index:-1
-}
-
-.service-number{
-position:absolute;
-top:25px;right:27px;
-font:600 13px 'Playfair Display',serif;
-letter-spacing:2px;
-color:var(--accent);
-opacity:.7;
-transition:transform .4s,opacity .4s
-}
-
-.service-icon-wrap{
-width:58px;height:58px;
-display:grid;place-items:center;
-border:1px solid var(--line);
-background:var(--surface);
-margin-bottom:26px;
-position:relative;
-transition:transform .45s,border-color .4s,background .4s;
-}
-
-.service-icon-wrap:after{
-content:"";
-position:absolute;
-inset:5px;
-border:1px solid var(--line);
-transition:transform .45s,border-color .4s
-}
-
-.service-icon{
-font-size:25px;
-color:var(--accent);
-position:relative;
-z-index:1;
-transition:transform .45s,color .4s;
-}
-
-.service h3{
-font:600 23px 'Playfair Display',serif;
-margin-bottom:13px;
-line-height:1.25;
-transition:color .35s
-}
-
-.service p{
-font-size:12px;
-line-height:1.85;
-color:var(--muted);
-flex:1
-}
-
-.service a{
-display:inline-flex;
-align-items:center;
-gap:8px;
-margin-top:22px;
-font-size:10px;
-font-weight:800;
-color:var(--accent);
-letter-spacing:1px;
-position:relative;
-width:fit-content;
-transition:gap .35s,letter-spacing .35s,color .35s;
-}
-
-.service a:after,.footer-links a:after{
-content:"";
-position:absolute;
-left:0;bottom:-5px;
-width:0;height:1px;
-background:var(--accent);
-transition:width .35s
-}
-
+.service{min-height:285px;padding:30px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .4s,background .4s,box-shadow .4s;animation:cardBreathe 6.5s ease-in-out infinite}
+.service:nth-child(2){animation-delay:.6s}.service:nth-child(3){animation-delay:1.2s}.service:nth-child(4){animation-delay:1.8s}.service:nth-child(5){animation-delay:2.4s}.service:nth-child(6){animation-delay:3s}.service:nth-child(7){animation-delay:3.6s}.service:nth-child(8){animation-delay:4.2s}.service:nth-child(9){animation-delay:4.8s}
+.service:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);transform:scaleX(.18);transform-origin:left;opacity:.55;transition:.5s;z-index:-1}
+.service:after{content:"";position:absolute;width:190px;height:190px;border:1px solid var(--line);border-radius:50%;right:-115px;bottom:-115px;transition:.6s;z-index:-1}
+.service-number{position:absolute;top:25px;right:27px;font:600 13px 'Playfair Display',serif;letter-spacing:2px;color:var(--accent);opacity:.7}
+.service-icon-wrap{width:58px;height:58px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);margin-bottom:26px;position:relative;transition:.45s}
+.service-icon-wrap:after{content:"";position:absolute;inset:5px;border:1px solid var(--line);transition:.45s}
+.service-icon{font-size:25px;color:var(--accent);position:relative;z-index:1;transition:.45s}
+.service h3{font:600 23px 'Playfair Display',serif;margin-bottom:13px;line-height:1.25}
+.service p{font-size:12px;line-height:1.85;color:var(--muted);flex:1}
+.service a{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:10px;font-weight:800;color:var(--accent);letter-spacing:1px;position:relative;width:fit-content;transition:.35s;cursor:pointer}
+.service a:after,.footer-links a:after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1px;background:var(--accent);transition:width .35s}
 .service a:hover:after,.footer-links a:hover:after{width:100%}
-
-.service:hover{
-transform:translateY(-10px) scale(1.012);
-border-color:var(--accent);
-background:var(--surface);
-box-shadow:0 22px 50px rgba(70,48,22,.15),0 0 22px rgba(197,155,101,.13);
-animation-play-state:paused
-}
-
-.service:hover:before{
-transform:scaleX(1);
-opacity:1
-}
-
-.service:hover:after{
-transform:scale(1.65);
-border-color:var(--accent)
-}
-
-.service:hover .service-number{
-transform:translateY(-4px);
-opacity:1
-}
-
-.service:hover .service-icon-wrap{
-transform:translateY(-5px) rotate(-5deg);
-border-color:var(--accent);
-background:var(--surface2)
-}
-
-.service:hover .service-icon-wrap:after{
-transform:scale(.82) rotate(12deg);
-border-color:var(--accent)
-}
-
-.service:hover .service-icon{
-transform:scale(1.16) rotate(7deg);
-color:var(--accent2)
-}
-
+.service:hover{transform:translateY(-10px) scale(1.012);border-color:var(--accent);background:var(--surface);box-shadow:0 22px 50px rgba(70,48,22,.15),0 0 22px rgba(197,155,101,.13);animation-play-state:paused}
+.service:hover:before{transform:scaleX(1);opacity:1}
+.service:hover:after{transform:scale(1.65);border-color:var(--accent)}
+.service:hover .service-number{transform:translateY(-4px);opacity:1}
+.service:hover .service-icon-wrap{transform:translateY(-5px) rotate(-5deg);border-color:var(--accent);background:var(--surface2)}
+.service:hover .service-icon-wrap:after{transform:scale(.82) rotate(12deg);border-color:var(--accent)}
+.service:hover .service-icon{transform:scale(1.16) rotate(7deg);color:var(--accent2)}
 .service:hover h3{color:var(--accent)}
 .service a:hover{gap:14px;letter-spacing:1.5px}
 
 /* ABOUT */
 .about{padding:115px 0}
 .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:85px;align-items:center}
-.about-art{
-height:460px;background:var(--surface2);border:1px solid var(--line);
-display:grid;place-items:center;position:relative;overflow:hidden
-}
-.about-art:before,.about-art:after{
-content:"";position:absolute;width:350px;height:350px;
-border:1px solid var(--accent);border-radius:50%;opacity:.4
-}
+.about-art{height:460px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+.about-art:before,.about-art:after{content:"";position:absolute;width:350px;height:350px;border:1px solid var(--accent);border-radius:50%;opacity:.4}
 .about-art:after{width:245px;height:245px}
-.about-art img{
-width:270px;height:390px;object-fit:contain;
-object-position:center bottom;transform:scaleX(-1);
-position:relative;z-index:1;
-filter:drop-shadow(0 12px 18px rgba(0,0,0,.13))
-}
-.about-tag{
-position:absolute;right:0;bottom:0;background:var(--accent);
-color:white;padding:20px 27px;font-size:10px;
-letter-spacing:2px;line-height:1.8;z-index:2
-}
+.about-art img{width:270px;height:390px;object-fit:contain;object-position:center bottom;transform:scaleX(-1);position:relative;z-index:1;filter:drop-shadow(0 12px 18px rgba(0,0,0,.13))}
+.about-tag{position:absolute;right:0;bottom:0;background:var(--accent);color:white;padding:20px 27px;font-size:10px;letter-spacing:2px;line-height:1.8;z-index:2}
 .about-copy .title{margin:20px 0}
 .about-copy p{margin-bottom:18px}
 .about-points{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
@@ -674,15 +258,13 @@ letter-spacing:2px;line-height:1.8;z-index:2
 .step h3{font:600 22px 'Playfair Display',serif;margin:30px 0 13px}
 .step p{font-size:12px;line-height:1.8;color:var(--muted)}
 
-/* RESULTS */
+/* RESULTS + TESTIMONIALS */
 .results{padding:115px 0}
 .result-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
 .result{padding:33px 22px;background:var(--surface);border:1px solid var(--line);text-align:center;transition:.3s}
 .result:hover{transform:translateY(-5px);border-color:var(--accent)}
 .result strong{display:block;font:600 clamp(31px,4vw,45px) 'Playfair Display',serif;color:var(--accent)}
 .result span{display:block;font-size:10px;line-height:1.7;letter-spacing:1px;color:var(--muted);margin-top:11px}
-
-/* TESTIMONIALS */
 .testimonials{padding:110px 0;background:var(--surface);border-block:1px solid var(--line)}
 .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .review{padding:31px;background:var(--card);border:1px solid var(--line);transition:.3s}
@@ -703,29 +285,14 @@ letter-spacing:2px;line-height:1.8;z-index:2
 .why-item p{font-size:12px;color:var(--muted);line-height:1.7}
 
 /* LOCATION */
-.location-section{
-padding:105px 0;background:var(--surface);
-border-block:1px solid var(--line);overflow:hidden
-}
+.location-section{padding:105px 0;background:var(--surface);border-block:1px solid var(--line);overflow:hidden}
 .location-heading{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:40px}
 .location-heading .title{margin-top:18px}
 .location-heading .copy{max-width:390px}
 .location-layout{display:grid;grid-template-columns:.78fr 1.22fr;gap:25px;align-items:stretch}
-.location-info{
-padding:38px;background:var(--bg);border:1px solid var(--line);
-display:flex;flex-direction:column;justify-content:center;
-position:relative;overflow:hidden
-}
-.location-info:after{
-content:"NS";position:absolute;right:-15px;bottom:-55px;
-font:800 180px 'Manrope',sans-serif;color:var(--accent);
-opacity:.055;pointer-events:none
-}
-.location-pin-icon{
-width:54px;height:54px;border:1px solid var(--line);
-border-radius:50%;display:grid;place-items:center;
-color:var(--accent);font-size:24px;margin-bottom:25px
-}
+.location-info{padding:38px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.location-info:after{content:"NS";position:absolute;right:-15px;bottom:-55px;font:800 180px 'Manrope',sans-serif;color:var(--accent);opacity:.055;pointer-events:none}
+.location-pin-icon{width:54px;height:54px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--accent);font-size:24px;margin-bottom:25px}
 .location-info h3{font:600 29px 'Playfair Display',serif;margin-bottom:15px}
 .location-address{font-size:13px;line-height:1.9;color:var(--muted);position:relative;z-index:1}
 .location-meta{display:grid;gap:15px;margin:27px 0;position:relative;z-index:1}
@@ -733,50 +300,29 @@ color:var(--accent);font-size:24px;margin-bottom:25px
 .location-meta b{color:var(--accent);font-size:15px}
 .location-actions{display:flex;flex-wrap:wrap;gap:10px;position:relative;z-index:1}
 .location-actions .btn,.location-actions .btn-outline{font-size:9px;padding:15px 17px}
-.location-map-wrap{
-position:relative;min-height:440px;background:var(--surface2);
-border:1px solid var(--line);padding:10px;box-shadow:var(--shadow)
-}
+.location-map-wrap{position:relative;min-height:440px;background:var(--surface2);border:1px solid var(--line);padding:10px;box-shadow:var(--shadow)}
 .location-map-wrap iframe{width:100%;height:100%;min-height:420px;border:0;display:block;filter:grayscale(.15) contrast(.98)}
-.map-label{
-position:absolute;top:22px;left:22px;z-index:2;
-background:var(--surface);border:1px solid var(--line);
-padding:11px 15px;box-shadow:0 8px 25px rgba(0,0,0,.12);
-pointer-events:none
-}
+.map-label{position:absolute;top:22px;left:22px;z-index:2;background:var(--surface);border:1px solid var(--line);padding:11px 15px;box-shadow:0 8px 25px rgba(0,0,0,.12);pointer-events:none}
 .map-label strong{display:block;font-size:10px;letter-spacing:1px}
 .map-label small{display:block;font-size:8px;color:var(--muted);margin-top:4px}
 .map-disclaimer{font-size:10px;line-height:1.7;color:var(--muted);margin-top:16px}
 
-/* CTA */
+/* CTA + FOOTER */
 .cta{padding:25px 0 110px}
-.cta-panel{
-padding:78px 8%;background:#211e19;color:#f7f0e5;
-display:flex;align-items:center;justify-content:space-between;
-gap:35px;position:relative;overflow:hidden
-}
-.cta-panel:before{
-content:"NS CREDIT";position:absolute;right:-30px;bottom:-65px;
-white-space:nowrap;font:800 130px 'Manrope',sans-serif;
-color:rgba(255,255,255,.055);letter-spacing:-8px
-}
+.cta-panel{padding:78px 8%;background:#211e19;color:#f7f0e5;display:flex;align-items:center;justify-content:space-between;gap:35px;position:relative;overflow:hidden}
+.cta-panel:before{content:"NS CREDIT";position:absolute;right:-30px;bottom:-65px;white-space:nowrap;font:800 130px 'Manrope',sans-serif;color:rgba(255,255,255,.055);letter-spacing:-8px}
 .cta-copy{position:relative;z-index:1;max-width:680px}
 .cta-copy .eyebrow{color:#dfb77f}
 .cta-copy h2{font:500 clamp(37px,5vw,62px)/1.1 'Playfair Display',serif;margin:21px 0}
 .cta-copy p{font-size:13px;line-height:1.9;color:#d0c6b8}
 .cta-panel .btn{position:relative;z-index:1;white-space:nowrap;background:#bd8d53;border-color:#bd8d53}
-
-/* FOOTER */
 footer{padding:75px 0 25px;background:var(--surface);border-top:1px solid var(--line)}
 .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:48px}
 .footer-about p{font-size:12px;line-height:1.9;color:var(--muted);max-width:310px;margin-top:18px}
 .footer-tagline{font:500 19px 'Playfair Display',serif;color:var(--accent);margin-top:18px}
 .footer-socials{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
-.footer-socials a{
-width:34px;height:34px;border:1px solid var(--line);
-display:grid;place-items:center;font-size:10px;
-font-weight:800;color:var(--muted);transition:.25s
-}
+.footer-socials a{width:34px;height:34px;border:1px solid var(--line);display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--muted);transition:.25s}
+.footer-socials a:hover{background:var(--accent);border-color:var(--accent);color:white;transform:translateY(-3px)}
 .footer-links{display:flex;flex-direction:column;gap:14px}
 .footer-links a,.footer-links p{font-size:11px;line-height:1.7;color:var(--muted);position:relative;width:fit-content}
 .footer-links a:hover{color:var(--accent)}
@@ -786,86 +332,55 @@ footer h4{font-size:10px;letter-spacing:2px;margin-bottom:21px}
 .footer-bottom{border-top:1px solid var(--line);padding-top:21px;display:flex;justify-content:space-between;gap:25px;font-size:10px;color:var(--muted);line-height:1.8}
 .disclaimer{max-width:570px;text-align:right}
 
-/* WHATSAPP */
-.whatsapp-float{
-position:fixed;right:23px;bottom:23px;z-index:150;
-width:59px;height:59px;border-radius:50%;
-background:#20bd68;color:white;display:grid;place-items:center;
-box-shadow:0 10px 30px rgba(0,0,0,.23);
-transition:box-shadow .3s;
-animation:whatsappPulse 2.2s ease-in-out infinite
-}
-.whatsapp-float:before{
-content:"";position:absolute;inset:-5px;
-border:2px solid rgba(32,189,104,.6);
-border-radius:50%;animation:whatsappRing 2.2s ease-out infinite;
-pointer-events:none
-}
-.whatsapp-float:after{
-content:"";position:absolute;inset:-5px;
-border:1px solid rgba(32,189,104,.45);
-border-radius:50%;animation:whatsappRing 2.2s ease-out infinite 1.1s;
-pointer-events:none
-}
+/* WHATSAPP + CARD PULSE */
+.whatsapp-float{position:fixed;right:23px;bottom:23px;z-index:150;width:59px;height:59px;border-radius:50%;background:#20bd68;color:white;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.23);transition:box-shadow .3s;animation:whatsappPulse 2.2s ease-in-out infinite}
+.whatsapp-float:before,.whatsapp-float:after{content:"";position:absolute;inset:-5px;border:2px solid rgba(32,189,104,.6);border-radius:50%;animation:whatsappRing 2.2s ease-out infinite;pointer-events:none}
+.whatsapp-float:after{border-width:1px;animation-delay:1.1s}
 .whatsapp-float svg{width:29px;height:29px;fill:currentColor;position:relative;z-index:2}
-@keyframes whatsappPulse{
-0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.23),0 0 0 0 rgba(32,189,104,.25)}
-50%{box-shadow:0 10px 30px rgba(0,0,0,.23),0 0 0 8px rgba(32,189,104,.10)}
-}
-@keyframes whatsappRing{
-0%{transform:scale(.85);opacity:.8}
-100%{transform:scale(1.55);opacity:0}
-}
-
-/* CARD BREATHING ANIMATION */
-@keyframes cardBreathe{
-0%,100%{
-box-shadow:0 0 0 rgba(197,155,101,0);
-border-color:var(--line)
-}
-50%{
-box-shadow:0 10px 28px rgba(150,102,56,.09);
-border-color:rgba(197,155,101,.42)
-}
-}
-
-/* Apply subtle pulse to the other content cards */
-.feature,.result,.review,.why-item,.issue-item,
-.loan-mini,.step,.form-card,.location-info,.location-map-wrap{
-animation:cardBreathe 6.8s ease-in-out infinite;
-}
-
+@keyframes whatsappPulse{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.23),0 0 0 0 rgba(32,189,104,.25)}50%{box-shadow:0 10px 30px rgba(0,0,0,.23),0 0 0 8px rgba(32,189,104,.1)}}
+@keyframes whatsappRing{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.55);opacity:0}}
+@keyframes cardBreathe{0%,100%{box-shadow:0 0 0 rgba(197,155,101,0);border-color:var(--line)}50%{box-shadow:0 10px 28px rgba(150,102,56,.09);border-color:rgba(197,155,101,.42)}}
+.feature,.result,.review,.why-item,.issue-item,.loan-mini,.step,.form-card,.location-info,.location-map-wrap{animation:cardBreathe 6.8s ease-in-out infinite}
 .feature:nth-child(2),.result:nth-child(2),.review:nth-child(2){animation-delay:.7s}
 .feature:nth-child(3),.result:nth-child(3),.review:nth-child(3){animation-delay:1.4s}
 .feature:nth-child(4),.result:nth-child(4){animation-delay:2.1s}
-
-.feature:hover,.result:hover,.review:hover,.why-item:hover,
-.issue-item:hover,.loan-mini:hover,.step:hover,
-.form-card:hover,.location-info:hover,.location-map-wrap:hover{
-animation-play-state:paused;
-border-color:var(--accent)
-}
-
-/* REVEAL */
+.feature:hover,.result:hover,.review:hover,.why-item:hover,.issue-item:hover,.loan-mini:hover,.step:hover,.form-card:hover,.location-info:hover,.location-map-wrap:hover{animation-play-state:paused;border-color:var(--accent)}
 .reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
 .reveal.show{opacity:1;transform:translateY(0)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 
+/* SERVICE DETAILS MODAL */
+.service-modal{position:fixed;inset:0;z-index:999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.76);backdrop-filter:blur(12px)}
+.service-modal.active{display:flex}
+.service-modal-box{width:min(900px,100%);max-height:90vh;overflow-y:auto;background:var(--surface);border:1px solid var(--accent);box-shadow:0 30px 100px rgba(0,0,0,.45);padding:35px;position:relative;animation:modalEnter .4s ease both}
+@keyframes modalEnter{from{opacity:0;transform:translateY(25px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.service-modal-close{position:absolute;right:18px;top:15px;width:38px;height:38px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:22px;cursor:pointer}
+.service-modal-kicker{font-size:10px;letter-spacing:3px;color:var(--accent);font-weight:800;margin-bottom:15px}
+.service-modal-box h2{font:600 clamp(30px,5vw,45px) 'Playfair Display',serif;margin-bottom:13px;padding-right:35px}
+.service-modal-description{font-size:13px;line-height:1.9;color:var(--muted);margin-bottom:25px}
+.service-plan-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.service-plan{padding:22px;background:var(--card);border:1px solid var(--line);transition:.3s}
+.service-plan:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:var(--shadow)}
+.service-plan h3{font:600 21px 'Playfair Display',serif;margin-bottom:10px}
+.service-plan-price{font:600 30px 'Playfair Display',serif;color:var(--accent)}
+.service-plan-duration{font-size:10px;color:var(--muted);letter-spacing:1px;margin:5px 0 17px}
+.service-plan ul{list-style:none;display:grid;gap:10px;margin-bottom:20px}
+.service-plan li{font-size:11px;line-height:1.6;color:var(--muted)}
+.service-plan li:before{content:"✦";color:var(--accent);margin-right:9px}
+.service-modal-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.service-modal-actions a{flex:1;min-width:160px}
+.service-modal-note{font-size:10px;color:var(--muted);line-height:1.7;margin-top:20px;border-top:1px solid var(--line);padding-top:15px}
+.modal-open{overflow:hidden}
+
 /* RESPONSIVE */
 @media(max-width:1050px){
-.nav-links{gap:12px}
-.nav-links a{font-size:9px}
-.hero-grid{gap:28px}
-.consult-grid,.about-grid{gap:40px}
-.footer-grid{grid-template-columns:1fr 1fr}
-.loan-panel{padding:45px;gap:30px}
-.hero-badge{left:-15px}
+.nav-links{gap:12px}.nav-links a{font-size:9px}.hero-grid{gap:28px}
+.consult-grid,.about-grid{gap:40px}.footer-grid{grid-template-columns:1fr 1fr}
+.loan-panel{padding:45px;gap:30px}.hero-badge{left:-15px}
 }
 @media(max-width:800px){
-.nav-links{gap:10px}
-.nav-links a{font-size:8px}
-.nav-cta{display:none}
-.hero-grid{gap:25px}
+.nav-links{gap:10px}.nav-links a{font-size:8px}
+.nav-cta{display:none}.hero-grid{gap:25px}
 .feature-grid{grid-template-columns:repeat(2,1fr)}
 .hero-visual{transform:scale(.95);transform-origin:center}
 .location-layout{grid-template-columns:1fr}
@@ -874,19 +389,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .location-map-wrap iframe{min-height:370px}
 }
 @media(max-width:700px){
-.wrap{width:90%}
-header{padding:12px 0}
-.brand img{width:38px;height:38px}
-.brand-name{font-size:17px}
+.wrap{width:90%}header{padding:12px 0}
+.brand img{width:38px;height:38px}.brand-name{font-size:17px}
 .menu-btn{display:block}
-.nav-links{
-display:none;position:absolute;top:100%;left:0;width:100%;
-background:var(--surface);padding:24px 5%;
-border-bottom:1px solid var(--line);
-flex-direction:column;align-items:flex-start;gap:20px
-}
-.nav-links.open{display:flex}
-.nav-links a{font-size:11px}
+.nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:var(--surface);padding:24px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:20px}
+.nav-links.open{display:flex}.nav-links a{font-size:11px}
 .hero{min-height:auto;padding:125px 0 65px}
 .hero-grid,.consult-grid,.about-grid,.issue-grid,.why-grid{grid-template-columns:1fr}
 .hero h1{font-size:clamp(52px,14vw,76px)}
@@ -895,44 +402,32 @@ flex-direction:column;align-items:flex-start;gap:20px
 .hero-stamp{width:70px;height:70px;font-size:7px;right:0;top:-12px}
 .hero-badge{left:-5px;top:48px;padding:9px 11px}
 .hero-badge-icon{width:27px;height:27px}
-.hero-badge strong{font-size:8px}
-.hero-badge small{font-size:7px}
+.hero-badge strong{font-size:8px}.hero-badge small{font-size:7px}
 .hero-side-note{right:-5px;top:115px;font-size:7px}
 .score-card{width:190px;padding:14px;right:0;bottom:0}
-.score-ring{width:62px;height:62px}
-.score-ring strong{font-size:19px}
+.score-ring{width:62px;height:62px}.score-ring strong{font-size:19px}
 .score-info strong{font-size:14px}
-.photo-caption{left:25px;bottom:30px}
-.photo-caption h3{font-size:25px}
+.photo-caption{left:25px;bottom:30px}.photo-caption h3{font-size:25px}
 .hero-visual:before{width:300px;height:300px;top:35px}
 .hero-visual:after{width:350px;height:350px;top:10px}
-.stats{padding:35px 0}
-.stats-grid{grid-template-columns:1fr}
+.stats{padding:35px 0}.stats-grid{grid-template-columns:1fr}
 .stat,.stat:first-child{padding:17px 0;border-right:0;border-bottom:1px solid var(--line)}
 .stat:last-child{border:0}
 .loan-section{padding:70px 0}
 .loan-panel{grid-template-columns:1fr;padding:29px 22px;gap:35px}
-.loan-content .title{font-size:42px}
-.loan-points{gap:13px}
-.loan-point{font-size:11px}
-.loan-visual{padding:20px}
+.loan-content .title{font-size:42px}.loan-points{gap:13px}
+.loan-point{font-size:11px}.loan-visual{padding:20px}
 .consult,.services,.about,.results,.why{padding:80px 0}
 .form-card{padding:26px 19px}
-.form-grid{grid-template-columns:1fr}
-.field.full{grid-column:auto}
+.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}
 .feature-grid,.service-grid{grid-template-columns:1fr 1fr}
-.feature{padding:21px 15px}
-.feature h3{font-size:18px}
+.feature{padding:21px 15px}.feature h3{font-size:18px}
 .service{padding:22px 17px;min-height:270px}
-.service h3{font-size:18px}
-.service-number{top:19px;right:18px}
+.service h3{font-size:18px}.service-number{top:19px;right:18px}
 .service-icon-wrap{width:51px;height:51px;margin-bottom:21px}
-.section-head{display:block}
-.section-head .copy{margin-top:18px}
-.issue-list{gap:8px}
-.issue-item{padding:13px 10px;font-size:10px}
-.about-art{height:330px}
-.about-art img{width:210px;height:285px}
+.section-head{display:block}.section-head .copy{margin-top:18px}
+.issue-list{gap:8px}.issue-item{padding:13px 10px;font-size:10px}
+.about-art{height:330px}.about-art img{width:210px;height:285px}
 .about-points{grid-template-columns:1fr}
 .steps{grid-template-columns:1fr 1fr}
 .step{padding:23px 14px;border-bottom:1px solid var(--line)}
@@ -940,8 +435,7 @@ flex-direction:column;align-items:flex-start;gap:20px
 .step:nth-child(3),.step:nth-child(4){border-bottom:0}
 .step h3{font-size:18px;margin:22px 0 10px}
 .result-grid{grid-template-columns:1fr 1fr}
-.result{padding:22px 12px}
-.review-grid{grid-template-columns:1fr}
+.result{padding:22px 12px}.review-grid{grid-template-columns:1fr}
 .why-list{grid-template-columns:1fr 1fr}
 .cta-panel{padding:50px 25px;display:block}
 .cta-panel .btn{margin-top:25px}
@@ -959,25 +453,21 @@ flex-direction:column;align-items:flex-start;gap:20px
 .location-map-wrap iframe{min-height:318px}
 .location-actions{flex-direction:column}
 .location-actions a{width:100%;justify-content:center}
+.service-modal{padding:10px}
+.service-modal-box{padding:28px 18px}
+.service-plan-grid{grid-template-columns:1fr}
 }
 @media(max-width:390px){
 .feature-grid,.service-grid{grid-template-columns:1fr}
 .hero-actions{align-items:stretch;flex-direction:column}
 .hero-actions a{width:100%}
 .hero-visual{height:350px}
-.hero-badge{top:35px}
-.hero-side-note{display:none}
+.hero-badge{top:35px}.hero-side-note{display:none}
 .why-list{grid-template-columns:1fr}
 .loan-mini strong{font-size:18px}
 }
-
-/* Reduced motion accessibility */
 @media(prefers-reduced-motion:reduce){
-*,*:before,*:after{
-animation:none!important;
-transition:none!important;
-scroll-behavior:auto!important
-}
+*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .reveal{opacity:1;transform:none}
 }
 </style>
@@ -1019,17 +509,14 @@ scroll-behavior:auto!important
 
 <section class="hero" id="home">
 <div class="wrap hero-grid">
-
 <div class="hero-copy reveal">
 <div class="eyebrow">NS CREDIT SOLUTIONS · ESTABLISHED 2017</div>
 <h1>Improve Your<br>Credit. <em>Improve</em><br>Your Life.</h1>
 <p class="hero-desc">NS Credit Solutions helps you understand your credit profile, address credit report concerns and explore the right financial steps. Trusted credit experts helping you improve your CIBIL score awareness and work towards a more secure financial future.</p>
-
 <div class="hero-actions">
 <a class="btn" href="#consultation">GET FREE CONSULTATION ↗</a>
 <a class="btn-outline" href="#services">EXPLORE SERVICES ↗</a>
 </div>
-
 <div class="hero-trust"><i></i> RESTORING CREDIT · REBUILDING TRUST</div>
 <div class="hero-bottom-note"><b>✦</b> PROFESSIONAL CREDIT GUIDANCE SINCE 2017</div>
 </div>
@@ -1039,25 +526,17 @@ scroll-behavior:auto!important
 <img src="https://nscreditconsultant.com/public/images/header/Indian-man.png" alt="NS Credit Solutions credit guidance">
 <div class="photo-caption"><small>YOUR CREDIT JOURNEY</small><h3>A better-informed tomorrow.</h3></div>
 </div>
-
 <div class="hero-stamp">TRUSTED<br>GUIDANCE<br>EST. 2017</div>
-
 <div class="hero-badge">
 <div class="hero-badge-icon">✦</div>
 <div><strong>EXPERT GUIDANCE</strong><small>Support that understands</small></div>
 </div>
-
 <div class="hero-side-note">RESTORING CREDIT · REBUILDING TRUST</div>
-
 <div class="score-card">
 <div class="score-card-top"><small>YOUR CREDIT PROFILE</small><span class="sample-label">SAMPLE</span></div>
 <div class="score-card-main">
 <div class="score-ring"><strong>750</strong></div>
-<div class="score-info">
-<small>ILLUSTRATIVE SCORE</small>
-<strong>Know Your Score</strong>
-<span>UNDERSTAND YOUR PROFILE</span>
-</div>
+<div class="score-info"><small>ILLUSTRATIVE SCORE</small><strong>Know Your Score</strong><span>UNDERSTAND YOUR PROFILE</span></div>
 </div>
 <div class="score-card-foot"><span>Example visual · Not a live score</span><b>LEARN MORE ↗</b></div>
 </div>
@@ -1066,14 +545,7 @@ scroll-behavior:auto!important
 </section>
 
 <div class="marquee"><div class="marquee-track">
-<span>TRACK YOUR CREDIT <b>✦</b></span>
-<span>IMPROVE YOUR CREDIT <b>✦</b></span>
-<span>SECURE YOUR FUTURE <b>✦</b></span>
-<span>RESTORING CREDIT <b>✦</b></span>
-<span>REBUILDING TRUST <b>✦</b></span>
-<span>TRACK YOUR CREDIT <b>✦</b></span>
-<span>IMPROVE YOUR CREDIT <b>✦</b></span>
-<span>SECURE YOUR FUTURE <b>✦</b></span>
+<span>TRACK YOUR CREDIT <b>✦</b></span><span>IMPROVE YOUR CREDIT <b>✦</b></span><span>SECURE YOUR FUTURE <b>✦</b></span><span>RESTORING CREDIT <b>✦</b></span><span>REBUILDING TRUST <b>✦</b></span><span>TRACK YOUR CREDIT <b>✦</b></span><span>IMPROVE YOUR CREDIT <b>✦</b></span><span>SECURE YOUR FUTURE <b>✦</b></span>
 </div></div>
 
 <section class="stats"><div class="wrap stats-grid">
@@ -1132,7 +604,6 @@ scroll-behavior:auto!important
 </div></section>
 
 <section class="consult" id="consultation"><div class="wrap consult-grid">
-
 <div class="consult-copy reveal">
 <div class="eyebrow">LET'S GET STARTED</div>
 <h2 class="title">Get your <span class="gold">free credit</span> consultation.</h2>
@@ -1150,39 +621,20 @@ scroll-behavior:auto!important
 <p>Fill the form below and our team can connect with you.</p>
 <form id="consultForm">
 <div class="form-grid">
-<div class="field">
-<label for="fullName">FULL NAME *</label>
-<input id="fullName" name="name" placeholder="Enter your full name" required>
-</div>
-<div class="field">
-<label for="mobile">MOBILE NUMBER *</label>
-<input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required>
-</div>
-<div class="field">
-<label for="city">CITY *</label>
-<input id="city" name="city" placeholder="Enter your city" required>
-</div>
-<div class="field">
-<label for="issue">SELECT YOUR ISSUE *</label>
+<div class="field"><label for="fullName">FULL NAME *</label><input id="fullName" name="name" placeholder="Enter your full name" required></div>
+<div class="field"><label for="mobile">MOBILE NUMBER *</label><input id="mobile" name="mobile" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" required></div>
+<div class="field"><label for="city">CITY *</label><input id="city" name="city" placeholder="Enter your city" required></div>
+<div class="field"><label for="issue">SELECT YOUR ISSUE *</label>
 <select id="issue" name="issue" required>
 <option value="">Choose your concern</option>
-<option>Low CIBIL Score</option>
-<option>Credit Report Analysis</option>
-<option>Incorrect Credit Report Entry</option>
-<option>Loan Rejection</option>
-<option>Payment History Concern</option>
-<option>Commercial Credit Report</option>
-<option>Business Credit Concern</option>
-<option>Other</option>
-</select>
-</div>
+<option>Low CIBIL Score</option><option>Credit Report Analysis</option><option>Incorrect Credit Report Entry</option><option>Loan Rejection</option><option>Payment History Concern</option><option>Commercial Credit Report</option><option>Business Credit Concern</option><option>Other</option>
+</select></div>
 </div>
 <button class="btn form-submit" type="submit">GET FREE CONSULTATION ↗</button>
 <p class="form-note">Your information will be shared with NS Credit through WhatsApp to initiate contact.</p>
 <div id="formStatus" class="form-status" aria-live="polite"></div>
 </form>
 </div>
-
 </div></section>
 
 <section class="issue"><div class="wrap issue-grid">
@@ -1202,6 +654,7 @@ scroll-behavior:auto!important
 </div>
 </div></section>
 
+<!-- SERVICES: buttons open the detailed service modal -->
 <section class="services" id="services"><div class="wrap">
 <div class="section-head reveal">
 <div>
@@ -1212,79 +665,68 @@ scroll-behavior:auto!important
 </div>
 
 <div class="service-grid">
-
 <article class="service reveal">
-<span class="service-number">01</span>
-<div class="service-icon-wrap"><div class="service-icon">◈</div></div>
+<span class="service-number">01</span><div class="service-icon-wrap"><div class="service-icon">◈</div></div>
 <h3>Check Credit Score</h3>
 <p>Understand your credit score and learn more about the factors that can influence your credit profile.</p>
 <a href="https://nscreditconsultant.com/get-credit-score" target="_blank" rel="noopener noreferrer">CHECK CREDIT SCORE ↗</a>
 </article>
 
 <article class="service reveal">
-<span class="service-number">02</span>
-<div class="service-icon-wrap"><div class="service-icon">▤</div></div>
+<span class="service-number">02</span><div class="service-icon-wrap"><div class="service-icon">▤</div></div>
 <h3>Credit Report Analysis</h3>
 <p>Review personal credit report information and understand entries that may need attention.</p>
-<a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">EXPLORE SERVICE ↗</a>
+<a href="#" class="open-service-modal" data-service="analysis">EXPLORE SERVICE ↗</a>
 </article>
 
 <article class="service reveal">
-<span class="service-number">03</span>
-<div class="service-icon-wrap"><div class="service-icon">⌁</div></div>
+<span class="service-number">03</span><div class="service-icon-wrap"><div class="service-icon">⌁</div></div>
 <h3>Dispute Resolution</h3>
 <p>Identify potentially inaccurate credit report information and understand the process for raising a dispute.</p>
-<a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">EXPLORE SERVICE ↗</a>
+<a href="#" class="open-service-modal" data-service="dispute">EXPLORE SERVICE ↗</a>
 </article>
 
 <article class="service reveal">
-<span class="service-number">04</span>
-<div class="service-icon-wrap"><div class="service-icon">◎</div></div>
+<span class="service-number">04</span><div class="service-icon-wrap"><div class="service-icon">◎</div></div>
 <h3>CIBIL Score Improvement</h3>
 <p>Get guidance on credit habits, report concerns and practical steps towards improving your credit profile.</p>
-<a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">EXPLORE SERVICE ↗</a>
+<a href="#" class="open-service-modal" data-service="improvement">EXPLORE SERVICE ↗</a>
 </article>
 
 <article class="service reveal">
-<span class="service-number">05</span>
-<div class="service-icon-wrap"><div class="service-icon">◉</div></div>
+<span class="service-number">05</span><div class="service-icon-wrap"><div class="service-icon">◉</div></div>
 <h3>CIBIL MSME Rank</h3>
 <p>Understand your MSME credit ranking and get insights into business credit information and eligibility factors.</p>
-<a href="#consultation">ENQUIRE NOW ↗</a>
+<a href="#" class="open-service-modal" data-service="enterprise">EXPLORE PLANS ↗</a>
 </article>
 
 <article class="service reveal">
-<span class="service-number">06</span>
-<div class="service-icon-wrap"><div class="service-icon">▥</div></div>
+<span class="service-number">06</span><div class="service-icon-wrap"><div class="service-icon">▥</div></div>
 <h3>Commercial Credit Report</h3>
 <p>Understand commercial credit information to help businesses review their credit position and financial profile.</p>
-<a href="#consultation">ENQUIRE NOW ↗</a>
+<a href="#" class="open-service-modal" data-service="enterprise">EXPLORE PLANS ↗</a>
 </article>
 
 <article class="service reveal">
-<span class="service-number">07</span>
-<div class="service-icon-wrap"><div class="service-icon">◇</div></div>
+<span class="service-number">07</span><div class="service-icon-wrap"><div class="service-icon">◇</div></div>
 <h3>Consumer Individual Report</h3>
 <p>Review personal credit report information and understand the factors that may affect your credit score.</p>
-<a href="#consultation">ENQUIRE NOW ↗</a>
+<a href="#" class="open-service-modal" data-service="analysis">EXPLORE PLANS ↗</a>
 </article>
 
 <article class="service reveal">
-<span class="service-number">08</span>
-<div class="service-icon-wrap"><div class="service-icon">♧</div></div>
+<span class="service-number">08</span><div class="service-icon-wrap"><div class="service-icon">♧</div></div>
 <h3>Security & Support</h3>
 <p>Dedicated professional assistance with a focus on confidentiality and careful handling of shared information.</p>
-<a href="#consultation">ENQUIRE NOW ↗</a>
+<a href="#" class="open-service-modal" data-service="support">EXPLORE PLANS ↗</a>
 </article>
 
 <article class="service reveal">
-<span class="service-number">09</span>
-<div class="service-icon-wrap"><div class="service-icon">✦</div></div>
+<span class="service-number">09</span><div class="service-icon-wrap"><div class="service-icon">✦</div></div>
 <h3>Franchise Registration</h3>
 <p>Interested in connecting with NS Credit Solutions as a franchise partner? Visit the official registration page to learn more.</p>
 <a href="https://nscreditconsultant.com/franchise-register" target="_blank" rel="noopener noreferrer">FRANCHISE ENQUIRY ↗</a>
 </article>
-
 </div>
 </div></section>
 <section class="about" id="about"><div class="wrap about-grid">
@@ -1342,9 +784,21 @@ scroll-behavior:auto!important
 <p class="copy">Client testimonials published on the NS Credit Solutions website.</p>
 </div>
 <div class="review-grid">
-<article class="review reveal"><div class="stars">★★★★★</div><blockquote>“NS CREDIT SOLUTIONS helped me improve my CIBIL score and I got my personal loan approved within weeks. Highly recommended!”</blockquote><div class="review-person"><div class="avatar">R</div><div><strong>Ravi Kumar</strong><small>Published client testimonial</small></div></div></article>
-<article class="review reveal"><div class="stars">★★★★★</div><blockquote>“Their highly professional and supportive team explained everything clearly, removing the bad entries on my report quickly and very efficiently.”</blockquote><div class="review-person"><div class="avatar">P</div><div><strong>Pooja Singh</strong><small>Published client testimonial</small></div></div></article>
-<article class="review reveal"><div class="stars">★★★★★</div><blockquote>“Excellent service and a transparent process! My frustrating credit issues were resolved surprisingly fast, getting my business loan finally approved.”</blockquote><div class="review-person"><div class="avatar">R</div><div><strong>Rishika Singh</strong><small>Published client testimonial</small></div></div></article>
+<article class="review reveal">
+<div class="stars">★★★★★</div>
+<blockquote>“NS CREDIT SOLUTIONS helped me improve my CIBIL score and I got my personal loan approved within weeks. Highly recommended!”</blockquote>
+<div class="review-person"><div class="avatar">R</div><div><strong>Ravi Kumar</strong><small>Published client testimonial</small></div></div>
+</article>
+<article class="review reveal">
+<div class="stars">★★★★★</div>
+<blockquote>“Their highly professional and supportive team explained everything clearly, removing the bad entries on my report quickly and very efficiently.”</blockquote>
+<div class="review-person"><div class="avatar">P</div><div><strong>Pooja Singh</strong><small>Published client testimonial</small></div></div>
+</article>
+<article class="review reveal">
+<div class="stars">★★★★★</div>
+<blockquote>“Excellent service and a transparent process! My frustrating credit issues were resolved surprisingly fast, getting my business loan finally approved.”</blockquote>
+<div class="review-person"><div class="avatar">R</div><div><strong>Rishika Singh</strong><small>Published client testimonial</small></div></div>
+</article>
 </div>
 </div></section>
 
@@ -1447,9 +901,9 @@ scroll-behavior:auto!important
 <div class="footer-links">
 <a href="https://nscreditconsultant.com/get-credit-score" target="_blank" rel="noopener noreferrer">Check Credit Score ↗</a>
 <a href="https://nscreditconsultant.com/franchise-register" target="_blank" rel="noopener noreferrer">Franchise Registration ↗</a>
-<a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">Credit Report Analysis ↗</a>
-<a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">Dispute Resolution ↗</a>
-<a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">CIBIL Score Improvement ↗</a>
+<a href="#services">Credit Report Analysis</a>
+<a href="#services">Dispute Resolution</a>
+<a href="#services">CIBIL Score Improvement</a>
 <a href="#loan-readiness">Loan Readiness Tool</a>
 </div>
 </div>
@@ -1476,6 +930,86 @@ scroll-behavior:auto!important
 
 </div>
 
+<!-- SERVICE DETAILS POPUP -->
+<div class="service-modal" id="serviceModal" aria-hidden="true">
+<div class="service-modal-box" role="dialog" aria-modal="true" aria-labelledby="serviceModalTitle">
+<button class="service-modal-close" id="closeServiceModal" aria-label="Close popup">×</button>
+<div class="service-modal-kicker">NS CREDIT SOLUTIONS · SERVICE DETAILS</div>
+<h2 id="serviceModalTitle">Explore Our Services</h2>
+<p class="service-modal-description" id="serviceModalDescription">Explore the available service plans and support.</p>
+
+<div class="service-plan-grid">
+
+<article class="service-plan">
+<h3>STARTER PLAN</h3>
+<div class="service-plan-price">₹9,999</div>
+<div class="service-plan-duration">PROGRAM DURATION · 3 MONTHS</div>
+<ul>
+<li>Review of existing credit profile</li>
+<li>Identification of reporting gaps</li>
+<li>Personalised guidance on action steps</li>
+<li>Support during program period</li>
+</ul>
+<a class="btn plan-enquiry" data-plan="STARTER PLAN · ₹9,999 · 3 Months" href="https://wa.me/918069277222" target="_blank" rel="noopener noreferrer">GET STARTED ↗</a>
+</article>
+
+<article class="service-plan">
+<h3>GROWTH PLAN</h3>
+<div class="service-plan-price">₹14,999</div>
+<div class="service-plan-duration">PROGRAM DURATION · 6 MONTHS</div>
+<ul>
+<li>In-depth credit assessment</li>
+<li>Dispute initiation and tracking</li>
+<li>Periodic progress reviews</li>
+<li>Tailored improvement roadmap</li>
+<li>Credit counselling support</li>
+</ul>
+<a class="btn plan-enquiry" data-plan="GROWTH PLAN · ₹14,999 · 6 Months" href="https://wa.me/918069277222" target="_blank" rel="noopener noreferrer">CHOOSE PLAN ↗</a>
+</article>
+
+<article class="service-plan">
+<h3>PRIORITY PLAN</h3>
+<div class="service-plan-price">₹18,999</div>
+<div class="service-plan-duration">PROGRAM DURATION · 12 MONTHS</div>
+<ul>
+<li>Dedicated relationship support</li>
+<li>Ongoing monitoring</li>
+<li>Issue follow-up and closure</li>
+<li>Scheduled review sessions</li>
+<li>Strategic recommendations</li>
+</ul>
+<a class="btn plan-enquiry" data-plan="PRIORITY PLAN · ₹18,999 · 12 Months" href="https://wa.me/918069277222" target="_blank" rel="noopener noreferrer">CHOOSE PLAN ↗</a>
+</article>
+
+<article class="service-plan">
+<h3>ENTERPRISE PLAN</h3>
+<div class="service-plan-price">₹29,999</div>
+<div class="service-plan-duration">PROGRAM DURATION · 12 MONTHS</div>
+<ul>
+<li>Commercial credit profile evaluation</li>
+<li>Senior credit expert support</li>
+<li>CMR enhancement roadmap</li>
+<li>Reporting discrepancies resolution</li>
+<li>Periodic strategic reviews</li>
+<li>Financial health check for partners</li>
+</ul>
+<a class="btn plan-enquiry" data-plan="ENTERPRISE PLAN · ₹29,999 · 12 Months" href="https://wa.me/918069277222" target="_blank" rel="noopener noreferrer">CONTACT US ↗</a>
+</article>
+
+</div>
+
+<div class="service-modal-actions">
+<a class="btn" id="modalWhatsApp" href="https://wa.me/918069277222" target="_blank" rel="noopener noreferrer">WHATSAPP NOW ↗</a>
+<a class="btn-outline" href="tel:08069277222">CALL NOW ↗</a>
+</div>
+
+<p class="service-modal-note">
+Plan details and prices are displayed as listed on the original NS Credit Solutions service page. Credit score improvement timelines and outcomes may vary depending on individual credit profiles. NS Credit Solutions is a consultancy, not a bank or NBFC.
+</p>
+</div>
+</div>
+
+<!-- FLOATING WHATSAPP -->
 <a class="whatsapp-float" href="https://wa.me/918069277222" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
 <svg viewBox="0 0 32 32" aria-hidden="true">
 <path d="M16 .7A15.2 15.2 0 0 0 2.9 23.6L1 31l7.6-2A15.2 15.2 0 1 0 16 .7zm0 27.7a12.5 12.5 0 0 1-6.4-1.8l-.5-.3-4.5 1.2 1.2-4.4-.3-.5A12.5 12.5 0 1 1 16 28.4zm6.9-9.3c-.4-.2-2.2-1.1-2.5-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.2-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.7-.6-.6-.9-.6h-.7c-.2 0-.7.1-1.1.5-.4.4-1.4 1.3-1.4 3.2s1.4 3.7 1.6 4c.2.3 2.8 4.2 6.7 5.9.9.4 1.6.6 2.1.7.9.3 1.7.2 2.3.1.7-.1 2.2-.9 2.5-1.8.3-.9.3-1.7.2-1.8-.1-.2-.4-.3-.8-.5z"/>
@@ -1487,6 +1021,7 @@ const root=document.documentElement;
 const toggle=document.getElementById("themeToggle");
 const frame=document.getElementById("animationLayer");
 
+/* THEME */
 function setTheme(theme){
 root.setAttribute("data-theme",theme);
 toggle.textContent=theme==="night"?"☀":"☾";
@@ -1496,7 +1031,7 @@ localStorage.setItem("ns-credit-theme",theme);
 }catch(e){}
 
 if(frame.contentWindow){
-frame.contentWindow.postMessage({type:"NS_THEME",theme},"*");
+frame.contentWindow.postMessage({type:"NS_THEME",theme:theme},"*");
 }
 }
 
@@ -1578,9 +1113,87 @@ const message=
 "Issue: "+issue;
 
 status.textContent="Opening WhatsApp with your consultation details...";
-
 const url="https://wa.me/918069277222?text="+encodeURIComponent(message);
 window.open(url,"_blank","noopener");
+});
+
+/* SERVICE DETAILS MODAL */
+const serviceModal=document.getElementById("serviceModal");
+const closeServiceModal=document.getElementById("closeServiceModal");
+const modalTitle=document.getElementById("serviceModalTitle");
+const modalDescription=document.getElementById("serviceModalDescription");
+const modalWhatsApp=document.getElementById("modalWhatsApp");
+
+const serviceContent={
+analysis:{
+title:"Credit Report Analysis",
+description:"A structured program to review your credit profile, understand report entries, identify reporting gaps and explore practical next steps."
+},
+dispute:{
+title:"Dispute Resolution",
+description:"Understand potentially inaccurate credit report information and the process for raising and tracking disputes with the relevant credit bureau or reporting institution."
+},
+improvement:{
+title:"CIBIL Score Improvement",
+description:"Explore credit assessment, practical improvement guidance, progress reviews and support designed around your credit profile. Outcomes and timelines vary."
+},
+enterprise:{
+title:"Business & Commercial Credit Services",
+description:"Explore support for commercial credit profile evaluation, CIBIL MSME Rank awareness, CMR-related guidance and business credit concerns."
+},
+support:{
+title:"Confidentiality & Dedicated Support",
+description:"Explore available support options, review sessions and guidance for your credit-related concerns. Your requirements can be discussed with the NS Credit team."
+}
+};
+
+function openServiceModal(serviceKey){
+const content=serviceContent[serviceKey]||serviceContent.analysis;
+
+modalTitle.textContent=content.title;
+modalDescription.textContent=content.description;
+
+const message="Hello NS Credit Solutions, I would like to know more about "+content.title+" and your available plans.";
+modalWhatsApp.href="https://wa.me/918069277222?text="+encodeURIComponent(message);
+
+serviceModal.classList.add("active");
+serviceModal.setAttribute("aria-hidden","false");
+document.body.classList.add("modal-open");
+closeServiceModal.focus();
+}
+
+function hideServiceModal(){
+serviceModal.classList.remove("active");
+serviceModal.setAttribute("aria-hidden","true");
+document.body.classList.remove("modal-open");
+}
+
+document.querySelectorAll(".open-service-modal").forEach(button=>{
+button.addEventListener("click",function(e){
+e.preventDefault();
+openServiceModal(this.dataset.service);
+});
+});
+
+closeServiceModal.addEventListener("click",hideServiceModal);
+
+serviceModal.addEventListener("click",function(e){
+if(e.target===serviceModal){
+hideServiceModal();
+}
+});
+
+document.addEventListener("keydown",function(e){
+if(e.key==="Escape" && serviceModal.classList.contains("active")){
+hideServiceModal();
+}
+});
+
+/* PLAN-SPECIFIC WHATSAPP ENQUIRY */
+document.querySelectorAll(".plan-enquiry").forEach(button=>{
+const plan=button.dataset.plan;
+const message="Hello NS Credit Solutions, I am interested in the "+plan+". Please share the next steps.";
+button.href="https://wa.me/918069277222?text="+encodeURIComponent(message);
 });
 
 /* INITIAL PAGE READY */
