@@ -1606,3 +1606,98 @@ for (let i = 0; i < 22; i++) {
 }
 
 }
+/* Golden flash effect */
+function createButtonFlash(x, y) {
+
+    if (reducedMotion) return;
+
+    const flash = document.createElement("span");
+
+    flash.className = "button-flash";
+
+    flash.style.left = x + "px";
+    flash.style.top = y + "px";
+    flash.style.width = "55px";
+    flash.style.height = "55px";
+
+    document.body.appendChild(flash);
+
+    flash.addEventListener("animationend", () => {
+        flash.remove();
+    }, { once: true });
+}
+
+
+/* BUTTON INTERACTION ENGINE */
+interactiveButtons.forEach(button => {
+
+    button.addEventListener("click", function(e) {
+
+        if (reducedMotion) return;
+
+        const rect = button.getBoundingClientRect();
+
+        const x = Number.isFinite(e.clientX) && e.clientX !== 0
+            ? e.clientX
+            : rect.left + rect.width / 2;
+
+        const y = Number.isFinite(e.clientY) && e.clientY !== 0
+            ? e.clientY
+            : rect.top + rect.height / 2;
+
+        createRipple(button, x, y);
+        createParticleBurst(x, y, button);
+        createButtonFlash(x, y);
+
+    });
+
+});
+
+
+/* BUTTON HOVER GLOW */
+if (finePointer && !reducedMotion) {
+
+    interactiveButtons.forEach(button => {
+
+        button.addEventListener("pointerenter", () => {
+            button.style.setProperty(
+                "--button-glow",
+                "rgba(197,155,101,.25)"
+            );
+        });
+
+        button.addEventListener("pointerleave", () => {
+            button.style.removeProperty("--button-glow");
+        });
+
+    });
+
+}
+
+
+/* CLEANUP: REMOVE OLD EFFECT ELEMENTS */
+document.addEventListener("visibilitychange", () => {
+
+    if (document.hidden) {
+
+        document.querySelectorAll(
+            ".button-particle,.button-flash,.button-ripple"
+        ).forEach(element => element.remove());
+
+    }
+
+});
+
+
+/* INITIAL PAGE READY */
+window.addEventListener("load", () => {
+
+    document.body.classList.add("page-loaded");
+
+});
+
+
+</script>
+
+</body>
+</html>
