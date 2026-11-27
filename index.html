@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" data-theme="day">
 <head>
 <meta charset="UTF-8">
@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-
 <script src="./analytics.js" defer></script>
 
 <style>
@@ -66,28 +65,126 @@ header.scrolled{padding:10px 0}
 .nav-cta{background:var(--accent);color:white;padding:14px 17px;font-size:9px;font-weight:800;letter-spacing:.7px}
 .menu-btn{display:none;border-radius:5px}
 
-/* HERO */
-.hero{min-height:790px;padding:155px 0 90px;display:flex;align-items:center;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,transparent 75%);opacity:.28}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center;position:relative;z-index:2}
-.hero h1{font:600 clamp(54px,7vw,94px)/.99 'Playfair Display',serif;letter-spacing:-3px;margin:28px 0}
+/* HERO - PREMIUM UPGRADE */
+.hero{
+min-height:790px;padding:155px 0 90px;display:flex;align-items:center;
+overflow:hidden;isolation:isolate
+}
+.hero:before{
+content:"";position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(90deg,var(--bg) 0%,transparent 75%);opacity:.28
+}
+.hero:after{
+content:"";position:absolute;width:650px;height:650px;border:1px solid var(--accent);
+border-radius:50%;right:-260px;top:50%;transform:translateY(-50%);
+opacity:.12;pointer-events:none;animation:heroOrbit 28s linear infinite
+}
+.hero-grid{
+display:grid;grid-template-columns:1.05fr .95fr;gap:55px;
+align-items:center;position:relative;z-index:2
+}
+.hero-copy{position:relative;z-index:3}
+.hero h1{
+font:600 clamp(54px,7vw,94px)/.99 'Playfair Display',serif;
+letter-spacing:-3px;margin:28px 0
+}
 .hero h1 em{font-weight:500;color:var(--accent)}
 .hero-desc{max-width:540px;color:var(--muted);font-size:15px;line-height:1.9}
 .hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:31px}
-.hero-trust{display:flex;gap:12px;align-items:center;margin-top:38px;font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:700}
+.hero-trust{
+display:flex;gap:12px;align-items:center;margin-top:38px;
+font-size:10px;letter-spacing:1px;color:var(--muted);font-weight:700
+}
 .hero-trust i{display:block;width:30px;height:1px;background:var(--accent)}
-.hero-visual{height:525px;position:relative}
-.hero-photo{position:absolute;inset:0 25px 20px 0;border:1px solid var(--line);padding:12px;background:var(--card);box-shadow:var(--shadow)}
+.hero-visual{height:525px;position:relative;isolation:isolate}
+.hero-visual:before{
+content:"";position:absolute;width:390px;height:390px;border-radius:50%;
+border:1px solid var(--accent);top:45px;left:50%;transform:translateX(-50%);
+opacity:.25;animation:heroPulse 5s ease-in-out infinite;z-index:-1
+}
+.hero-visual:after{
+content:"";position:absolute;width:460px;height:460px;border-radius:50%;
+border:1px dashed var(--accent);top:10px;left:50%;transform:translateX(-50%);
+opacity:.13;animation:heroOrbit 45s linear infinite;z-index:-1
+}
+.hero-photo{
+position:absolute;inset:0 25px 20px 0;border:1px solid var(--line);
+padding:12px;background:var(--card);box-shadow:var(--shadow);
+animation:photoEnter 1.1s cubic-bezier(.2,.8,.2,1) both
+}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.hero-photo:after{content:"";position:absolute;inset:12px;background:linear-gradient(0deg,rgba(10,12,11,.72),transparent 65%)}
+.hero-photo:after{
+content:"";position:absolute;inset:12px;
+background:linear-gradient(0deg,rgba(10,12,11,.78),transparent 67%)
+}
 .photo-caption{position:absolute;bottom:40px;left:38px;z-index:2;color:white}
 .photo-caption small{font-size:9px;letter-spacing:3px}
 .photo-caption h3{font:500 32px 'Playfair Display',serif;margin-top:7px}
-.score-card{position:absolute;right:0;bottom:0;z-index:3;background:var(--surface);border:1px solid var(--line);padding:23px;box-shadow:var(--shadow);width:200px}
-.score-card small{font-size:9px;letter-spacing:1.5px;color:var(--muted)}
-.score-card strong{display:block;font:600 28px 'Playfair Display',serif;margin:10px 0 5px}
-.score-card span{font-size:9px;color:var(--accent);font-weight:700}
-.hero-stamp{position:absolute;right:0;top:-18px;width:90px;height:90px;border:1px solid var(--accent);border-radius:50%;display:grid;place-items:center;text-align:center;font-size:8px;letter-spacing:1px;color:var(--accent);transform:rotate(12deg);background:var(--surface)}
+.score-card{
+position:absolute;right:0;bottom:0;z-index:5;background:var(--surface);
+border:1px solid var(--line);padding:19px;box-shadow:var(--shadow);
+width:225px;animation:floatCard 5s ease-in-out infinite
+}
+.score-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.score-card-top small{font-size:8px;letter-spacing:1.3px;color:var(--muted);font-weight:800}
+.sample-label{
+font-size:7px;letter-spacing:.8px;padding:5px 7px;
+background:var(--surface2);color:var(--accent);font-weight:800
+}
+.score-card-main{display:flex;align-items:center;gap:13px;margin:17px 0 12px}
+.score-ring{
+width:75px;height:75px;border-radius:50%;flex-shrink:0;
+display:grid;place-items:center;position:relative;
+background:conic-gradient(var(--accent) 0 76%,var(--surface2) 76% 100%);
+animation:ringReveal 1.8s ease both
+}
+.score-ring:before{
+content:"";position:absolute;inset:7px;border-radius:50%;background:var(--surface)
+}
+.score-ring strong{position:relative;z-index:1;font:600 22px 'Playfair Display',serif;color:var(--text)}
+.score-info small{display:block;font-size:8px;letter-spacing:1px;color:var(--muted)}
+.score-info strong{display:block;font:600 16px 'Playfair Display',serif;margin-top:5px}
+.score-info span{font-size:8px;color:var(--accent);font-weight:800}
+.score-card-foot{
+border-top:1px solid var(--line);padding-top:11px;
+display:flex;align-items:center;justify-content:space-between
+}
+.score-card-foot span{font-size:8px;color:var(--muted)}
+.score-card-foot b{font-size:8px;color:var(--accent);letter-spacing:.5px}
+.hero-stamp{
+position:absolute;right:0;top:-18px;width:90px;height:90px;
+border:1px solid var(--accent);border-radius:50%;display:grid;place-items:center;
+text-align:center;font-size:8px;letter-spacing:1px;color:var(--accent);
+transform:rotate(12deg);background:var(--surface);z-index:4;
+animation:stampEnter 1s .4s both
+}
+.hero-badge{
+position:absolute;left:-35px;top:85px;z-index:6;padding:13px 16px;
+background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+display:flex;align-items:center;gap:10px;animation:floatCard 6s ease-in-out infinite
+}
+.hero-badge-icon{
+width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+background:var(--surface2);color:var(--accent);font-size:15px
+}
+.hero-badge strong{display:block;font-size:9px;letter-spacing:.5px}
+.hero-badge small{display:block;font-size:8px;color:var(--muted);margin-top:4px}
+.hero-side-note{
+position:absolute;right:-13px;top:145px;z-index:4;
+writing-mode:vertical-rl;font-size:8px;letter-spacing:3px;color:var(--accent);
+font-weight:800
+}
+.hero-bottom-note{
+display:flex;align-items:center;gap:10px;margin-top:23px;
+font-size:9px;color:var(--muted);letter-spacing:.7px
+}
+.hero-bottom-note b{color:var(--accent);font-size:13px}
+@keyframes heroOrbit{to{transform:translateY(-50%) rotate(360deg)}}
+@keyframes heroPulse{0%,100%{transform:translateX(-50%) scale(.96);opacity:.15}50%{transform:translateX(-50%) scale(1.04);opacity:.35}}
+@keyframes photoEnter{from{opacity:0;transform:translateX(35px) scale(.97)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes stampEnter{from{opacity:0;transform:rotate(-20deg) scale(.7)}to{opacity:1;transform:rotate(12deg) scale(1)}}
+@keyframes floatCard{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes ringReveal{from{transform:rotate(-80deg);opacity:.3}to{transform:rotate(0);opacity:1}}
 
 /* MARQUEE */
 .marquee{overflow:hidden;background:var(--surface);border-block:1px solid var(--line);padding:18px 0}
@@ -196,18 +293,7 @@ header.scrolled{padding:10px 0}
 .about-art{height:460px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
 .about-art:before,.about-art:after{content:"";position:absolute;width:350px;height:350px;border:1px solid var(--accent);border-radius:50%;opacity:.4}
 .about-art:after{width:245px;height:245px}
-
-/* ABOUT PHOTO - REPLACES NS TEXT */
-.about-art img{
-width:270px;
-height:390px;
-object-fit:contain;
-object-position:center bottom;
-transform:scaleX(-1);
-position:relative;
-z-index:1;
-filter:drop-shadow(0 12px 18px rgba(0,0,0,.13));
-}
+.about-art img{width:270px;height:390px;object-fit:contain;object-position:center bottom;transform:scaleX(-1);position:relative;z-index:1;filter:drop-shadow(0 12px 18px rgba(0,0,0,.13))}
 .about-tag{position:absolute;right:0;bottom:0;background:var(--accent);color:white;padding:20px 27px;font-size:10px;letter-spacing:2px;line-height:1.8;z-index:2}
 .about-copy .title{margin:20px 0}
 .about-copy p{margin-bottom:18px}
@@ -292,11 +378,13 @@ footer h4{font-size:10px;letter-spacing:2px;margin-bottom:21px}
 .hero-grid{gap:28px}.consult-grid,.about-grid{gap:40px}
 .footer-grid{grid-template-columns:1fr 1fr}
 .loan-panel{padding:45px;gap:30px}
+.hero-badge{left:-15px}
 }
 @media(max-width:800px){
 .nav-links{gap:10px}.nav-links a{font-size:8px}
 .nav-cta{display:none}.hero-grid{gap:25px}
 .feature-grid{grid-template-columns:repeat(2,1fr)}
+.hero-visual{transform:scale(.95);transform-origin:center}
 }
 @media(max-width:700px){
 .wrap{width:90%}
@@ -310,9 +398,22 @@ header{padding:12px 0}
 .hero{min-height:auto;padding:125px 0 65px}
 .hero-grid,.consult-grid,.about-grid,.issue-grid,.why-grid{grid-template-columns:1fr}
 .hero h1{font-size:clamp(52px,14vw,76px)}
-.hero-visual{height:390px;margin-top:15px}
-.hero-stamp{width:70px;height:70px;font-size:7px}
-.score-card{width:165px;padding:16px}
+.hero-visual{height:390px;margin-top:25px;transform:none}
+.hero-photo{inset:0 17px 17px 0}
+.hero-stamp{width:70px;height:70px;font-size:7px;right:0;top:-12px}
+.hero-badge{left:-5px;top:48px;padding:9px 11px}
+.hero-badge-icon{width:27px;height:27px}
+.hero-badge strong{font-size:8px}
+.hero-badge small{font-size:7px}
+.hero-side-note{right:-5px;top:115px;font-size:7px}
+.score-card{width:190px;padding:14px;right:0;bottom:0}
+.score-ring{width:62px;height:62px}
+.score-ring strong{font-size:19px}
+.score-info strong{font-size:14px}
+.photo-caption{left:25px;bottom:30px}
+.photo-caption h3{font-size:25px}
+.hero-visual:before{width:300px;height:300px;top:35px}
+.hero-visual:after{width:350px;height:350px;top:10px}
 .stats{padding:35px 0}
 .stats-grid{grid-template-columns:1fr}
 .stat,.stat:first-child{padding:17px 0;border-right:0;border-bottom:1px solid var(--line)}
@@ -360,6 +461,9 @@ header{padding:12px 0}
 .feature-grid,.service-grid{grid-template-columns:1fr}
 .hero-actions{align-items:stretch;flex-direction:column}
 .hero-actions a{width:100%}
+.hero-visual{height:350px}
+.hero-badge{top:35px}
+.hero-side-note{display:none}
 .why-list{grid-template-columns:1fr}
 .loan-mini strong{font-size:18px}
 }
@@ -400,23 +504,57 @@ header{padding:12px 0}
 <main>
 <section class="hero" id="home">
 <div class="wrap hero-grid">
-<div class="reveal">
+
+<div class="hero-copy reveal">
 <div class="eyebrow">NS CREDIT SOLUTIONS · ESTABLISHED 2017</div>
 <h1>Improve Your<br>Credit. <em>Improve</em><br>Your Life.</h1>
 <p class="hero-desc">NS Credit Solutions helps you understand your credit profile, address credit report concerns and explore the right financial steps. Trusted credit experts helping you improve your CIBIL score awareness and work towards a more secure financial future.</p>
+
 <div class="hero-actions">
 <a class="btn" href="#consultation">GET FREE CONSULTATION ↗</a>
 <a class="btn-outline" href="#services">EXPLORE SERVICES ↗</a>
 </div>
+
 <div class="hero-trust"><i></i> RESTORING CREDIT · REBUILDING TRUST</div>
+<div class="hero-bottom-note"><b>✦</b> PROFESSIONAL CREDIT GUIDANCE SINCE 2017</div>
 </div>
+
 <div class="hero-visual reveal">
 <div class="hero-photo">
 <img src="https://nscreditconsultant.com/public/images/header/Indian-man.png" alt="NS Credit Solutions credit guidance">
-<div class="photo-caption"><small>YOUR CREDIT JOURNEY</small><h3>A better-informed tomorrow.</h3></div>
+<div class="photo-caption">
+<small>YOUR CREDIT JOURNEY</small>
+<h3>A better-informed tomorrow.</h3>
 </div>
+</div>
+
 <div class="hero-stamp">TRUSTED<br>GUIDANCE<br>EST. 2017</div>
-<div class="score-card"><small>YOUR CREDIT PROFILE</small><strong>Know Your Score</strong><span>Understand · Improve · Progress</span></div>
+
+<div class="hero-badge">
+<div class="hero-badge-icon">✦</div>
+<div><strong>EXPERT GUIDANCE</strong><small>Support that understands</small></div>
+</div>
+
+<div class="hero-side-note">RESTORING CREDIT · REBUILDING TRUST</div>
+
+<div class="score-card">
+<div class="score-card-top">
+<small>YOUR CREDIT PROFILE</small>
+<span class="sample-label">SAMPLE</span>
+</div>
+<div class="score-card-main">
+<div class="score-ring"><strong>750</strong></div>
+<div class="score-info">
+<small>ILLUSTRATIVE SCORE</small>
+<strong>Know Your Score</strong>
+<span>UNDERSTAND YOUR PROFILE</span>
+</div>
+</div>
+<div class="score-card-foot">
+<span>Example visual · Not a live score</span>
+<b>LEARN MORE ↗</b>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -577,7 +715,6 @@ header{padding:12px 0}
 </div>
 </section>
 
-<!-- ABOUT -->
 <section class="about" id="about">
 <div class="wrap about-grid">
 <div class="about-art reveal">
@@ -836,4 +973,4 @@ window.open(url,"_blank","noopener");
 });
 </script>
 </body>
-</html>
+</html> 
