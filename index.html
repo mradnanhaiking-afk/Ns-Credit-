@@ -1,1644 +1,612 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NS CREDIT SOLUTIONS | Improve Your Credit. Improve Your Life.</title>
-<meta name="description" content="NS Credit Solutions helps individuals understand credit reports, improve credit profiles and resolve credit report issues.">
+<meta name="theme-color" content="#e9e5dc">
+<title>NS Credit Solutions | Restoring Credit. Rebuilding Trust.</title>
+<meta name="description" content="NS Credit Solutions provides credit report analysis, CIBIL score improvement guidance, dispute resolution and credit consulting services.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root{
- --blue:#2563eb;
- --blue-dark:#1644ad;
- --green:#10a875;
- --ink:#101828;
- --muted:#667085;
- --line:#e8edf4;
- --white:#fff;
+--bg:#e9e5dc;
+--surface:#f5f2eb;
+--surface2:#ded9cf;
+--text:#171714;
+--muted:#77736b;
+--line:rgba(32,30,25,.16);
+--accent:#9b7048;
+--accent2:#c29a6b;
+--dark:#171714;
+--nav:rgba(233,229,220,.86);
+--card:rgba(255,255,255,.38);
+--shadow:0 25px 70px rgba(40,32,22,.10);
 }
-
+html[data-theme="night"]{
+--bg:#111210;
+--surface:#191a17;
+--surface2:#22231f;
+--text:#eee9df;
+--muted:#aaa398;
+--line:rgba(235,226,210,.14);
+--accent:#c29a6b;
+--accent2:#e0bc8c;
+--dark:#e9e4da;
+--nav:rgba(17,18,16,.88);
+--card:rgba(255,255,255,.035);
+--shadow:0 25px 70px rgba(0,0,0,.28);
+}
 *{margin:0;padding:0;box-sizing:border-box}
-
-html{scroll-behavior:smooth}
-
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
- font-family:'DM Sans',sans-serif;
- color:var(--ink);
- background:#f8fbff;
- overflow-x:hidden;
+font-family:'DM Sans',sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+transition:background .7s,color .7s;
 }
-
-button,a{-webkit-tap-highlight-color:transparent}
 a{text-decoration:none;color:inherit}
-button{font:inherit}
-
-/* =====================================
-   ANIMATED BACKGROUND LAYER
-===================================== */
-
-#animationLayer{
- position:fixed;
- inset:0;
- width:100%;
- height:100%;
- border:0;
- z-index:0;
- pointer-events:none;
- background:transparent;
- display:block;
- opacity:1;
-}
-
-.site{
- position:relative;
- z-index:1;
- background:transparent;
-}
-
-.container{width:min(1180px,92%);margin:auto}
-
-/* =====================================
-   TOPBAR
-===================================== */
-
-.topbar{
- background:#101828;
- color:#dce5f5;
- padding:9px 0;
- font-size:12px;
- position:relative;
- z-index:3;
-}
-
-.topbar .container{
- display:flex;
- justify-content:space-between;
- gap:12px;
- flex-wrap:wrap;
-}
-
-.topbar a{color:#fff}
-
-/* =====================================
-   NAVIGATION
-===================================== */
-
-.nav-wrap{
- position:sticky;
- top:0;
- z-index:50;
- background:rgba(255,255,255,.82);
- backdrop-filter:blur(18px);
- -webkit-backdrop-filter:blur(18px);
- border-bottom:1px solid rgba(16,24,40,.07);
-}
-
-.nav{
- height:78px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:20px;
-}
-
-.logo{
- display:flex;
- align-items:center;
- gap:10px;
- min-width:165px;
-}
-
-.logo img{
- width:155px;
- max-height:56px;
- object-fit:contain;
-}
-
-.nav-links{
- display:flex;
- align-items:center;
- gap:25px;
- font-size:13px;
- font-weight:700;
- color:#344054;
-}
-
-.nav-links a{
- transition:color .25s,transform .25s;
-}
-
-.nav-links a:hover{
- color:var(--blue);
- transform:translateY(-2px);
-}
-
-.nav-actions{
- display:flex;
- align-items:center;
- gap:12px;
-}
-
-.menu-btn{
- display:none;
- background:#f2f5fa;
- border:0;
- border-radius:12px;
- width:43px;
- height:43px;
- font-size:22px;
- cursor:pointer;
-}
-
-/* =====================================
-   PREMIUM ANIMATED BUTTONS
-===================================== */
-
-.btn{
- --btn-text:#101828;
-
- position:relative;
- isolation:isolate;
- overflow:hidden;
-
- display:inline-flex;
- align-items:center;
- justify-content:center;
- gap:9px;
-
- min-height:49px;
- padding:0 23px;
-
- border:2px solid transparent;
- border-radius:12px;
-
- background:
- linear-gradient(var(--btn-fill),var(--btn-fill)) padding-box,
- linear-gradient(110deg,#2563eb,#10b981,#60a5fa,#2563eb) border-box;
-
- background-size:100% 100%,300% 100%;
- background-position:0 0,0% 50%;
-
- color:var(--btn-text);
- font-weight:800;
- font-size:13px;
- cursor:pointer;
-
- box-shadow:0 5px 0 rgba(16,24,40,.12),
-            0 9px 20px rgba(37,99,235,.13);
-
- animation:
- buttonGlow 3s ease-in-out infinite,
- buttonBorder 5s linear infinite;
-
- transition:transform .25s ease,filter .25s ease,box-shadow .25s ease;
-}
-
-.btn span{
- position:relative;
- z-index:3;
-}
-
-.btn::before{
- content:"";
- position:absolute;
- z-index:2;
- pointer-events:none;
-
- top:-100%;
- left:-75%;
- width:38%;
- height:300%;
-
- transform:rotate(25deg);
-
- background:linear-gradient(
-  90deg,
-  transparent,
-  rgba(255,255,255,.15),
-  rgba(255,255,255,.9),
-  rgba(255,255,255,.15),
-  transparent
- );
-
- animation:buttonShine 3.8s ease-in-out infinite;
-}
-
-.btn:hover{
- transform:translateY(-5px) scale(1.025);
- filter:brightness(1.08);
- box-shadow:0 9px 0 rgba(16,24,40,.10),
-            0 17px 35px rgba(37,99,235,.28);
-}
-
-.btn:active{
- transform:translateY(3px) scale(.96);
- box-shadow:0 2px 0 rgba(16,24,40,.12),
-            0 5px 12px rgba(37,99,235,.18);
-}
-
-.btn:focus-visible{
- outline:3px solid rgba(37,99,235,.35);
- outline-offset:5px;
-}
-
-.btn-primary{
- --btn-fill:linear-gradient(110deg,#2563eb,#1749b6);
- --btn-text:#fff;
- color:#fff;
-}
-
-.btn-dark{
- --btn-fill:#101828;
- --btn-text:#fff;
- color:#fff;
-
- background:
- linear-gradient(#101828,#101828) padding-box,
- linear-gradient(110deg,#101828,#64748b,#2563eb,#101828) border-box;
-
- background-size:100% 100%,300% 100%;
-}
-
-.btn-light{
- --btn-fill:#fff;
- --btn-text:#101828;
- color:#101828;
-}
-
-@keyframes buttonGlow{
- 0%,100%{
-  box-shadow:0 5px 0 rgba(16,24,40,.12),
-             0 8px 19px rgba(37,99,235,.12),
-             0 0 0 rgba(16,185,129,0);
- }
- 50%{
-  box-shadow:0 5px 0 rgba(16,24,40,.12),
-             0 10px 25px rgba(37,99,235,.22),
-             0 0 17px rgba(16,185,129,.20);
- }
-}
-
-@keyframes buttonBorder{
- from{background-position:0 0,0% 50%}
- to{background-position:0 0,300% 50%}
-}
-
-@keyframes buttonShine{
- 0%,25%{left:-75%}
- 65%,100%{left:150%}
-}
-
-@media(hover:none){
- .btn:hover{
-  transform:none;
-  filter:none;
- }
- .btn:active{
-  transform:translateY(3px) scale(.96);
- }
-}
-
-/* =====================================
-   HERO
-===================================== */
-
-.hero{
- position:relative;
- min-height:660px;
- padding:85px 0 65px;
- overflow:hidden;
-
- background:rgba(248,251,255,.66);
-}
-
-.hero:after{
- content:"";
- position:absolute;
- inset:0;
- pointer-events:none;
-
- background:
- radial-gradient(circle at 78% 40%,rgba(37,99,235,.11),transparent 38%),
- radial-gradient(circle at 10% 80%,rgba(16,185,129,.07),transparent 32%);
-}
-
-.hero-grid{
- position:relative;
- z-index:2;
-
- display:grid;
- grid-template-columns:1.02fr .98fr;
- align-items:center;
- gap:35px;
-}
-
+button{font:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+::selection{background:var(--accent);color:#fff}
+.wrap{width:min(1280px,88%);margin:auto}
 .eyebrow{
- display:inline-flex;
- align-items:center;
- gap:9px;
- padding:9px 13px;
-
- border:1px solid #dbe7ff;
- border-radius:50px;
- background:rgba(244,248,255,.85);
-
- color:#2456b9;
- font-size:11px;
- font-weight:800;
- letter-spacing:1px;
+display:flex;align-items:center;gap:12px;
+font-size:10px;letter-spacing:3px;text-transform:uppercase;
+color:var(--accent);font-weight:700
 }
-
-.eyebrow i{
- width:7px;
- height:7px;
- border-radius:50%;
- background:#10b981;
- box-shadow:0 0 0 5px #d8f7eb;
- animation:statusPulse 2s infinite;
+.eyebrow:before{content:"";width:30px;height:1px;background:var(--accent)}
+.section-title{
+font:600 clamp(36px,5vw,65px)/1.08 'Playfair Display',serif;
+letter-spacing:-1.5px
 }
-
-@keyframes statusPulse{
- 0%,100%{box-shadow:0 0 0 4px rgba(16,185,129,.16)}
- 50%{box-shadow:0 0 0 8px rgba(16,185,129,.04)}
+.section-copy{color:var(--muted);line-height:1.9;font-size:14px}
+.gold{color:var(--accent)}
+/* BACKGROUND */
+#animationLayer{
+position:fixed;inset:0;width:100%;height:100%;
+border:0;z-index:0;pointer-events:none;opacity:.8
 }
-
-h1{
- font-family:Manrope,sans-serif;
- font-size:clamp(42px,5.4vw,68px);
- line-height:1.08;
- letter-spacing:-3px;
- margin:23px 0 20px;
- font-weight:800;
+.site{position:relative;z-index:1}
+header{
+position:fixed;top:0;left:0;width:100%;z-index:100;
+padding:22px 0;background:var(--nav);
+backdrop-filter:blur(22px);
+border-bottom:1px solid var(--line);
+transition:.4s
 }
-
-h1 .accent{color:var(--blue)}
-
-.hero-copy{
- max-width:560px;
- font-size:16px;
- line-height:1.8;
- color:#667085;
+header.scrolled{padding:13px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:48px;height:48px;object-fit:contain}
+.brand-name{font:800 20px 'Manrope',sans-serif;letter-spacing:-1px}
+.brand-name span{color:var(--accent)}
+.brand small{display:block;font-size:8px;letter-spacing:2.3px;color:var(--muted);margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:11px;font-weight:700;color:var(--muted);transition:.3s}
+.nav-links a:hover{color:var(--accent)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.theme-toggle{
+width:42px;height:42px;border:1px solid var(--line);
+border-radius:50%;background:transparent;color:var(--text);
+font-size:17px;transition:.3s
 }
-
-.hero-buttons{
- display:flex;
- gap:13px;
- flex-wrap:wrap;
- margin-top:30px;
+.theme-toggle:hover{background:var(--accent);color:#fff}
+.nav-cta,.btn{
+display:inline-flex;align-items:center;justify-content:center;gap:13px;
+background:var(--accent);color:#fff;padding:15px 23px;
+font-size:11px;font-weight:700;letter-spacing:.4px;
+border:1px solid var(--accent);transition:.35s
 }
-
-.trust-points{
- display:flex;
- gap:23px;
- flex-wrap:wrap;
- margin-top:30px;
+.nav-cta:hover,.btn:hover{background:transparent;color:var(--text);transform:translateY(-3px)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:9px 13px;font-size:20px}
+/* HERO */
+.hero{
+min-height:850px;display:flex;align-items:center;
+padding:155px 0 100px;position:relative;overflow:hidden;
 }
-
-.trust-points span{
- font-size:12px;
- color:#475467;
- font-weight:700;
- display:flex;
- align-items:center;
- gap:7px;
+.hero:before{
+content:"";position:absolute;right:-12%;top:10%;
+width:650px;height:650px;border-radius:50%;
+border:1px solid var(--line);opacity:.8
 }
-
-.check{
- color:#10a875;
- font-size:16px;
- font-weight:900;
+.hero:after{
+content:"";position:absolute;right:-3%;top:19%;
+width:480px;height:480px;border-radius:50%;
+border:1px solid var(--line);opacity:.7
 }
-
-/* =====================================
-   HERO IMAGE
-===================================== */
-
-.hero-visual{
- position:relative;
- min-height:510px;
- display:flex;
- align-items:flex-end;
- justify-content:center;
+.hero-grid{
+display:grid;grid-template-columns:1fr .9fr;gap:55px;
+align-items:center;position:relative;z-index:2
 }
-
-.hero-halo{
- position:absolute;
- width:min(460px,90%);
- height:460px;
- border-radius:50%;
-
- background:radial-gradient(
- circle,
- rgba(37,99,235,.16),
- rgba(16,185,129,.07) 55%,
- transparent 72%
- );
-
- bottom:20px;
- left:50%;
- transform:translateX(-50%);
- animation:haloPulse 6s ease-in-out infinite;
+.hero-content{animation:rise 1s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+.hero-kicker{margin-bottom:28px}
+.hero h1{
+font:600 clamp(52px,7vw,94px)/.99 'Playfair Display',serif;
+letter-spacing:-3px;max-width:720px
 }
-
-@keyframes haloPulse{
- 0%,100%{transform:translateX(-50%) scale(1);opacity:.8}
- 50%{transform:translateX(-50%) scale(1.08);opacity:1}
+.hero h1 em{font-weight:500;color:var(--accent)}
+.hero-desc{max-width:490px;margin:28px 0 32px;color:var(--muted);font-size:14px;line-height:1.95}
+.hero-buttons{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.btn-outline{
+display:inline-flex;align-items:center;gap:12px;padding:15px 22px;
+border:1px solid var(--line);font-size:11px;font-weight:700;transition:.3s
 }
-
-.expert-image{
- position:relative;
- z-index:2;
- width:min(430px,95%);
- max-height:535px;
- object-fit:contain;
- object-position:bottom;
- filter:drop-shadow(0 25px 35px rgba(16,24,40,.17));
- animation:expertFloat 6s ease-in-out infinite;
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+.hero-note{display:flex;align-items:center;gap:13px;margin-top:45px;color:var(--muted);font-size:10px;letter-spacing:.5px}
+.hero-note span{height:1px;width:35px;background:var(--accent)}
+.hero-visual{position:relative;min-height:540px;display:grid;place-items:center;animation:rise 1.2s .15s both}
+.visual-frame{
+position:relative;width:100%;max-width:510px;height:530px;
+border:1px solid var(--line);padding:13px;
+background:var(--card);box-shadow:var(--shadow)
 }
-
-@keyframes expertFloat{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-10px)}
+.visual-frame:before{content:"";position:absolute;inset:28px;border:1px solid rgba(255,255,255,.25);z-index:2;pointer-events:none}
+.visual-frame img{width:100%;height:100%;object-fit:cover;object-position:center}
+.visual-overlay{position:absolute;inset:13px;background:linear-gradient(0deg,rgba(13,15,14,.65),transparent 55%)}
+.visual-caption{position:absolute;bottom:40px;left:42px;color:#fff;z-index:3}
+.visual-caption small{font-size:9px;letter-spacing:3px;text-transform:uppercase}
+.visual-caption h3{font:500 30px 'Playfair Display',serif;margin-top:7px}
+.floating-card{
+position:absolute;bottom:35px;right:-32px;z-index:4;
+background:var(--surface);color:var(--text);padding:20px 23px;
+box-shadow:var(--shadow);border:1px solid var(--line);min-width:185px
 }
-
-.score-card{
- position:absolute;
- z-index:3;
- right:-5px;
- top:90px;
- width:190px;
-
- background:rgba(255,255,255,.90);
- backdrop-filter:blur(12px);
- -webkit-backdrop-filter:blur(12px);
-
- border:1px solid rgba(229,234,242,.9);
- border-radius:17px;
- padding:17px;
- box-shadow:0 20px 50px rgba(16,24,40,.12);
-
- animation:cardFloat 5s ease-in-out infinite;
-}
-
-@keyframes cardFloat{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-12px)}
-}
-
-.score-label{
- font-size:10px;
- color:#667085;
- font-weight:700;
-}
-
-.score-number{
- font-size:34px;
- font-weight:800;
- color:#101828;
- margin:5px 0;
-}
-
-.score-status{
- font-size:10px;
- color:#10a875;
- font-weight:800;
-}
-
-.score-bar{
- height:7px;
- border-radius:10px;
- background:#e8edf4;
- margin-top:12px;
- overflow:hidden;
-}
-
-.score-bar span{
- display:block;
- width:78%;
- height:100%;
- border-radius:10px;
- background:linear-gradient(90deg,#10b981,#2563eb);
- animation:scoreFill 2s ease-out both;
-}
-
-@keyframes scoreFill{
- from{width:0}
- to{width:78%}
-}
-
-.float-tag{
- position:absolute;
- z-index:4;
- left:0;
- bottom:100px;
-
- background:rgba(255,255,255,.91);
- backdrop-filter:blur(10px);
- -webkit-backdrop-filter:blur(10px);
-
- border:1px solid #e8edf4;
- border-radius:13px;
- padding:13px 16px;
-
- box-shadow:0 15px 35px rgba(16,24,40,.10);
- font-size:11px;
- font-weight:800;
-
- animation:cardFloat 6s ease-in-out infinite reverse;
-}
-
-.float-tag small{
- display:block;
- color:#667085;
- font-weight:500;
- margin-top:4px;
-}
-
-/* =====================================
-   TRUST STRIP
-===================================== */
-
-.trust-strip{
- position:relative;
- z-index:2;
- background:#101828;
- color:#fff;
- padding:24px 0;
-}
-
-.trust-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:20px;
- text-align:center;
-}
-
-.trust-item strong{
- font-size:25px;
- font-weight:800;
-}
-
-.trust-item p{
- font-size:11px;
- color:#b8c3d5;
- margin-top:5px;
-}
-
-/* =====================================
-   GENERAL SECTIONS
-===================================== */
-
-.section{
- padding:95px 0;
- position:relative;
- background:transparent;
-}
-
-.section-head{
- text-align:center;
- max-width:680px;
- margin:0 auto 48px;
-}
-
-.kicker{
- font-size:11px;
- font-weight:800;
- color:var(--blue);
- letter-spacing:1.6px;
- text-transform:uppercase;
-}
-
-.section-head h2{
- font:800 clamp(30px,4vw,43px)/1.17 Manrope,sans-serif;
- letter-spacing:-1.5px;
- margin:14px 0;
-}
-
-.section-head p{
- color:var(--muted);
- font-size:14px;
- line-height:1.8;
-}
-
-/* =====================================
-   SERVICES
-===================================== */
-
-.services-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:20px;
-}
-
+.floating-card small{font-size:9px;letter-spacing:1.5px;color:var(--muted)}
+.floating-card strong{display:block;font:600 25px 'Playfair Display',serif;margin-top:8px}
+.floating-card span{font-size:9px;color:var(--accent)}
+/* MARQUEE */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:19px 0;background:var(--surface)}
+.marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite}
+.marquee span{font-size:10px;letter-spacing:3px;font-weight:700;color:var(--muted);padding:0 35px;white-space:nowrap}
+.marquee b{color:var(--accent);padding-left:30px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* STATS */
+.stats{padding:65px 0;background:var(--surface);border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{padding:15px 35px;border-right:1px solid var(--line)}
+.stat:first-child{padding-left:0}
+.stat:last-child{border:0}
+.stat strong{font:600 clamp(36px,5vw,54px) 'Playfair Display',serif;color:var(--accent)}
+.stat p{font-size:11px;color:var(--muted);margin-top:7px;letter-spacing:.5px}
+/* SERVICES */
+section{position:relative}
+.services{padding:125px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:55px}
+.section-head .section-copy{max-width:390px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .service-card{
- background:rgba(255,255,255,.78);
- backdrop-filter:blur(8px);
- -webkit-backdrop-filter:blur(8px);
-
- border:1px solid rgba(232,237,244,.95);
- border-radius:20px;
- padding:28px;
- min-height:225px;
-
- transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;
- position:relative;
- overflow:hidden;
-
- box-shadow:0 8px 25px rgba(16,24,40,.035);
+min-height:275px;padding:32px 29px;background:var(--card);
+border:1px solid var(--line);position:relative;overflow:hidden;
+transition:.4s
 }
-
-.service-card:before{
- content:"";
- position:absolute;
- top:0;
- left:0;
- width:100%;
- height:4px;
- background:var(--card-color,#2563eb);
- transform:scaleX(0);
- transform-origin:left;
- transition:.35s;
+.service-card:after{
+content:"";position:absolute;width:160px;height:160px;border:1px solid var(--line);
+border-radius:50%;right:-80px;bottom:-90px;transition:.5s
 }
-
-.service-card:hover{
- transform:translateY(-9px);
- box-shadow:0 20px 40px rgba(16,24,40,.10);
- border-color:#d5e2f8;
+.service-card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:var(--shadow)}
+.service-card:hover:after{transform:scale(1.5);border-color:var(--accent)}
+.service-icon{font-size:23px;color:var(--accent);margin-bottom:35px}
+.service-card h3{font:600 23px 'Playfair Display',serif;margin-bottom:13px}
+.service-card p{font-size:12px;line-height:1.8;color:var(--muted);max-width:300px}
+.service-link{display:inline-block;margin-top:22px;font-size:10px;font-weight:700;color:var(--accent);letter-spacing:1px}
+/* ABOUT */
+.about{padding:115px 0;background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:100px;align-items:center}
+.about-visual{min-height:490px;position:relative}
+.about-block{
+position:absolute;inset:0 55px 45px 0;background:var(--surface2);
+border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden
 }
-
-.service-card:hover:before{transform:scaleX(1)}
-
-.service-icon{
- width:48px;
- height:48px;
- border-radius:14px;
- display:grid;
- place-items:center;
-
- background:var(--icon-bg,#edf4ff);
- color:var(--card-color,#2563eb);
-
- font-size:22px;
- margin-bottom:20px;
-
- transition:transform .4s ease,box-shadow .4s ease;
+.about-block:before,.about-block:after{
+content:"";position:absolute;width:330px;height:330px;border:1px solid var(--accent);
+border-radius:50%;opacity:.25
 }
-
-.service-card:hover .service-icon{
- transform:rotate(-8deg) scale(1.1);
- box-shadow:0 8px 18px rgba(37,99,235,.12);
+.about-block:after{width:240px;height:240px}
+.about-monogram{font:600 110px 'Playfair Display',serif;color:var(--accent);opacity:.85}
+.about-tag{
+position:absolute;right:0;bottom:0;background:var(--accent);color:#fff;
+padding:25px 30px;font-size:10px;letter-spacing:2px;line-height:1.8
 }
-
-.service-card h3{
- font-size:17px;
- margin-bottom:10px;
+.about-copy .section-title{margin:22px 0}
+.about-copy p{margin-bottom:18px}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:30px 0}
+.about-point{font-size:11px;color:var(--muted);display:flex;gap:10px;line-height:1.6}
+.about-point i{font-style:normal;color:var(--accent)}
+/* PROCESS */
+.process{padding:125px 0}
+.process-head{text-align:center;max-width:700px;margin:0 auto 65px}
+.process-head .eyebrow{justify-content:center}
+.process-head .section-title{margin:20px 0}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.process-step{padding:30px 23px 20px;border-right:1px solid var(--line);position:relative}
+.process-step:last-child{border:0}
+.step-no{font:500 13px 'Playfair Display',serif;color:var(--accent);letter-spacing:2px}
+.process-step h3{font:600 22px 'Playfair Display',serif;margin:35px 0 13px}
+.process-step p{font-size:11px;line-height:1.8;color:var(--muted)}
+/* CTA */
+.cta{padding:35px 0 115px}
+.cta-panel{
+position:relative;overflow:hidden;background:#1b1b18;color:#f4eee4;
+padding:85px 8%;display:flex;justify-content:space-between;align-items:center;gap:40px
 }
-
-.service-card p{
- font-size:13px;
- line-height:1.7;
- color:#667085;
+.cta-panel:before,.cta-panel:after{
+content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(194,154,107,.25);
+border-radius:50%;right:-100px;top:-240px
 }
-
-.service-card a{
- display:inline-flex;
- margin-top:18px;
- font-size:12px;
- font-weight:800;
- color:var(--blue);
- transition:gap .25s;
+.cta-panel:after{width:330px;height:330px;right:-45px;top:-185px}
+.cta-content{position:relative;z-index:2;max-width:680px}
+.cta-content .eyebrow{color:#d3ae80}
+.cta-content h2{font:500 clamp(36px,5vw,62px)/1.1 'Playfair Display',serif;margin:20px 0}
+.cta-content p{font-size:12px;line-height:1.9;color:#c2bdb3;max-width:540px}
+.cta-panel .btn{background:#c29a6b;border-color:#c29a6b;white-space:nowrap;position:relative;z-index:2}
+.cta-panel .btn:hover{color:#fff;border-color:#fff}
+/* FOOTER */
+footer{background:var(--surface);border-top:1px solid var(--line);padding:70px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:50px;padding-bottom:55px}
+.footer-about p{font-size:11px;line-height:1.9;color:var(--muted);max-width:300px;margin-top:20px}
+footer h4{font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-bottom:23px}
+.footer-links{display:flex;flex-direction:column;gap:14px}
+.footer-links a,.footer-links p{font-size:11px;color:var(--muted);line-height:1.6}
+.footer-links a:hover{color:var(--accent)}
+.footer-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:9px;line-height:1.7}
+.disclaimer{max-width:580px;text-align:right}
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.reveal.show{opacity:1;transform:translateY(0)}
+/* MOBILE */
+@media(max-width:900px){
+.nav-links{gap:15px}
+.nav-links a{font-size:10px}
+.nav-cta{padding:12px 15px}
+.hero-grid{gap:25px}
+.hero-visual{min-height:440px}
+.visual-frame{height:440px}
+.about-grid{gap:45px}
+.footer-grid{grid-template-columns:1fr 1fr}
 }
-
-.service-card a:hover{gap:7px}
-
-/* =====================================
-   ABOUT
-===================================== */
-
-.about{
- background:rgba(247,249,252,.76);
- backdrop-filter:blur(5px);
- -webkit-backdrop-filter:blur(5px);
+@media(max-width:700px){
+.wrap{width:90%}
+header{padding:13px 0}
+.brand img{width:40px;height:40px}
+.brand-name{font-size:17px}
+.nav-actions{gap:8px}
+.nav-cta{display:none}
+.menu-btn{display:block}
+.nav-links{
+display:none;position:absolute;top:100%;left:0;width:100%;
+background:var(--surface);padding:25px 5%;border-bottom:1px solid var(--line);
+flex-direction:column;align-items:flex-start;gap:22px
 }
-
-.about-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- align-items:center;
- gap:55px;
+.nav-links.open{display:flex}
+.nav-links a{font-size:12px}
+.hero{padding:125px 0 65px;min-height:auto}
+.hero-grid{grid-template-columns:1fr;gap:35px}
+.hero h1{font-size:clamp(52px,14vw,75px);letter-spacing:-2px}
+.hero-desc{font-size:13px;margin:22px 0 25px}
+.hero-visual{min-height:390px}
+.visual-frame{height:390px;max-width:430px}
+.floating-card{right:-5px;bottom:20px}
+.hero:before{width:400px;height:400px;right:-240px}
+.hero:after{width:300px;height:300px;right:-180px}
+.stats{padding:35px 0}
+.stats-grid{grid-template-columns:1fr}
+.stat,.stat:first-child{padding:20px 0;border-right:0;border-bottom:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{font-size:40px}
+.services,.process{padding:80px 0}
+.section-head{display:block;margin-bottom:35px}
+.section-head .section-copy{margin-top:20px}
+.services-grid{grid-template-columns:1fr}
+.service-card{min-height:235px}
+.about{padding:80px 0}
+.about-grid{grid-template-columns:1fr;gap:45px}
+.about-visual{min-height:350px}
+.about-block{right:35px;bottom:35px}
+.about-monogram{font-size:85px}
+.about-points{grid-template-columns:1fr}
+.process-head{margin-bottom:40px}
+.process-grid{grid-template-columns:1fr 1fr}
+.process-step{padding:25px 15px;border-bottom:1px solid var(--line)}
+.process-step:nth-child(2){border-right:0}
+.process-step:nth-child(3),.process-step:nth-child(4){border-bottom:0}
+.process-step h3{font-size:19px;margin:22px 0 10px}
+.cta{padding:10px 0 75px}
+.cta-panel{padding:55px 28px;display:block}
+.cta-panel .btn{margin-top:28px}
+.footer-grid{grid-template-columns:1fr 1fr;gap:35px 22px}
+.footer-about{grid-column:1/-1}
+.footer-bottom{display:block}
+.disclaimer{text-align:left;margin-top:12px}
 }
-
-.about-visual{
- min-height:390px;
- border-radius:25px;
-
- background:linear-gradient(
-  140deg,
-  rgba(234,241,255,.88),
-  rgba(241,251,247,.82)
- );
-
- position:relative;
- overflow:hidden;
- display:grid;
- place-items:center;
-}
-
-.about-visual:before,.about-visual:after{
- content:"";
- position:absolute;
- border:1px solid rgba(37,99,235,.15);
- width:300px;
- height:300px;
- border-radius:50%;
- animation:orbit 35s linear infinite;
-}
-
-.about-visual:after{
- width:210px;
- height:210px;
- animation-direction:reverse;
-}
-
-@keyframes orbit{
- to{transform:rotate(360deg)}
-}
-
-.about-stat{
- position:relative;
- z-index:2;
- background:rgba(255,255,255,.92);
- padding:30px 38px;
- border-radius:20px;
- box-shadow:0 15px 45px rgba(16,24,40,.1);
- text-align:center;
-}
-
-.about-stat strong{
- font-size:52px;
- color:var(--blue);
- font-weight:800;
-}
-
-.about-stat p{
- font-size:12px;
- color:#667085;
-}
-
-.about-content h2{
- font:800 clamp(30px,4vw,43px)/1.18 Manrope,sans-serif;
- letter-spacing:-1.5px;
- margin:13px 0 20px;
-}
-
-.about-content>p{
- font-size:14px;
- color:#667085;
- line-height:1.9;
-}
-
-.about-list{
- display:grid;
- gap:14px;
- margin:25px 0;
-}
-
-.about-list div{
- display:flex;
- gap:12px;
- font-size:13px;
- font-weight:700;
- align-items:flex-start;
-}
-
-.about-list b{
- width:23px;
- height:23px;
- flex:none;
- border-radius:50%;
- display:grid;
- place-items:center;
- background:#dcfce7;
- color:#079669;
-}
-
-/* =====================================
-   PROCESS
-===================================== */
-
-.process-grid{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:16px;
-}
-
-.process-card{
- padding:25px 20px;
-
- background:rgba(255,255,255,.78);
- backdrop-filter:blur(8px);
- -webkit-backdrop-filter:blur(8px);
-
- border:1px solid rgba(232,237,244,.95);
- border-radius:17px;
-
- transition:transform .3s ease,box-shadow .3s ease;
-}
-
-.process-card:hover{
- transform:translateY(-7px);
- box-shadow:0 15px 30px rgba(16,24,40,.08);
-}
-
-.step{
- font-size:11px;
- font-weight:800;
- color:var(--blue);
- letter-spacing:1px;
-}
-
-.process-card h3{
- font-size:16px;
- margin:15px 0 9px;
-}
-
-.process-card p{
- font-size:12px;
- color:#667085;
- line-height:1.7;
-}
-
-/* =====================================
-   CTA
-===================================== */
-
-.cta{
- background:#101828;
- color:#fff;
- border-radius:28px;
- padding:55px;
-
- position:relative;
- overflow:hidden;
-
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:25px;
-}
-
-.cta:after{
- content:"";
- position:absolute;
- width:400px;
- height:400px;
- border-radius:50%;
- background:rgba(37,99,235,.24);
- filter:blur(70px);
- right:-120px;
- top:-190px;
- animation:ctaGlow 8s ease-in-out infinite alternate;
-}
-
-@keyframes ctaGlow{
- from{transform:translate(0,0) scale(.9)}
- to{transform:translate(-40px,30px) scale(1.2)}
-}
-
-.cta-content{
- position:relative;
- z-index:2;
- max-width:650px;
-}
-
-.cta h2{
- font:800 clamp(28px,4vw,42px)/1.15 Manrope,sans-serif;
- margin:12px 0;
-}
-
-.cta p{
- font-size:13px;
- color:#c3ccda;
- line-height:1.8;
-}
-
-.cta .btn{
- position:relative;
- z-index:3;
- flex:none;
-}
-
-/* =====================================
-   FOOTER
-===================================== */
-
-footer{
- background:#0b1220;
- color:#fff;
- padding:55px 0 20px;
-}
-
-.footer-grid{
- display:grid;
- grid-template-columns:1.4fr 1fr 1fr 1fr;
- gap:35px;
- padding-bottom:38px;
-}
-
-.footer-brand img{
- width:165px;
- max-height:60px;
- object-fit:contain;
- background:#fff;
- border-radius:8px;
- padding:5px;
-}
-
-.footer-brand p{
- font-size:12px;
- line-height:1.8;
- color:#aab5c6;
- margin-top:18px;
- max-width:280px;
-}
-
-footer h4{
- font-size:13px;
- margin-bottom:17px;
-}
-
-footer ul{
- list-style:none;
- display:grid;
- gap:12px;
-}
-
-footer li,footer a{
- font-size:12px;
- color:#aab5c6;
- line-height:1.5;
-}
-
-footer a:hover{color:#fff}
-
-.copyright{
- border-top:1px solid #273244;
- padding-top:20px;
- display:flex;
- justify-content:space-between;
- gap:15px;
- flex-wrap:wrap;
- color:#8995a8;
- font-size:11px;
-}
-
-/* =====================================
-   SCROLL REVEAL
-===================================== */
-
-.reveal{
- opacity:0;
- transform:translateY(25px);
- transition:opacity .7s ease,transform .7s ease;
-}
-
-.reveal.visible{
- opacity:1;
- transform:translateY(0);
-}
-
-.mobile-panel{display:none}
-
-/* =====================================
-   RESPONSIVE
-===================================== */
-
-@media(max-width:1000px){
-
- .nav-links{gap:14px;font-size:12px}
- .nav-actions .btn{padding:0 14px}
-
- .hero-grid{grid-template-columns:1fr 1fr}
- .score-card{right:-10px}
-
- .services-grid{grid-template-columns:repeat(2,1fr)}
- .footer-grid{grid-template-columns:repeat(2,1fr)}
-}
-
-@media(max-width:760px){
-
- .topbar .container{
-  justify-content:center;
-  text-align:center;
- }
-
- .nav{height:68px}
-
- .nav-links,.nav-actions{display:none}
-
- .menu-btn{display:block}
-
- .mobile-panel{
-  display:none;
-  position:absolute;
-  top:68px;
-  left:0;
-  width:100%;
-
-  background:rgba(255,255,255,.97);
-  backdrop-filter:blur(15px);
-  -webkit-backdrop-filter:blur(15px);
-
-  padding:18px 5%;
-  border-top:1px solid #eee;
-  box-shadow:0 15px 25px rgba(16,24,40,.08);
- }
-
- .mobile-panel.open{
-  display:grid;
-  gap:0;
- }
-
- .mobile-panel a{
-  padding:13px 0;
-  border-bottom:1px solid #edf0f5;
-  font-size:14px;
-  font-weight:700;
- }
-
- .hero{
-  padding:55px 0 35px;
-  background:rgba(248,251,255,.58);
- }
-
- .hero-grid{
-  grid-template-columns:1fr;
-  gap:15px;
- }
-
- h1{
-  font-size:46px;
-  letter-spacing:-2px;
- }
-
- .hero-copy{font-size:14px}
-
- .hero-visual{
-  min-height:390px;
-  margin-top:5px;
- }
-
- .expert-image{
-  max-height:410px;
-  width:min(340px,90%);
- }
-
- .hero-halo{height:340px}
-
- .score-card{
-  top:45px;
-  right:0;
-  width:155px;
-  padding:13px;
- }
-
- .score-number{font-size:28px}
-
- .float-tag{
-  left:0;
-  bottom:55px;
- }
-
- .trust-grid{gap:10px}
- .trust-item strong{font-size:21px}
- .trust-item p{font-size:10px}
-
- .section{padding:70px 0}
-
- .services-grid{grid-template-columns:1fr}
-
- .about{
-  background:rgba(247,249,252,.68);
- }
-
- .about-grid{
-  grid-template-columns:1fr;
-  gap:30px;
- }
-
- .about-visual{min-height:300px}
-
- .process-grid{grid-template-columns:repeat(2,1fr)}
-
- .cta{
-  padding:35px 25px;
-  display:block;
- }
-
- .cta .btn{margin-top:22px}
-
- .footer-grid{
-  grid-template-columns:1fr 1fr;
-  gap:28px;
- }
-
- .service-card,.process-card{
-  background:rgba(255,255,255,.74);
- }
-}
-
-@media(max-width:420px){
-
- h1{font-size:40px}
-
- .hero-buttons .btn{width:100%}
-
- .trust-grid{grid-template-columns:1fr}
-
- .process-grid{grid-template-columns:1fr}
-
- .footer-grid{grid-template-columns:1fr}
-
- .score-card{
-  right:-4px;
-  top:30px;
- }
-}
-
-/* =====================================
-   ACCESSIBILITY
-===================================== */
-
 @media(prefers-reduced-motion:reduce){
-
- *,*:before,*:after{
-  animation-duration:.01ms!important;
-  animation-iteration-count:1!important;
-  scroll-behavior:auto!important;
-  transition-duration:.01ms!important;
- }
-
- .reveal{
-  opacity:1;
-  transform:none;
- }
+*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+.reveal{opacity:1;transform:none}
 }
-
 </style>
 </head>
 
 <body>
-
-<!-- BACKGROUND ANIMATION -->
-<iframe
- id="animationLayer"
- src="./animation.html"
- title="NS Credit animated background"
- aria-hidden="true"
- loading="eager">
-</iframe>
+<iframe id="animationLayer" src="./animation.html" title="NS Credit animated background" aria-hidden="true"></iframe>
 
 <div class="site">
+<header id="header">
+<div class="wrap nav">
+<a href="#home" class="brand">
+<img src="https://raw.githubusercontent.com/mradnanhaiking-afk/Ns-Credit-/main/logo.png" alt="NS Credit Solutions logo">
+<div><div class="brand-name">NS <span>CREDIT</span></div><small>SOLUTIONS</small></div>
+</a>
 
-<!-- TOPBAR -->
-<div class="topbar">
- <div class="container">
-  <span>NS CREDIT SOLUTIONS · Restoring Credit. Rebuilding Trust.</span>
-  <span>Call us: <a href="tel:08069277222">08069277222</a></span>
- </div>
+<nav class="nav-links" id="navLinks">
+<a href="#home">HOME</a>
+<a href="#about">ABOUT</a>
+<a href="#services">SERVICES</a>
+<a href="#process">HOW IT WORKS</a>
+<a href="#contact">CONTACT</a>
+</nav>
+
+<div class="nav-actions">
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle day and night theme">☾</button>
+<a class="nav-cta" href="https://wa.me/918069277222">GET CONSULTATION ↗</a>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
 </div>
-
-<!-- NAVIGATION -->
-<header class="nav-wrap">
- <div class="container nav">
-
-  <a class="logo" href="#home">
-   <img src="https://raw.githubusercontent.com/mradnanhaiking-afk/Ns-Credit-/main/logo.png" alt="NS Credit logo">
-  </a>
-
-  <nav class="nav-links">
-   <a href="#home">Home</a>
-   <a href="#about">About Us</a>
-   <a href="#services">Our Services</a>
-   <a href="#process">How It Works</a>
-   <a href="#contact">Contact</a>
-  </nav>
-
-  <div class="nav-actions">
-   <a class="btn btn-primary" href="#contact">
-    <span>Get Free Consultation ↗</span>
-   </a>
-  </div>
-
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-
- </div>
-
- <nav class="mobile-panel" id="mobilePanel">
-  <a href="#home">Home</a>
-  <a href="#about">About Us</a>
-  <a href="#services">Our Services</a>
-  <a href="#process">How It Works</a>
-  <a href="#contact">Contact Us</a>
- </nav>
+</div>
 </header>
 
 <main>
-
-<!-- HERO -->
 <section class="hero" id="home">
+<div class="wrap hero-grid">
+<div class="hero-content">
+<div class="eyebrow hero-kicker">NS CREDIT SOLUTIONS · EST. 2017</div>
+<h1>Restoring Credit.<br><em>Rebuilding</em><br>Trust.</h1>
+<p class="hero-desc">Understand your credit report, identify issues and take informed steps towards a stronger financial profile with NS Credit Solutions.</p>
+<div class="hero-buttons">
+<a class="btn" href="https://wa.me/918069277222">GET FREE CONSULTATION <span>↗</span></a>
+<a class="btn-outline" href="#services">EXPLORE SERVICES ↗</a>
+</div>
+<div class="hero-note"><span></span> PERSONALised GUIDANCE · CONFIDENTIAL SUPPORT · CLEAR PROCESS</div>
+</div>
 
- <div class="container hero-grid">
-
-  <div class="hero-text reveal">
-
-   <div class="eyebrow">
-    <i></i>
-    YOUR CREDIT. YOUR FUTURE.
-   </div>
-
-   <h1>
-    Build a Better<br>
-    <span class="accent">Credit Profile.</span>
-   </h1>
-
-   <p class="hero-copy">
-    Understand your credit report, identify issues and take informed steps towards a stronger financial profile with NS Credit Solutions.
-   </p>
-
-   <div class="hero-buttons">
-    <a class="btn btn-primary" href="#contact">
-     <span>Get Free Consultation ↗</span>
-    </a>
-
-    <a class="btn btn-light" href="#services">
-     <span>Explore Our Services →</span>
-    </a>
-   </div>
-
-   <div class="trust-points">
-    <span><b class="check">✓</b> Personalised Guidance</span>
-    <span><b class="check">✓</b> Confidential Support</span>
-    <span><b class="check">✓</b> Clear Process</span>
-   </div>
-
-  </div>
-
-  <div class="hero-visual">
-
-   <div class="hero-halo"></div>
-
-   <img
-    class="expert-image"
-    src="https://nscreditconsultant.com/public/images/header/Indian-man.png"
-    alt="NS Credit consultant professional">
-
-   <div class="score-card">
-    <div class="score-label">CREDIT PROFILE</div>
-
-    <div class="score-number">
-     750<span style="font-size:13px;color:#98a2b3"> / 900</span>
-    </div>
-
-    <div class="score-status">● Illustrative score display</div>
-
-    <div class="score-bar">
-     <span></span>
-    </div>
-   </div>
-
-   <div class="float-tag">
-    Credit Guidance
-    <small>Understand. Improve. Move Forward.</small>
-   </div>
-
-  </div>
-
- </div>
+<div class="hero-visual">
+<div class="visual-frame">
+<img src="https://nscreditconsultant.com/public/images/header/Indian-man.png" alt="NS Credit consultant">
+<div class="visual-overlay"></div>
+<div class="visual-caption">
+<small>YOUR FINANCIAL JOURNEY</small>
+<h3>A clearer path forward.</h3>
+</div>
+</div>
+<div class="floating-card">
+<small>CREDIT GUIDANCE</small>
+<strong>Understand.</strong>
+<span>Improve. Move Forward.</span>
+</div>
+</div>
+</div>
 </section>
 
-<!-- TRUST STRIP -->
-<section class="trust-strip">
- <div class="container trust-grid">
+<div class="marquee">
+<div class="marquee-track">
+<span>RESTORING CREDIT <b>✦</b></span><span>REBUILDING TRUST <b>✦</b></span><span>FINANCIAL CLARITY <b>✦</b></span><span>PERSONALISED GUIDANCE <b>✦</b></span><span>RESTORING CREDIT <b>✦</b></span><span>REBUILDING TRUST <b>✦</b></span><span>FINANCIAL CLARITY <b>✦</b></span><span>PERSONALISED GUIDANCE <b>✦</b></span>
+</div>
+</div>
 
-  <div class="trust-item">
-   <strong>5000+</strong>
-   <p>Clients Served*</p>
-  </div>
-
-  <div class="trust-item">
-   <strong>95%</strong>
-   <p>Reported Success Rate*</p>
-  </div>
-
-  <div class="trust-item">
-   <strong>100%</strong>
-   <p>Confidential Approach</p>
-  </div>
-
- </div>
+<section class="stats">
+<div class="wrap stats-grid">
+<div class="stat reveal"><strong>5000+</strong><p>CLIENTS SERVED*</p></div>
+<div class="stat reveal"><strong>95%</strong><p>REPORTED SUCCESS RATE*</p></div>
+<div class="stat reveal"><strong>100%</strong><p>CONFIDENTIAL APPROACH</p></div>
+</div>
 </section>
 
-<!-- SERVICES -->
-<section class="section" id="services">
+<section class="services" id="services">
+<div class="wrap">
+<div class="section-head reveal">
+<div>
+<div class="eyebrow">WHAT WE DO</div>
+<h2 class="section-title" style="margin-top:20px">Credit solutions,<br><span class="gold">made clearer.</span></h2>
+</div>
+<p class="section-copy">From understanding your credit report to addressing report-related concerns, explore the support available through NS Credit Solutions.</p>
+</div>
 
- <div class="container">
-
-  <div class="section-head reveal">
-   <span class="kicker">WHAT WE DO</span>
-
-   <h2>
-    Credit Solutions Made<br>
-    Easy to Understand.
-   </h2>
-
-   <p>
-    From understanding your credit report to addressing report-related concerns, explore the support available through NS Credit Solutions.
-   </p>
-  </div>
-
-  <div class="services-grid">
-
-   <article class="service-card reveal" style="--card-color:#2563eb;--icon-bg:#edf4ff">
-    <div class="service-icon">▤</div>
-    <h3>Credit Report Analysis</h3>
-    <p>Understand your credit report, account history and the entries that may need attention.</p>
-    <a href="#contact">Know More →</a>
-   </article>
-
-   <article class="service-card reveal" style="--card-color:#10a875;--icon-bg:#e9fbf3">
-    <div class="service-icon">↗</div>
-    <h3>CIBIL Score Improvement</h3>
-    <p>Get practical guidance to build healthier credit habits and improve your credit profile.</p>
-    <a href="#contact">Know More →</a>
-   </article>
-
-   <article class="service-card reveal" style="--card-color:#d97706;--icon-bg:#fff5e7">
-    <div class="service-icon">⚖</div>
-    <h3>Dispute Resolution</h3>
-    <p>Get assistance in identifying and raising concerns about inaccurate credit report entries.</p>
-    <a href="#contact">Know More →</a>
-   </article>
-
-   <article class="service-card reveal" style="--card-color:#7c3aed;--icon-bg:#f3edff">
-    <div class="service-icon">▣</div>
-    <h3>Consumer Credit Report</h3>
-    <p>Review your personal credit information and understand the factors affecting your profile.</p>
-    <a href="#contact">Know More →</a>
-   </article>
-
-   <article class="service-card reveal" style="--card-color:#0891b2;--icon-bg:#e8f9fd">
-    <div class="service-icon">▥</div>
-    <h3>Commercial Credit Report</h3>
-    <p>Understand business credit information and identify areas that may need improvement.</p>
-    <a href="#contact">Know More →</a>
-   </article>
-
-   <article class="service-card reveal" style="--card-color:#e11d48;--icon-bg:#fff0f3">
-    <div class="service-icon">⌂</div>
-    <h3>Loan Readiness Guidance</h3>
-    <p>Understand your credit profile and prepare more confidently before a loan application.</p>
-    <a href="#contact">Know More →</a>
-   </article>
-
-  </div>
- </div>
+<div class="services-grid">
+<article class="service-card reveal">
+<div class="service-icon">◈</div>
+<h3>Credit Report Analysis</h3>
+<p>Understand your credit report, account history and the entries that may need attention.</p>
+<a class="service-link" href="https://wa.me/918069277222">KNOW MORE ↗</a>
+</article>
+<article class="service-card reveal">
+<div class="service-icon">◎</div>
+<h3>CIBIL Score Improvement</h3>
+<p>Get practical guidance to build healthier credit habits and improve your credit profile.</p>
+<a class="service-link" href="https://wa.me/918069277222">KNOW MORE ↗</a>
+</article>
+<article class="service-card reveal">
+<div class="service-icon">⌁</div>
+<h3>Dispute Resolution</h3>
+<p>Get assistance in identifying and raising concerns about inaccurate credit report entries.</p>
+<a class="service-link" href="https://wa.me/918069277222">KNOW MORE ↗</a>
+</article>
+<article class="service-card reveal">
+<div class="service-icon">▤</div>
+<h3>Consumer Credit Report</h3>
+<p>Review your personal credit information and understand the factors affecting your profile.</p>
+<a class="service-link" href="https://wa.me/918069277222">KNOW MORE ↗</a>
+</article>
+<article class="service-card reveal">
+<div class="service-icon">▥</div>
+<h3>Commercial Credit Report</h3>
+<p>Understand business credit information and identify areas that may need improvement.</p>
+<a class="service-link" href="https://wa.me/918069277222">KNOW MORE ↗</a>
+</article>
+<article class="service-card reveal">
+<div class="service-icon">↗</div>
+<h3>Loan Readiness Guidance</h3>
+<p>Understand your credit profile and prepare more confidently before a loan application.</p>
+<a class="service-link" href="https://wa.me/918069277222">KNOW MORE ↗</a>
+</article>
+</div>
+</div>
 </section>
 
-<!-- ABOUT -->
-<section class="section about" id="about">
-
- <div class="container about-grid">
-
-  <div class="about-visual reveal">
-   <div class="about-stat">
-    <strong>65+</strong>
-    <p>District Credit Consultants*</p>
-   </div>
-  </div>
-
-  <div class="about-content reveal">
-
-   <span class="kicker">ABOUT NS CREDIT</span>
-
-   <h2>Helping You Understand Your Credit Journey.</h2>
-
-   <p>
-    NS Credit Consultant Pvt. Ltd., previously known as Naman Services, was established in 2017 by a team of experienced banking professionals. The company supports individuals and businesses with credit-related guidance and services.
-   </p>
-
-   <div class="about-list">
-    <div><b>✓</b><span>Experienced credit consulting support</span></div>
-    <div><b>✓</b><span>Personalised guidance for different credit concerns</span></div>
-    <div><b>✓</b><span>Clear communication and transparent processes</span></div>
-    <div><b>✓</b><span>Network serving multiple states in India</span></div>
-   </div>
-
-   <a class="btn btn-primary" href="#contact">
-    <span>Talk to Our Team →</span>
-   </a>
-
-  </div>
-
- </div>
+<section class="about" id="about">
+<div class="wrap about-grid">
+<div class="about-visual reveal">
+<div class="about-block"><div class="about-monogram">NS.</div></div>
+<div class="about-tag">EXPERIENCE<br>YOU CAN TRUST<br>EST. 2017</div>
+</div>
+<div class="about-copy reveal">
+<div class="eyebrow">ABOUT NS CREDIT</div>
+<h2 class="section-title">Helping you understand your <span class="gold">credit journey.</span></h2>
+<p class="section-copy">NS Credit Consultant Pvt. Ltd., previously known as Naman Services, was established in 2017 by a team of experienced banking professionals. The company supports individuals and businesses with credit-related guidance and services.</p>
+<p class="section-copy">Our approach focuses on clear communication, personalised guidance and helping people understand their credit profile with confidence.</p>
+<div class="about-points">
+<div class="about-point"><i>✦</i> Experienced credit consulting support</div>
+<div class="about-point"><i>✦</i> Personalised guidance for different credit concerns</div>
+<div class="about-point"><i>✦</i> Clear communication and transparent processes</div>
+<div class="about-point"><i>✦</i> Network serving multiple states in India</div>
+</div>
+<a class="btn" href="https://wa.me/918069277222">TALK TO OUR TEAM ↗</a>
+</div>
+</div>
 </section>
 
-<!-- PROCESS -->
-<section class="section" id="process">
-
- <div class="container">
-
-  <div class="section-head reveal">
-   <span class="kicker">HOW IT WORKS</span>
-   <h2>A Simple Four-Step Journey.</h2>
-   <p>Get started with a clear process designed to help you understand your credit concerns.</p>
-  </div>
-
-  <div class="process-grid">
-
-   <div class="process-card reveal">
-    <span class="step">STEP 01</span>
-    <h3>Share Your Concern</h3>
-    <p>Tell us about your credit-related concern through a consultation request.</p>
-   </div>
-
-   <div class="process-card reveal">
-    <span class="step">STEP 02</span>
-    <h3>Get a Consultation</h3>
-    <p>Discuss your situation with the team and understand the next steps.</p>
-   </div>
-
-   <div class="process-card reveal">
-    <span class="step">STEP 03</span>
-    <h3>Review Your Profile</h3>
-    <p>Understand relevant credit report entries and possible actions.</p>
-   </div>
-
-   <div class="process-card reveal">
-    <span class="step">STEP 04</span>
-    <h3>Follow Your Plan</h3>
-    <p>Work on the recommended steps and build healthier credit habits.</p>
-   </div>
-
-  </div>
- </div>
+<section class="process" id="process">
+<div class="wrap">
+<div class="process-head reveal">
+<div class="eyebrow">HOW IT WORKS</div>
+<h2 class="section-title">A simple four-step <span class="gold">journey.</span></h2>
+<p class="section-copy">Get started with a clear process designed to help you understand your credit concerns.</p>
+</div>
+<div class="process-grid">
+<div class="process-step reveal">
+<div class="step-no">STEP 01</div>
+<h3>Share Your Concern</h3>
+<p>Tell us about your credit-related concern through a consultation request.</p>
+</div>
+<div class="process-step reveal">
+<div class="step-no">STEP 02</div>
+<h3>Get a Consultation</h3>
+<p>Discuss your situation with the team and understand the next steps.</p>
+</div>
+<div class="process-step reveal">
+<div class="step-no">STEP 03</div>
+<h3>Review Your Profile</h3>
+<p>Understand relevant credit report entries and possible actions.</p>
+</div>
+<div class="process-step reveal">
+<div class="step-no">STEP 04</div>
+<h3>Follow Your Plan</h3>
+<p>Work on the recommended steps and build healthier credit habits.</p>
+</div>
+</div>
+</div>
 </section>
 
-<!-- CONTACT CTA -->
-<section class="section" id="contact">
-
- <div class="container">
-
-  <div class="cta reveal">
-
-   <div class="cta-content">
-    <span class="kicker" style="color:#8bb4ff">TAKE THE FIRST STEP</span>
-
-    <h2>Let's Talk About Your Credit Profile.</h2>
-
-    <p>
-     Connect with NS Credit Solutions to discuss your credit report, score-related concerns and available guidance.
-    </p>
-   </div>
-
-   <a
-    class="btn btn-primary"
-    href="https://wa.me/918069277222"
-    target="_blank"
-    rel="noopener">
-    <span>WhatsApp Us ↗</span>
-   </a>
-
-  </div>
- </div>
+<section class="cta" id="contact">
+<div class="wrap">
+<div class="cta-panel reveal">
+<div class="cta-content">
+<div class="eyebrow">TAKE THE FIRST STEP</div>
+<h2>Let's talk about your credit profile.</h2>
+<p>Connect with NS Credit Solutions to discuss your credit report, score-related concerns and available guidance.</p>
+</div>
+<a class="btn" href="https://wa.me/918069277222">WHATSAPP US ↗</a>
+</div>
+</div>
 </section>
-
 </main>
 
-<!-- FOOTER -->
 <footer>
-
- <div class="container">
-
-  <div class="footer-grid">
-
-   <div class="footer-brand">
-    <img
-     src="https://raw.githubusercontent.com/mradnanhaiking-afk/Ns-Credit-/main/logo.png"
-     alt="NS Credit logo">
-
-    <p>
-     Restoring Credit. Rebuilding Trust. Helping individuals understand their credit profiles and make informed financial decisions.
-    </p>
-   </div>
-
-   <div>
-    <h4>Quick Links</h4>
-    <ul>
-     <li><a href="#home">Home</a></li>
-     <li><a href="#about">About Us</a></li>
-     <li><a href="#services">Our Services</a></li>
-     <li><a href="#process">How It Works</a></li>
-    </ul>
-   </div>
-
-   <div>
-    <h4>Our Services</h4>
-    <ul>
-     <li><a href="#services">Credit Report Analysis</a></li>
-     <li><a href="#services">Dispute Resolution</a></li>
-     <li><a href="#services">CIBIL Score Improvement</a></li>
-     <li><a href="#services">Loan Readiness</a></li>
-    </ul>
-   </div>
-
-   <div>
-    <h4>Contact Us</h4>
-    <ul>
-     <li><a href="tel:08069277222">08069277222</a></li>
-     <li><a href="mailto:support@nscreditconsultant.com">support@nscreditconsultant.com</a></li>
-     <li>Ramgarh Cantt, Jharkhand</li>
-    </ul>
-   </div>
-
-  </div>
-
-  <div class="copyright">
-   <span>© 2026 NS Credit Solutions. All Rights Reserved.</span>
-   <span>Disclaimer: NS Credit is a consultancy, not a bank or NBFC. Results may vary.</span>
-  </div>
-
- </div>
+<div class="wrap">
+<div class="footer-grid">
+<div class="footer-about">
+<a href="#home" class="brand">
+<img src="https://raw.githubusercontent.com/mradnanhaiking-afk/Ns-Credit-/main/logo.png" alt="NS Credit logo">
+<div><div class="brand-name">NS <span>CREDIT</span></div><small>SOLUTIONS</small></div>
+</a>
+<p>Restoring Credit. Rebuilding Trust. Helping individuals understand their credit profiles and make informed financial decisions.</p>
+</div>
+<div>
+<h4>Quick Links</h4>
+<div class="footer-links">
+<a href="#home">Home</a><a href="#about">About Us</a><a href="#services">Our Services</a><a href="#process">How It Works</a>
+</div>
+</div>
+<div>
+<h4>Our Services</h4>
+<div class="footer-links">
+<a href="#services">Credit Report Analysis</a><a href="#services">Dispute Resolution</a><a href="#services">CIBIL Score Improvement</a><a href="#services">Loan Readiness</a>
+</div>
+</div>
+<div>
+<h4>Contact Us</h4>
+<div class="footer-links">
+<a href="tel:08069277222">08069277222</a>
+<a href="mailto:support@nscreditconsultant.com">support@nscreditconsultant.com</a>
+<p>Ramgarh Cantt, Jharkhand, India</p>
+<a href="https://wa.me/918069277222">WhatsApp ↗</a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 NS Credit Solutions. All Rights Reserved.</p>
+<p class="disclaimer">Disclaimer: NS Credit is a consultancy, not a bank or NBFC. Results may vary.</p>
+</div>
+</div>
 </footer>
-
 </div>
 
 <script>
+const html=document.documentElement;
+const toggle=document.getElementById("themeToggle");
+const frame=document.getElementById("animationLayer");
 
-/* =====================================
-   MOBILE MENU
-===================================== */
+function setTheme(theme){
+html.setAttribute("data-theme",theme);
+toggle.textContent=theme==="night"?"☀":"☾";
+toggle.setAttribute("aria-label",theme==="night"?"Switch to day mode":"Switch to night mode");
+try{localStorage.setItem("ns-credit-theme",theme)}catch(e){}
+if(frame && frame.contentWindow){
+frame.contentWindow.postMessage({type:"NS_THEME",theme:theme},"*");
+}
+}
+let savedTheme="day";
+try{savedTheme=localStorage.getItem("ns-credit-theme")||"day"}catch(e){}
+setTheme(savedTheme);
+toggle.addEventListener("click",()=>setTheme(html.getAttribute("data-theme")==="day"?"night":"day"));
 
 const menuBtn=document.getElementById("menuBtn");
-const mobilePanel=document.getElementById("mobilePanel");
-
+const navLinks=document.getElementById("navLinks");
 menuBtn.addEventListener("click",()=>{
- mobilePanel.classList.toggle("open");
-
- const isOpen=mobilePanel.classList.contains("open");
-
- menuBtn.textContent=isOpen?"✕":"☰";
- menuBtn.setAttribute("aria-label",isOpen?"Close menu":"Open menu");
+navLinks.classList.toggle("open");
+menuBtn.textContent=navLinks.classList.contains("open")?"×":"☰";
+});
+navLinks.querySelectorAll("a").forEach(link=>{
+link.addEventListener("click",()=>{
+navLinks.classList.remove("open");
+menuBtn.textContent="☰";
+});
 });
 
-mobilePanel.querySelectorAll("a").forEach(link=>{
- link.addEventListener("click",()=>{
-  mobilePanel.classList.remove("open");
-  menuBtn.textContent="☰";
-  menuBtn.setAttribute("aria-label","Open menu");
- });
+window.addEventListener("scroll",()=>{
+document.getElementById("header").classList.toggle("scrolled",window.scrollY>40);
 });
 
-/* =====================================
-   SCROLL REVEAL
-===================================== */
-
-const revealItems=document.querySelectorAll(".reveal");
-
-if("IntersectionObserver" in window){
-
- const observer=new IntersectionObserver((entries)=>{
-  entries.forEach(entry=>{
-   if(entry.isIntersecting){
-    entry.target.classList.add("visible");
-    observer.unobserve(entry.target);
-   }
-  });
- },{threshold:.12});
-
- revealItems.forEach(item=>observer.observe(item));
-
-}else{
- revealItems.forEach(item=>item.classList.add("visible"));
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+observer.unobserve(entry.target);
 }
-
-/* =====================================
-   ANIMATION FRAME CHECK
-===================================== */
-
-const animationFrame=document.getElementById("animationLayer");
-
-animationFrame.addEventListener("load",()=>{
- console.log("NS Credit background animation loaded successfully.");
 });
-
-animationFrame.addEventListener("error",()=>{
- console.error("Background animation could not be loaded. Check animation.html location.");
-});
-
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 </script>
-
 </body>
 </html>
