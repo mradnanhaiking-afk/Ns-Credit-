@@ -1,213 +1,281 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="day">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NS Credit — Signature Motion</title>
+<title>NS Credit — Luxury Typography Animation</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;overflow:hidden;background:transparent}
-:root{
- --gold:#b58a52;
- --gold-light:#e2c18d;
- --word:rgba(65,48,29,.105);
- --stroke:rgba(135,91,43,.27);
- --grid:rgba(138,100,55,.10);
- --glow:rgba(202,157,91,.22);
- --label:rgba(111,77,43,.78);
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
-html[data-theme="night"]{
- --word:rgba(239,219,187,.095);
- --stroke:rgba(232,193,135,.24);
- --grid:rgba(220,181,125,.10);
- --glow:rgba(191,139,72,.18);
- --label:rgba(231,197,151,.76);
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:transparent;
+  font-family:Arial,Helvetica,sans-serif;
 }
-#scene{
- position:fixed;inset:0;overflow:hidden;pointer-events:none;
- font-family:Arial,sans-serif;
+
+.scene{
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:420px;
+  overflow:hidden;
+  isolation:isolate;
+  background:transparent;
 }
-.ambient{
- position:absolute;inset:0;
- background:
- radial-gradient(ellipse at 75% 25%,var(--glow),transparent 40%),
- radial-gradient(ellipse at 15% 80%,var(--glow),transparent 38%);
- animation:ambient 13s ease-in-out infinite alternate;
+
+/* Soft luxury depth */
+.scene:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse at 50% 48%,
+    rgba(190,151,91,.12),
+    transparent 62%);
+  pointer-events:none;
 }
-.grid{
- position:absolute;inset:-40%;
- background-image:
- linear-gradient(var(--grid) 1px,transparent 1px),
- linear-gradient(90deg,var(--grid) 1px,transparent 1px);
- background-size:72px 72px;
- transform:perspective(850px) rotateX(58deg) scale(1.4);
- mask-image:linear-gradient(transparent,black 25%,black 75%,transparent);
- animation:gridMove 28s linear infinite;
-}
-/* LARGE SIGNATURE WORDMARK */
-.wordmark{
- position:absolute;inset:0;
- display:flex;flex-direction:column;
- justify-content:center;gap:0;
- overflow:hidden;
-}
+
+/* Background editorial typography */
 .word{
- width:max-content;
- white-space:nowrap;
- font-weight:900;
- font-size:clamp(145px,24vw,350px);
- line-height:.78;
- letter-spacing:-.105em;
- color:var(--word);
- animation:wordMove 48s linear infinite;
- text-transform:uppercase;
+  position:absolute;
+  white-space:nowrap;
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:700;
+  letter-spacing:-.075em;
+  line-height:.8;
+  user-select:none;
+  pointer-events:none;
+  transform:translateZ(0);
 }
-.word span{padding-right:.16em}
-.word.outline{
- color:transparent;
- -webkit-text-stroke:1.5px var(--stroke);
- font-size:clamp(110px,18vw,260px);
- animation-direction:reverse;
- animation-duration:58s;
- margin-left:-20%;
+
+.word-outline{
+  color:transparent;
+  -webkit-text-stroke:1px rgba(174,132,66,.24);
+  text-stroke:1px rgba(174,132,66,.24);
 }
-.word.small{
- font-size:clamp(85px,13vw,190px);
- opacity:.8;
- animation-duration:65s;
- margin-left:-5%;
+
+.word-solid{
+  color:rgba(151,111,55,.075);
 }
-.word:nth-child(1){transform:translateX(-10%)}
-.word:nth-child(3){transform:translateX(-15%)}
-@keyframes wordMove{
- from{translate:0 0}
- to{translate:-35% 0}
+
+/* Main NS CREDIT layers */
+.ns-one{
+  top:9%;
+  left:-12%;
+  font-size:clamp(100px,19vw,270px);
+  animation:moveLeft 32s linear infinite;
 }
-@keyframes ambient{
- from{transform:scale(1);opacity:.7}
- to{transform:scale(1.18);opacity:1}
+
+.ns-two{
+  top:35%;
+  right:-15%;
+  font-size:clamp(90px,16vw,220px);
+  animation:moveRight 38s linear infinite;
 }
-@keyframes gridMove{to{background-position:0 280px}}
-/* GOLD LIGHT SWEEP */
-.sweep{
- position:absolute;top:0;left:-50%;
- width:28%;height:100%;
- background:linear-gradient(90deg,transparent,rgba(206,158,91,.07),transparent);
- transform:skewX(-18deg);
- animation:sweep 13s ease-in-out infinite;
+
+.ns-three{
+  top:66%;
+  left:-10%;
+  font-size:clamp(95px,17vw,235px);
+  animation:moveLeft 42s linear infinite reverse;
 }
-@keyframes sweep{
- 0%{left:-50%;opacity:0}
- 25%{opacity:1}
- 75%{opacity:.8}
- 100%{left:130%;opacity:0}
+
+/* Supporting words */
+.support-one{
+  top:25%;
+  left:12%;
+  font-size:clamp(44px,8vw,105px);
+  animation:revealOne 8s ease-in-out infinite;
 }
-/* ORBIT */
-.orbit{
- position:absolute;width:min(60vw,720px);aspect-ratio:1;
- border:1px solid var(--grid);border-radius:50%;
- left:50%;top:50%;transform:translate(-50%,-50%);
- animation:orbit 90s linear infinite;
+
+.support-two{
+  top:51%;
+  right:8%;
+  font-size:clamp(42px,7vw,95px);
+  animation:revealTwo 9s ease-in-out infinite;
 }
-.orbit:before,.orbit:after{
- content:"";position:absolute;inset:12%;
- border:1px solid var(--grid);border-radius:50%;
+
+.support-three{
+  top:78%;
+  left:35%;
+  font-size:clamp(35px,6vw,80px);
+  animation:revealThree 10s ease-in-out infinite;
 }
-.orbit:after{inset:27%}
-@keyframes orbit{to{rotate:360deg}}
-/* DETAILS */
-.label{
- position:absolute;color:var(--label);
- font:700 9px/1.8 Arial,sans-serif;
- letter-spacing:3px;text-transform:uppercase;
+
+/* Subtle gold light sweep */
+.light-sweep{
+  position:absolute;
+  top:-30%;
+  left:-40%;
+  width:25%;
+  height:160%;
+  transform:rotate(18deg);
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(195,157,96,.055),
+    rgba(220,190,133,.13),
+    rgba(195,157,96,.055),
+    transparent
+  );
+  filter:blur(10px);
+  animation:sweep 12s ease-in-out infinite;
+  pointer-events:none;
 }
-.label.one{top:12%;left:5%}
-.label.two{top:13%;right:5%;text-align:right}
-.label.three{bottom:10%;left:5%}
-.label.four{bottom:10%;right:5%;text-align:right}
+
+/* Fine editorial lines */
 .line{
- position:absolute;left:-80%;width:65%;height:1px;
- background:linear-gradient(90deg,transparent,var(--gold),transparent);
- opacity:.6;animation:lineMove 17s ease-in-out infinite;
+  position:absolute;
+  height:1px;
+  width:42%;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(169,130,75,.25),
+    transparent
+  );
+  opacity:.6;
 }
-.line.a{top:30%}
-.line.b{top:72%;animation-delay:-8s}
-@keyframes lineMove{
- 0%{transform:translateX(0);opacity:0}
- 25%{opacity:.7}
- 75%{opacity:.7}
- 100%{transform:translateX(300%);opacity:0}
+
+.line-one{
+  top:24%;
+  left:0;
 }
-.particle{
- position:absolute;width:3px;height:3px;border-radius:50%;
- background:var(--gold-light);
- box-shadow:0 0 14px var(--gold);
- animation:particle 12s ease-in-out infinite;
+
+.line-two{
+  top:61%;
+  right:0;
 }
-@keyframes particle{
- 0%,100%{transform:translate(0,0);opacity:.15}
- 50%{transform:translate(35px,-55px);opacity:.9}
+
+/* Small typography labels */
+.label{
+  position:absolute;
+  color:rgba(132,99,52,.46);
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.38em;
+  text-transform:uppercase;
+  white-space:nowrap;
 }
-@media(max-width:650px){
- .word{font-size:27vw}
- .word.outline{font-size:21vw}
- .word.small{font-size:16vw}
- .orbit{width:95vw}
- .label{font-size:6px;letter-spacing:1.5px}
- .label.one{top:16%;left:4%}
- .label.two{top:16%;right:4%}
- .label.three{bottom:9%;left:4%}
- .label.four{bottom:9%;right:4%}
+
+.label-one{
+  top:15%;
+  right:9%;
 }
+
+.label-two{
+  bottom:15%;
+  left:8%;
+}
+
+/* Motion */
+@keyframes moveLeft{
+  0%{transform:translateX(0);}
+  50%{transform:translateX(-9%);}
+  100%{transform:translateX(0);}
+}
+
+@keyframes moveRight{
+  0%{transform:translateX(0);}
+  50%{transform:translateX(10%);}
+  100%{transform:translateX(0);}
+}
+
+@keyframes revealOne{
+  0%,100%{
+    opacity:.08;
+    transform:translateY(18px);
+  }
+  45%,65%{
+    opacity:.35;
+    transform:translateY(0);
+  }
+}
+
+@keyframes revealTwo{
+  0%,100%{
+    opacity:.06;
+    transform:translateY(-14px);
+  }
+  45%,65%{
+    opacity:.28;
+    transform:translateY(0);
+  }
+}
+
+@keyframes revealThree{
+  0%,100%{
+    opacity:.05;
+    transform:translateY(15px);
+  }
+  45%,65%{
+    opacity:.25;
+    transform:translateY(0);
+  }
+}
+
+@keyframes sweep{
+  0%{left:-40%;opacity:0;}
+  15%{opacity:1;}
+  55%{left:120%;opacity:.8;}
+  70%,100%{left:120%;opacity:0;}
+}
+
+/* Mobile */
+@media(max-width:600px){
+  .scene{
+    min-height:380px;
+  }
+
+  .ns-one{top:15%;left:-22%;}
+  .ns-two{top:39%;right:-30%;}
+  .ns-three{top:67%;left:-24%;}
+
+  .support-one{top:29%;left:5%;}
+  .support-two{top:53%;right:3%;}
+  .support-three{top:79%;left:20%;}
+
+  .label{
+    font-size:7px;
+    letter-spacing:.25em;
+  }
+}
+
 @media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important}
+  *,*::before,*::after{
+    animation:none!important;
+    transition:none!important;
+  }
 }
 </style>
 </head>
+
 <body>
-<div id="scene">
- <div class="ambient"></div>
- <div class="grid"></div>
+<div class="scene">
 
- <div class="wordmark">
-  <div class="word"><span>NS CREDIT</span><span>NS CREDIT</span></div>
-  <div class="word outline"><span>FINANCIAL CLARITY</span><span>FINANCIAL CLARITY</span></div>
-  <div class="word small"><span>REBUILDING TRUST</span><span>REBUILDING TRUST</span></div>
- </div>
+  <div class="word word-outline ns-one">NS CREDIT</div>
+  <div class="word word-solid ns-two">NS CREDIT</div>
+  <div class="word word-outline ns-three">NS CREDIT</div>
 
- <div class="orbit"></div>
- <div class="sweep"></div>
- <div class="line a"></div>
- <div class="line b"></div>
+  <div class="word word-solid support-one">TRUST</div>
+  <div class="word word-outline support-two">FINANCIAL</div>
+  <div class="word word-solid support-three">CLARITY</div>
 
- <div class="label one">NS CREDIT SOLUTIONS · INDIA</div>
- <div class="label two">CREDIT PROFILE<br>CONSULTING & GUIDANCE</div>
- <div class="label three">ESTABLISHED 2017</div>
- <div class="label four">RESTORING CREDIT · REBUILDING TRUST</div>
+  <div class="line line-one"></div>
+  <div class="line line-two"></div>
+
+  <div class="label label-one">Restoring Credit · Rebuilding Trust</div>
+  <div class="label label-two">Your Financial Journey Starts Here</div>
+
+  <div class="light-sweep"></div>
+
 </div>
-<script>
-function applyTheme(theme){
- document.documentElement.setAttribute("data-theme",theme==="night"?"night":"day");
-}
-window.addEventListener("message",event=>{
- if(event.data && event.data.type==="NS_THEME"){
-  applyTheme(event.data.theme);
- }
-});
-try{
- const saved=localStorage.getItem("ns-credit-theme");
- if(saved)applyTheme(saved);
-}catch(e){}
-const scene=document.getElementById("scene");
-for(let i=0;i<36;i++){
- const p=document.createElement("span");
- p.className="particle";
- p.style.left=Math.random()*100+"%";
- p.style.top=Math.random()*100+"%";
- p.style.animationDelay=(-Math.random()*14)+"s";
- p.style.animationDuration=(8+Math.random()*12)+"s";
- scene.appendChild(p);
-}
-</script>
 </body>
 </html>
