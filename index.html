@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
-
-<title>NS CREDIT | Credit Score & Financial Solutions</title>
+<title>NS CREDIT | Credit & Financial Consultancy</title>
 <meta name="description" content="NS Credit Consultant - Credit report analysis, credit improvement guidance, dispute resolution and financial consulting.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,79 +18,70 @@
 --blue:#4169f5;
 --green:#16a779;
 --orange:#f18a4c;
---yellow:#f4c65d;
 --light:#f5f6f8;
 --gray:#737780;
 --border:#e8e9ed;
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
 body{
 font-family:'DM Sans',sans-serif;
 background:white;
 color:var(--black);
 overflow-x:hidden;
 }
-
 a{text-decoration:none;color:inherit}
 button{font:inherit;cursor:pointer}
 ::selection{background:var(--blue);color:white}
 
-/* BACKGROUND */
+/* GLOBAL BACKGROUND */
 
 .background{
 position:fixed;
 inset:0;
-z-index:-2;
+z-index:-5;
 pointer-events:none;
-overflow:hidden;
 background:#fff;
+overflow:hidden;
 }
 
 .background:before{
 content:"";
 position:absolute;
-width:600px;
-height:600px;
+width:600px;height:600px;
 border-radius:50%;
 background:rgba(65,105,245,.045);
 filter:blur(100px);
-top:10%;
-right:-250px;
-animation:floatbg 14s ease-in-out infinite alternate;
+top:10%;right:-250px;
+animation:ambient 18s ease-in-out infinite alternate;
 }
 
 .background:after{
 content:"";
 position:absolute;
-width:450px;
-height:450px;
+width:450px;height:450px;
 border-radius:50%;
-background:rgba(22,167,121,.045);
+background:rgba(22,167,121,.04);
 filter:blur(100px);
-bottom:-100px;
-left:-200px;
-animation:floatbg 12s ease-in-out infinite alternate-reverse;
+bottom:-100px;left:-200px;
+animation:ambient 20s ease-in-out infinite alternate-reverse;
 }
 
-@keyframes floatbg{
+@keyframes ambient{
 to{transform:translate(-100px,100px) scale(1.3)}
 }
 
-/* NAVIGATION */
+/* NAVBAR */
 
 header{
 position:fixed;
-top:0;
-left:0;
+top:0;left:0;
 width:100%;
 z-index:100;
 padding:22px 7%;
 transition:.35s;
-background:rgba(255,255,255,.82);
+background:rgba(255,255,255,.85);
 backdrop-filter:blur(16px);
 border-bottom:1px solid transparent;
 }
@@ -110,91 +100,109 @@ justify-content:space-between;
 align-items:center;
 }
 
-.logo{
-display:flex;
-align-items:center;
-gap:10px;
-}
-
+.logo{display:flex;align-items:center;gap:10px}
 .logo-icon{
-height:42px;
-width:42px;
-display:grid;
-place-items:center;
-background:var(--black);
-color:white;
+height:42px;width:42px;
+display:grid;place-items:center;
+background:var(--black);color:white;
 font-family:'Manrope',sans-serif;
-font-size:15px;
-font-weight:800;
+font-size:15px;font-weight:800;
 border-radius:10px;
 }
-
 .logo-text{
 font-family:'Manrope',sans-serif;
-font-size:20px;
-font-weight:800;
+font-size:20px;font-weight:800;
 letter-spacing:-1px;
 }
-
 .logo-text span{color:var(--blue)}
-
 .logo small{
-display:block;
-font-size:8px;
-letter-spacing:2px;
-color:var(--gray);
+display:block;font-size:8px;
+letter-spacing:2px;color:var(--gray);
 margin-top:2px;
 }
 
 .nav-links{
-display:flex;
-align-items:center;
-gap:30px;
+display:flex;align-items:center;gap:27px;
 }
-
 .nav-links a{
-font-size:12px;
-font-weight:700;
-color:#4d515a;
-transition:.3s;
+font-size:12px;font-weight:700;
+color:#4d515a;transition:.3s;
 }
-
 .nav-links a:hover{color:var(--blue)}
 
 .nav-button{
-background:var(--black);
-color:white;
+background:var(--black);color:white;
 padding:14px 21px;
-font-size:12px;
-font-weight:700;
-border-radius:5px;
-transition:.3s;
+font-size:12px;font-weight:700;
+border-radius:5px;transition:.3s;
 }
-
-.nav-button:hover{
-background:var(--blue);
-transform:translateY(-3px);
-}
+.nav-button:hover{background:var(--blue);transform:translateY(-3px)}
 
 .menu-button{
-display:none;
-border:1px solid var(--border);
-background:white;
-padding:9px 13px;
-border-radius:5px;
-font-size:21px;
+display:none;border:1px solid var(--border);
+background:white;padding:9px 13px;
+border-radius:5px;font-size:21px;
 }
 
-/* HERO */
+/* HERO SECTION */
 
 .hero{
-min-height:780px;
-padding:165px 7% 100px;
-display:flex;
-align-items:center;
+min-height:790px;
+padding:160px 7% 90px;
+display:flex;align-items:center;
 position:relative;
 overflow:hidden;
+isolation:isolate;
+background:
+radial-gradient(ellipse at 75% 45%,rgba(65,105,245,.09),transparent 48%),
+linear-gradient(115deg,#fff 5%,#fbfcff 55%,#f5f8ff 100%);
 }
+
+/* WORLD MAP WALLPAPER */
+
+.world-wallpaper{
+position:absolute;
+inset:0;
+z-index:-2;
+pointer-events:none;
+opacity:.24;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600'%3E%3Cg fill='none' stroke='%234169f5' stroke-width='1.1' opacity='.65'%3E%3Cpath d='M65 125l35-32 54-8 27 20 43-7 35 22 19 35-24 26-9 37-37 17-15 40-31 5-20-28-39-7-24-42-30-20-4-35z'/%3E%3Cpath d='M220 300l29 10 19 42-12 39-24 35-15 56-22 35-20-24 8-48-14-40 14-52z'/%3E%3Cpath d='M490 105l31-19 49 7 24 24-12 27-43 10-34-16z'/%3E%3Cpath d='M510 170l49-25 64 11 41 34-11 49-31 31-18 68-38 55-35-18-15-53-28-31-10-57z'/%3E%3Cpath d='M655 100l57-24 81 13 48 33 65 3 62 43-12 39-54 6-34 34-59-9-34 33-40-18-41 8-29-42-40-25 8-42-28-24z'/%3E%3Cpath d='M800 300l43-14 44 24 21 43-26 42-43 12-34-39-27-34z'/%3E%3Cpath d='M1000 450l26-12 31 15-4 26-33 12-25-17z'/%3E%3C/g%3E%3Cg stroke='%2316a779' stroke-width='1' fill='none' opacity='.35'%3E%3Cpath d='M0 300H1200M600 0V600M100 0Q600 300 1100 0M100 600Q600 300 1100 600'/%3E%3C/g%3E%3C/svg%3E");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+}
+
+/* MAP GRID + MOVING LINES */
+
+.map-grid{
+position:absolute;
+inset:0;
+z-index:-1;
+pointer-events:none;
+background-image:
+linear-gradient(rgba(65,105,245,.035) 1px,transparent 1px),
+linear-gradient(90deg,rgba(65,105,245,.035) 1px,transparent 1px);
+background-size:65px 65px;
+mask-image:linear-gradient(to right,transparent,black 30%,black 100%);
+}
+
+.map-light{
+position:absolute;
+top:0;bottom:0;
+left:-20%;
+width:35%;
+background:linear-gradient(90deg,transparent,rgba(65,105,245,.055),transparent);
+transform:skewX(-20deg);
+animation:mapSweep 15s ease-in-out infinite;
+pointer-events:none;
+}
+
+@keyframes mapSweep{
+0%{left:-40%}
+100%{left:120%}
+}
+
+/* HERO CONTENT */
 
 .hero-container{
 width:100%;
@@ -203,280 +211,270 @@ margin:auto;
 display:grid;
 grid-template-columns:1.05fr .95fr;
 align-items:center;
-gap:55px;
+gap:35px;
+position:relative;
+z-index:2;
+}
+
+.hero-content{animation:heroEnter 1.2s ease both}
+
+@keyframes heroEnter{
+from{opacity:0;transform:translateY(35px)}
+to{opacity:1;transform:translateY(0)}
 }
 
 .eyebrow{
-display:inline-flex;
-align-items:center;
-gap:10px;
-font-size:10px;
-font-weight:800;
-letter-spacing:2px;
-text-transform:uppercase;
-color:var(--blue);
+display:inline-flex;align-items:center;
+gap:10px;font-size:10px;
+font-weight:800;letter-spacing:2px;
+text-transform:uppercase;color:var(--blue);
 margin-bottom:25px;
 }
-
 .eyebrow:before{
-content:"";
-height:2px;
-width:24px;
+content:"";height:2px;width:24px;
 background:var(--blue);
 }
 
 .hero h1{
 font-family:'Manrope',sans-serif;
 font-size:clamp(48px,6vw,80px);
-line-height:1.08;
-letter-spacing:-4px;
-font-weight:800;
-max-width:700px;
+line-height:1.08;letter-spacing:-4px;
+font-weight:800;max-width:700px;
 }
-
 .hero h1 .blue{color:var(--blue)}
 .hero h1 .green{color:var(--green)}
 
 .hero-description{
-font-size:15px;
-line-height:1.9;
-color:var(--gray);
-max-width:530px;
+font-size:15px;line-height:1.9;
+color:var(--gray);max-width:530px;
 margin:25px 0 32px;
 }
 
 .hero-actions{
-display:flex;
-align-items:center;
-gap:14px;
-flex-wrap:wrap;
+display:flex;align-items:center;
+gap:14px;flex-wrap:wrap;
 }
 
 .primary-button{
-display:inline-flex;
-align-items:center;
-gap:15px;
-padding:17px 23px;
-background:var(--blue);
-color:white;
-font-size:12px;
-font-weight:800;
-border-radius:5px;
-transition:.3s;
+display:inline-flex;align-items:center;
+gap:15px;padding:17px 23px;
+background:var(--blue);color:white;
+font-size:12px;font-weight:800;
+border-radius:5px;transition:.3s;
 }
-
 .primary-button:hover{
-background:#244bd4;
-transform:translateY(-4px);
+background:#244bd4;transform:translateY(-4px);
 box-shadow:0 15px 30px rgba(65,105,245,.22);
 }
 
 .secondary-button{
 padding:16px 22px;
 border:1px solid var(--border);
-border-radius:5px;
-font-size:12px;
-font-weight:700;
-transition:.3s;
+border-radius:5px;font-size:12px;
+font-weight:700;transition:.3s;
 }
-
-.secondary-button:hover{
-border-color:var(--black);
-}
+.secondary-button:hover{border-color:var(--black)}
 
 .hero-trust{
-display:flex;
-align-items:center;
-gap:12px;
-margin-top:40px;
-color:var(--gray);
-font-size:11px;
+display:flex;align-items:center;
+gap:12px;margin-top:40px;
+color:var(--gray);font-size:11px;
 }
-
 .trust-indicator{
-height:9px;
-width:9px;
-border-radius:50%;
-background:var(--green);
+height:9px;width:9px;
+border-radius:50%;background:var(--green);
 box-shadow:0 0 0 5px rgba(22,167,121,.12);
 }
 
-/* DASHBOARD */
+/* GLOBE AREA */
 
 .hero-art{
 position:relative;
-min-height:500px;
+min-height:540px;
+display:grid;
+place-items:center;
+animation:heroEnter 1.5s .2s ease both;
+}
+
+.globe-stage{
+width:min(490px,100%);
+aspect-ratio:1;
+position:relative;
 display:grid;
 place-items:center;
 }
 
-.art-blob{
+/* SOFT GLOW BEHIND GLOBE */
+
+.globe-glow{
 position:absolute;
-width:370px;
-height:370px;
+width:80%;height:80%;
 border-radius:50%;
-background:linear-gradient(135deg,#e6ecff,#d8f7ed);
-filter:blur(2px);
-animation:blob 8s ease-in-out infinite alternate;
+background:rgba(65,105,245,.13);
+filter:blur(55px);
+animation:glowPulse 9s ease-in-out infinite alternate;
 }
 
-@keyframes blob{
-to{transform:scale(1.12) rotate(20deg)}
+@keyframes glowPulse{
+to{transform:scale(1.18);opacity:.55}
 }
 
-.dashboard{
-position:relative;
-z-index:2;
-width:min(430px,95%);
-padding:28px;
-background:white;
-border:1px solid #e9ebf1;
-border-radius:15px;
-box-shadow:0 35px 90px rgba(30,40,70,.12);
-animation:dashboardFloat 6s ease-in-out infinite;
-}
+/* ORBIT RINGS */
 
-@keyframes dashboardFloat{
-0%,100%{transform:translateY(0)}
-50%{transform:translateY(-14px)}
-}
-
-.dashboard-top{
-display:flex;
-align-items:center;
-justify-content:space-between;
-}
-
-.dashboard-brand{
-font-size:11px;
-font-weight:800;
-letter-spacing:1px;
-}
-
-.dashboard-tag{
-background:#edf1ff;
-color:var(--blue);
-font-size:9px;
-padding:7px 10px;
-border-radius:20px;
-font-weight:800;
-}
-
-.dashboard-title{
-font-family:'Manrope',sans-serif;
-font-size:21px;
-font-weight:800;
-margin-top:28px;
-}
-
-.dashboard-subtitle{
-font-size:10px;
-color:var(--gray);
-margin-top:5px;
-}
-
-.score-area{
-display:flex;
-align-items:center;
-justify-content:center;
-padding:30px 0;
-}
-
-.score-circle{
-width:165px;
-height:165px;
-border-radius:50%;
-background:conic-gradient(var(--green) 0deg 260deg,#e9edf0 260deg);
-display:grid;
-place-items:center;
-position:relative;
-}
-
-.score-circle:before{
-content:"";
+.orbit{
 position:absolute;
-inset:11px;
+width:105%;height:36%;
+border:1px solid rgba(65,105,245,.24);
 border-radius:50%;
-background:white;
+transform:rotate(-28deg);
+animation:orbitSpin 28s linear infinite;
+}
+.orbit-two{
+width:115%;height:49%;
+border-color:rgba(22,167,121,.18);
+transform:rotate(48deg);
+animation:orbitSpinReverse 36s linear infinite;
+}
+.orbit-three{
+width:120%;height:65%;
+border-color:rgba(65,105,245,.10);
+transform:rotate(-62deg);
+animation:orbitSpin 48s linear infinite;
 }
 
-.score-number{
+@keyframes orbitSpin{to{rotate:360deg}}
+@keyframes orbitSpinReverse{to{rotate:-360deg}}
+
+/* MAIN GLOBE */
+
+.globe{
+width:72%;
+aspect-ratio:1;
+border-radius:50%;
 position:relative;
-z-index:1;
-text-align:center;
-}
-
-.score-number strong{
-font-family:'Manrope',sans-serif;
-font-size:43px;
-font-weight:800;
-display:block;
-}
-
-.score-number small{
-font-size:9px;
-color:var(--gray);
-letter-spacing:1px;
-}
-
-.dashboard-stats{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:12px;
-}
-
-.stat-box{
-padding:15px;
-border-radius:9px;
-background:#f6f7f9;
-}
-
-.stat-box small{
-display:block;
-font-size:9px;
-color:var(--gray);
-}
-
-.stat-box strong{
-font-size:15px;
-display:block;
-margin-top:7px;
-}
-
-.stat-box.green{background:#eaf8f1}
-.stat-box.green strong{color:var(--green)}
-.stat-box.blue{background:#edf1ff}
-.stat-box.blue strong{color:var(--blue)}
-
-.dashboard-bottom{
-display:flex;
-justify-content:space-between;
-border-top:1px solid var(--border);
-padding-top:18px;
-margin-top:20px;
-font-size:9px;
-color:var(--gray);
-}
-
-.float-label{
-position:absolute;
+overflow:hidden;
+background:
+radial-gradient(circle at 33% 28%,#ffffff 0%,#eaf1ff 12%,#a9c5ff 42%,#5685e6 72%,#244a9c 100%);
+box-shadow:
+inset -24px -22px 45px rgba(16,36,95,.35),
+inset 12px 12px 30px rgba(255,255,255,.85),
+0 25px 70px rgba(45,83,165,.22);
+animation:globeFloat 12s ease-in-out infinite;
 z-index:3;
-padding:13px 16px;
-background:white;
-border:1px solid var(--border);
-box-shadow:0 15px 35px rgba(0,0,0,.08);
-border-radius:8px;
-font-size:10px;
-font-weight:700;
-animation:labelFloat 5s infinite ease-in-out;
 }
 
-.float-label b{color:var(--blue)}
-.float-one{top:12%;right:0}
-.float-two{bottom:12%;left:0;animation-delay:1.5s}
+@keyframes globeFloat{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-17px)}
+}
 
-@keyframes labelFloat{
+/* GLOBE MAP CONTINENTS */
+
+.globe-map{
+position:absolute;
+inset:0;
+width:100%;height:100%;
+overflow:hidden;
+border-radius:50%;
+}
+
+.globe-map svg{
+width:200%;
+height:100%;
+position:absolute;
+top:0;left:0;
+animation:mapSlide 38s linear infinite;
+}
+
+@keyframes mapSlide{
+from{transform:translateX(0)}
+to{transform:translateX(-50%)}
+}
+
+.continents{
+fill:#3fbd9b;
+stroke:#e7fff7;
+stroke-width:1.5;
+opacity:.94;
+}
+
+.globe-shine{
+position:absolute;
+inset:0;
+border-radius:50%;
+background:
+linear-gradient(120deg,rgba(255,255,255,.58),transparent 37%,transparent 68%,rgba(5,30,80,.3)),
+radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.45),transparent 40%);
+pointer-events:none;
+z-index:2;
+}
+
+.globe-latitude,
+.globe-longitude{
+position:absolute;
+inset:9%;
+border:1px solid rgba(255,255,255,.38);
+border-radius:50%;
+pointer-events:none;
+z-index:2;
+}
+.globe-latitude:nth-child(2){inset:28% 0}
+.globe-latitude:nth-child(3){inset:42% 0}
+.globe-longitude{
+inset:0 28%;
+}
+.globe-longitude:nth-child(5){inset:0 42%}
+
+/* GLOBE LABELS */
+
+.globe-label{
+position:absolute;z-index:5;
+padding:12px 16px;
+background:rgba(255,255,255,.88);
+backdrop-filter:blur(12px);
+border:1px solid rgba(65,105,245,.13);
+box-shadow:0 15px 40px rgba(25,45,90,.1);
+border-radius:8px;
+font-size:10px;font-weight:800;
+animation:labelDrift 9s ease-in-out infinite;
+}
+.globe-label b{color:var(--blue)}
+.globe-label small{
+display:block;font-size:8px;
+color:var(--gray);font-weight:500;
+margin-top:4px;
+}
+.label-top{top:13%;right:0}
+.label-bottom{
+bottom:13%;left:-2%;
+animation-delay:2s;
+}
+.label-side{
+top:48%;right:-8%;
+animation-delay:4s;
+}
+
+@keyframes labelDrift{
+0%,100%{transform:translateY(0)}
 50%{transform:translateY(-12px)}
+}
+
+/* SMALL MAP POINTS */
+
+.map-point{
+position:absolute;z-index:4;
+height:9px;width:9px;
+border-radius:50%;
+background:var(--orange);
+box-shadow:0 0 0 6px rgba(241,138,76,.15);
+animation:pointPulse 3s infinite;
+}
+.point-one{top:27%;left:32%}
+.point-two{top:44%;right:24%;animation-delay:1s}
+.point-three{bottom:27%;left:49%;animation-delay:2s}
+
+@keyframes pointPulse{
+50%{box-shadow:0 0 0 12px rgba(241,138,76,0)}
 }
 
 /* TRUST BAR */
@@ -486,35 +484,20 @@ padding:28px 7%;
 background:var(--black);
 color:white;
 }
-
 .trust-container{
-max-width:1400px;
-margin:auto;
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:20px;
+max-width:1400px;margin:auto;
+display:flex;justify-content:space-between;
+align-items:center;flex-wrap:wrap;gap:20px;
 }
-
 .trust-item{
-display:flex;
-align-items:center;
-gap:11px;
-font-size:11px;
-font-weight:600;
-color:#e4e6eb;
+display:flex;align-items:center;gap:11px;
+font-size:11px;font-weight:600;color:#e4e6eb;
 }
-
 .trust-icon{
-height:29px;
-width:29px;
-display:grid;
-place-items:center;
-border-radius:7px;
-font-size:14px;
+height:29px;width:29px;
+display:grid;place-items:center;
+border-radius:7px;font-size:14px;
 }
-
 .blue-bg{background:var(--blue)}
 .green-bg{background:var(--green)}
 .orange-bg{background:var(--orange)}
@@ -522,221 +505,120 @@ font-size:14px;
 
 /* COMMON SECTIONS */
 
-.section{
-padding:110px 7%;
-}
-
-.container{
-max-width:1400px;
-margin:auto;
-}
-
-.section-heading{
-max-width:680px;
-margin-bottom:55px;
-}
-
+.section{padding:110px 7%}
+.container{max-width:1400px;margin:auto}
+.section-heading{max-width:680px;margin-bottom:55px}
 .section-heading.center{
-text-align:center;
-margin-left:auto;
-margin-right:auto;
+text-align:center;margin-left:auto;margin-right:auto;
 }
-
-.section-heading.center .eyebrow{
-justify-content:center;
-}
-
+.section-heading.center .eyebrow{justify-content:center}
 .section-heading h2{
 font-family:'Manrope',sans-serif;
 font-size:clamp(34px,4.3vw,58px);
-line-height:1.16;
-letter-spacing:-2px;
+line-height:1.16;letter-spacing:-2px;
 font-weight:800;
 }
-
 .section-heading h2 span{color:var(--blue)}
-
 .section-heading p{
-font-size:14px;
-line-height:1.9;
-color:var(--gray);
-margin-top:18px;
+font-size:14px;line-height:1.9;
+color:var(--gray);margin-top:18px;
 max-width:590px;
 }
 
 /* SERVICES */
 
 .services-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
+display:grid;grid-template-columns:repeat(3,1fr);
 gap:20px;
 }
-
 .service-card{
-padding:32px;
-min-height:265px;
+padding:32px;min-height:265px;
 border:1px solid var(--border);
-border-radius:12px;
-background:white;
-transition:.4s;
-position:relative;
-overflow:hidden;
+border-radius:12px;background:white;
+transition:.4s;position:relative;overflow:hidden;
 }
-
 .service-card:hover{
 transform:translateY(-8px);
 box-shadow:0 22px 50px rgba(20,30,50,.08);
 }
-
 .service-icon{
-width:53px;
-height:53px;
-display:grid;
-place-items:center;
-font-size:23px;
-border-radius:12px;
+width:53px;height:53px;
+display:grid;place-items:center;
+font-size:23px;border-radius:12px;
 margin-bottom:25px;
 }
-
 .icon-blue{background:#edf1ff;color:var(--blue)}
 .icon-green{background:#e7f7ef;color:var(--green)}
 .icon-orange{background:#fff0e8;color:var(--orange)}
 .icon-yellow{background:#fff6df;color:#c48c18}
 .icon-black{background:#f0f0f1;color:var(--black)}
-
 .service-number{
-position:absolute;
-right:28px;
-top:32px;
-font-size:10px;
-color:#a7aab2;
-font-weight:700;
+position:absolute;right:28px;top:32px;
+font-size:10px;color:#a7aab2;font-weight:700;
 }
-
 .service-card h3{
 font-family:'Manrope',sans-serif;
-font-size:18px;
-font-weight:800;
-margin-bottom:12px;
+font-size:18px;font-weight:800;margin-bottom:12px;
 }
-
 .service-card p{
-font-size:12px;
-line-height:1.9;
-color:var(--gray);
+font-size:12px;line-height:1.9;color:var(--gray);
 }
 
-/* CREDIT EXPLAINER */
+/* CREDIT SECTION */
 
-.credit-section{
-background:#f5f6f8;
-}
-
+.credit-section{background:#f5f6f8}
 .credit-layout{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:70px;
-align-items:center;
+display:grid;grid-template-columns:1fr 1fr;
+gap:70px;align-items:center;
 }
-
 .credit-info p{
-color:var(--gray);
-font-size:14px;
-line-height:2;
-margin:20px 0;
+color:var(--gray);font-size:14px;
+line-height:2;margin:20px 0;
 }
-
-.credit-points{
-display:grid;
-gap:15px;
-}
-
+.credit-points{display:grid;gap:15px}
 .credit-point{
-display:flex;
-align-items:center;
-gap:13px;
-font-size:12px;
-font-weight:700;
+display:flex;align-items:center;
+gap:13px;font-size:12px;font-weight:700;
 }
-
 .check{
-height:25px;
-width:25px;
-border-radius:50%;
-background:#e1f6eb;
-color:var(--green);
-display:grid;
-place-items:center;
+height:25px;width:25px;border-radius:50%;
+background:#e1f6eb;color:var(--green);
+display:grid;place-items:center;
 }
-
 .credit-visual{
-background:var(--black);
-color:white;
-padding:36px;
-border-radius:15px;
-position:relative;
-overflow:hidden;
+background:var(--black);color:white;
+padding:36px;border-radius:15px;
+position:relative;overflow:hidden;
 }
-
 .credit-visual:after{
-content:"";
-position:absolute;
-height:250px;
-width:250px;
+content:"";position:absolute;
+height:250px;width:250px;
 background:rgba(65,105,245,.25);
-filter:blur(70px);
-right:-100px;
-top:-100px;
+filter:blur(70px);right:-100px;top:-100px;
 }
-
 .credit-visual h3{
 font-family:'Manrope',sans-serif;
-font-size:22px;
-position:relative;
-z-index:1;
+font-size:22px;position:relative;z-index:1;
 }
-
 .credit-visual p{
-font-size:11px;
-color:#b5bbc6;
-margin-top:10px;
-line-height:1.8;
-position:relative;
-z-index:1;
+font-size:11px;color:#b5bbc6;
+margin-top:10px;line-height:1.8;
+position:relative;z-index:1;
 }
-
 .credit-bars{
-display:grid;
-gap:17px;
-margin-top:35px;
-position:relative;
-z-index:1;
+display:grid;gap:17px;
+margin-top:35px;position:relative;z-index:1;
 }
-
 .bar-label{
-display:flex;
-justify-content:space-between;
-font-size:10px;
-margin-bottom:8px;
+display:flex;justify-content:space-between;
+font-size:10px;margin-bottom:8px;
 }
-
 .bar-track{
-height:8px;
-border-radius:20px;
-background:#333a45;
-overflow:hidden;
+height:8px;border-radius:20px;
+background:#333a45;overflow:hidden;
 }
-
-.bar-fill{
-height:100%;
-border-radius:20px;
-animation:barLoad 1.5s ease both;
-}
-
-@keyframes barLoad{
-from{width:0}
-}
-
+.bar-fill{height:100%;border-radius:20px;animation:barLoad 1.5s ease both}
+@keyframes barLoad{from{width:0}}
 .bar-one{width:85%;background:var(--green)}
 .bar-two{width:70%;background:var(--blue)}
 .bar-three{width:58%;background:var(--orange)}
@@ -744,174 +626,91 @@ from{width:0}
 /* ABOUT */
 
 .about-grid{
-display:grid;
-grid-template-columns:.9fr 1.1fr;
-align-items:center;
-gap:75px;
+display:grid;grid-template-columns:.9fr 1.1fr;
+align-items:center;gap:75px;
 }
-
 .about-visual{
-min-height:400px;
-border-radius:14px;
+min-height:400px;border-radius:14px;
 background:linear-gradient(145deg,#e9edff,#e3f7ef);
-display:grid;
-place-items:center;
-position:relative;
-overflow:hidden;
+display:grid;place-items:center;
+position:relative;overflow:hidden;
 }
-
 .about-symbol{
 font-family:'Manrope',sans-serif;
-font-size:130px;
-font-weight:800;
-letter-spacing:-12px;
-color:var(--black);
-position:relative;
-z-index:1;
+font-size:130px;font-weight:800;
+letter-spacing:-12px;color:var(--black);
 }
-
 .about-label{
-position:absolute;
-bottom:25px;
-left:25px;
-background:white;
-padding:13px 17px;
-font-size:10px;
-font-weight:800;
-border-radius:6px;
+position:absolute;bottom:25px;left:25px;
+background:white;padding:13px 17px;
+font-size:10px;font-weight:800;border-radius:6px;
 }
-
 .about-copy p{
-font-size:14px;
-line-height:2;
-color:var(--gray);
-margin:20px 0 27px;
+font-size:14px;line-height:2;
+color:var(--gray);margin:20px 0 27px;
 }
-
 .about-stats{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:15px;
+display:grid;grid-template-columns:1fr 1fr;gap:15px;
 }
-
-.about-stat{
-padding:17px;
-background:var(--light);
-border-radius:8px;
-}
-
+.about-stat{padding:17px;background:var(--light);border-radius:8px}
 .about-stat strong{
-display:block;
-font-family:'Manrope',sans-serif;
-font-size:21px;
+display:block;font-family:'Manrope',sans-serif;font-size:21px;
 }
-
-.about-stat span{
-font-size:10px;
-color:var(--gray);
-}
+.about-stat span{font-size:10px;color:var(--gray)}
 
 /* PROCESS */
 
 .process-grid{
-display:grid;
-grid-template-columns:repeat(4,1fr);
-gap:20px;
+display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
 }
-
 .process-card{
-padding:25px;
-border:1px solid var(--border);
-border-radius:10px;
-transition:.3s;
+padding:25px;border:1px solid var(--border);
+border-radius:10px;transition:.3s;
 }
-
 .process-card:hover{
-background:var(--black);
-color:white;
+background:var(--black);color:white;
 transform:translateY(-6px);
 }
-
 .process-number{
 font-family:'Manrope',sans-serif;
-font-size:30px;
-font-weight:800;
-color:var(--blue);
+font-size:30px;font-weight:800;color:var(--blue);
 }
-
-.process-card h3{
-font-size:17px;
-margin:18px 0 12px;
-}
-
+.process-card h3{font-size:17px;margin:18px 0 12px}
 .process-card p{
-font-size:11px;
-line-height:1.9;
-color:var(--gray);
+font-size:11px;line-height:1.9;color:var(--gray);
 }
-
 .process-card:hover p{color:#b9bec8}
 
 /* CTA */
 
-.cta-section{
-padding:80px 7% 110px;
-}
-
+.cta-section{padding:80px 7% 110px}
 .cta-panel{
-max-width:1400px;
-margin:auto;
-padding:75px 8%;
-background:var(--blue);
-border-radius:15px;
-color:white;
-text-align:center;
-position:relative;
-overflow:hidden;
+max-width:1400px;margin:auto;padding:75px 8%;
+background:var(--blue);border-radius:15px;
+color:white;text-align:center;position:relative;overflow:hidden;
 }
-
 .cta-panel:before{
-content:"NS";
-position:absolute;
-right:-20px;
-bottom:-100px;
-font-family:'Manrope',sans-serif;
-font-size:300px;
-font-weight:800;
-color:rgba(255,255,255,.07);
+content:"NS";position:absolute;right:-20px;bottom:-100px;
+font-family:'Manrope',sans-serif;font-size:300px;
+font-weight:800;color:rgba(255,255,255,.07);
 }
-
 .cta-panel h2{
 font-family:'Manrope',sans-serif;
 font-size:clamp(35px,4.5vw,58px);
-letter-spacing:-2px;
-position:relative;
-z-index:1;
+letter-spacing:-2px;position:relative;z-index:1;
 }
-
 .cta-panel p{
-font-size:13px;
-line-height:1.9;
-max-width:550px;
-margin:20px auto 30px;
-color:#e4e9ff;
-position:relative;
-z-index:1;
+font-size:13px;line-height:1.9;
+max-width:550px;margin:20px auto 30px;
+color:#e4e9ff;position:relative;z-index:1;
 }
-
 .cta-button{
-display:inline-block;
-padding:16px 25px;
-background:white;
-color:var(--black);
-border-radius:5px;
-font-size:12px;
-font-weight:800;
-position:relative;
-z-index:1;
+display:inline-block;padding:16px 25px;
+background:white;color:var(--black);
+border-radius:5px;font-size:12px;
+font-weight:800;position:relative;z-index:1;
 transition:.3s;
 }
-
 .cta-button:hover{
 transform:translateY(-4px);
 box-shadow:0 15px 30px rgba(0,0,0,.2);
@@ -919,87 +718,47 @@ box-shadow:0 15px 30px rgba(0,0,0,.2);
 
 /* FOOTER */
 
-footer{
-padding:65px 7% 25px;
-background:#101114;
-color:white;
-}
-
+footer{padding:65px 7% 25px;background:#101114;color:white}
 .footer-grid{
-max-width:1400px;
-margin:auto;
-display:grid;
-grid-template-columns:1.5fr 1fr 1fr;
-gap:50px;
+max-width:1400px;margin:auto;
+display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:50px;
 }
-
 .footer-about p{
-font-size:12px;
-line-height:1.9;
-color:#a5a8b0;
-max-width:330px;
-margin-top:20px;
+font-size:12px;line-height:1.9;color:#a5a8b0;
+max-width:330px;margin-top:20px;
 }
-
 .footer-col h4{
-font-size:12px;
-margin-bottom:22px;
-letter-spacing:1px;
+font-size:12px;margin-bottom:22px;letter-spacing:1px;
 }
-
 .footer-col a{
-display:block;
-font-size:11px;
-color:#a5a8b0;
-margin-bottom:14px;
-transition:.3s;
+display:block;font-size:11px;
+color:#a5a8b0;margin-bottom:14px;transition:.3s;
 }
-
 .footer-col a:hover{color:white}
-
 .footer-bottom{
-max-width:1400px;
-margin:50px auto 0;
-border-top:1px solid #303136;
-padding-top:22px;
-display:flex;
-justify-content:space-between;
-gap:20px;
-font-size:10px;
-color:#858992;
+max-width:1400px;margin:50px auto 0;
+border-top:1px solid #303136;padding-top:22px;
+display:flex;justify-content:space-between;
+gap:20px;font-size:10px;color:#858992;
 }
 
-/* ANIMATION */
+/* REVEAL ANIMATION */
 
 .reveal{
-opacity:0;
-transform:translateY(35px);
+opacity:0;transform:translateY(35px);
 transition:.8s ease;
 }
-
-.reveal.visible{
-opacity:1;
-transform:translateY(0);
-}
-
+.reveal.visible{opacity:1;transform:translateY(0)}
 .delay-1{transition-delay:.12s}
 .delay-2{transition-delay:.24s}
 .delay-3{transition-delay:.36s}
-
-.hero-content{animation:enter 1s ease both}
-.hero-art{animation:enter 1.2s .2s ease both}
-
-@keyframes enter{
-from{opacity:0;transform:translateY(35px)}
-to{opacity:1;transform:translateY(0)}
-}
 
 /* RESPONSIVE */
 
 @media(max-width:1050px){
 .nav-links{gap:15px}
 .nav-links a{font-size:11px}
-.hero-container{gap:25px}
+.hero-container{gap:20px}
 .hero h1{font-size:65px}
 .credit-layout,.about-grid{gap:35px}
 }
@@ -1008,43 +767,28 @@ to{opacity:1;transform:translateY(0)}
 header{padding:16px 6%}
 header.scrolled{padding:12px 6%}
 .menu-button{display:block}
-
 .nav-links{
-display:none;
-position:absolute;
-top:75px;
-left:5%;
-width:90%;
-background:white;
-padding:25px;
-border:1px solid var(--border);
-border-radius:10px;
-box-shadow:0 20px 40px rgba(0,0,0,.08);
-flex-direction:column;
-align-items:stretch;
-gap:22px;
+display:none;position:absolute;top:75px;
+left:5%;width:90%;background:white;
+padding:25px;border:1px solid var(--border);
+border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.08);
+flex-direction:column;align-items:stretch;gap:22px;
 }
-
 .nav-links.open{display:flex}
 .nav-links a{font-size:13px}
 .nav-button{display:none}
 
-.hero{
-padding:135px 6% 75px;
-min-height:auto;
-}
-
+.hero{padding:135px 6% 65px;min-height:auto}
 .hero-container{grid-template-columns:1fr}
 .hero h1{font-size:clamp(47px,10vw,70px)}
-.hero-art{min-height:440px;margin-top:15px}
-
+.hero-art{min-height:480px;margin-top:10px}
+.world-wallpaper{opacity:.18;background-size:cover}
 .trust-bar{padding:25px 6%}
 .trust-container{justify-content:flex-start}
 
 .section{padding:85px 6%}
 .services-grid{grid-template-columns:repeat(2,1fr)}
 .credit-layout,.about-grid{grid-template-columns:1fr}
-.credit-visual{order:2}
 .about-visual{min-height:330px}
 .process-grid{grid-template-columns:repeat(2,1fr)}
 .cta-section{padding:60px 6% 85px}
@@ -1057,9 +801,12 @@ min-height:auto;
 .hero h1{letter-spacing:-2.5px}
 .hero-description{font-size:13px}
 .hero-art{min-height:370px}
-.dashboard{padding:22px}
-.art-blob{width:290px;height:290px}
-.float-label{font-size:9px;padding:10px}
+.globe-stage{width:90%}
+.globe{width:68%}
+.label-top{right:-2%;top:10%}
+.label-bottom{left:-2%;bottom:8%}
+.label-side{right:-3%;font-size:9px}
+.globe-label{padding:9px 11px}
 .services-grid,.process-grid{grid-template-columns:1fr}
 .service-card{min-height:220px}
 .section-heading h2{letter-spacing:-1px}
@@ -1114,9 +861,14 @@ transition-duration:.01ms!important;
 
 <main>
 
-<!-- HERO -->
+<!-- HERO WITH WORLD MAP AND ROTATING GLOBE -->
 
 <section class="hero" id="home">
+
+<div class="world-wallpaper"></div>
+<div class="map-grid"></div>
+<div class="map-light"></div>
+
 <div class="hero-container">
 
 <div class="hero-content">
@@ -1151,56 +903,67 @@ Credit consulting. Report analysis. Financial guidance.
 
 </div>
 
+<!-- GLOBE VISUAL -->
+
 <div class="hero-art">
 
-<div class="art-blob"></div>
+<div class="globe-stage">
 
-<div class="float-label float-one">
-✦ <b>Credit Awareness</b><br>
-Understand your profile
-</div>
+<div class="globe-glow"></div>
+<div class="orbit"></div>
+<div class="orbit orbit-two"></div>
+<div class="orbit orbit-three"></div>
 
-<div class="float-label float-two">
-↗ <b>Financial Clarity</b><br>
-Make informed decisions
-</div>
+<div class="globe">
 
-<div class="dashboard">
-
-<div class="dashboard-top">
-<div class="dashboard-brand">NS CREDIT INSIGHTS</div>
-<div class="dashboard-tag">CREDIT OVERVIEW</div>
-</div>
-
-<div class="dashboard-title">Know Your Credit.</div>
-<div class="dashboard-subtitle">
-A visual example of a credit score overview.
-</div>
-
-<div class="score-area">
-<div class="score-circle">
-<div class="score-number">
-<strong>NS</strong>
-<small>CREDIT PROFILE</small>
-</div>
-</div>
+<div class="globe-map">
+<svg viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+<g class="continents">
+<!-- North America -->
+<path d="M90 90 L130 65 180 72 208 100 250 105 265 140 240 164 215 185 200 220 170 226 150 200 115 185 100 150 75 130Z"/>
+<!-- South America -->
+<path d="M245 245 L280 250 300 280 292 320 275 365 260 420 242 390 230 350 218 315 225 280Z"/>
+<!-- Europe -->
+<path d="M430 105 L470 90 505 105 520 125 500 150 465 145 440 130Z"/>
+<!-- Africa -->
+<path d="M455 165 L500 150 540 170 550 205 530 250 510 300 480 320 460 285 440 245 430 205Z"/>
+<!-- Asia -->
+<path d="M510 90 L560 65 620 70 660 90 720 80 770 100 815 130 800 160 755 175 720 160 685 190 640 175 610 205 580 180 550 160 520 140Z"/>
+<!-- South East Asia -->
+<path d="M640 210 L675 205 700 230 690 255 665 250 650 235Z"/>
+<!-- Australia -->
+<path d="M735 295 L780 280 825 300 830 330 800 355 760 350 735 325Z"/>
+</g>
+</svg>
 </div>
 
-<div class="dashboard-stats">
-<div class="stat-box green">
-<small>Credit awareness</small>
-<strong>Know more</strong>
+<div class="globe-latitude"></div>
+<div class="globe-latitude"></div>
+<div class="globe-latitude"></div>
+<div class="globe-longitude"></div>
+<div class="globe-longitude"></div>
+
+<div class="globe-shine"></div>
+
+<div class="map-point point-one"></div>
+<div class="map-point point-two"></div>
+<div class="map-point point-three"></div>
+
 </div>
 
-<div class="stat-box blue">
-<small>Report analysis</small>
-<strong>Explore</strong>
-</div>
+<div class="globe-label label-top">
+<b>GLOBAL CONNECTIVITY</b>
+<small>Connected financial world</small>
 </div>
 
-<div class="dashboard-bottom">
-<span>Financial guidance</span>
-<span>NS CREDIT ↗</span>
+<div class="globe-label label-bottom">
+<b>NS CREDIT</b>
+<small>Credit & financial guidance</small>
+</div>
+
+<div class="globe-label label-side">
+<b>✦ GLOBAL VIEW</b>
+<small>Think beyond boundaries</small>
 </div>
 
 </div>
@@ -1213,27 +976,10 @@ A visual example of a credit score overview.
 
 <div class="trust-bar">
 <div class="trust-container">
-
-<div class="trust-item">
-<span class="trust-icon blue-bg">◈</span>
-Credit Report Analysis
-</div>
-
-<div class="trust-item">
-<span class="trust-icon green-bg">↗</span>
-Credit Improvement
-</div>
-
-<div class="trust-item">
-<span class="trust-icon orange-bg">◇</span>
-Dispute Resolution
-</div>
-
-<div class="trust-item">
-<span class="trust-icon yellow-bg">◎</span>
-Loan Readiness
-</div>
-
+<div class="trust-item"><span class="trust-icon blue-bg">◈</span>Credit Report Analysis</div>
+<div class="trust-item"><span class="trust-icon green-bg">↗</span>Credit Improvement</div>
+<div class="trust-item"><span class="trust-icon orange-bg">◇</span>Dispute Resolution</div>
+<div class="trust-item"><span class="trust-icon yellow-bg">◎</span>Loan Readiness</div>
 </div>
 </div>
 
@@ -1245,10 +991,7 @@ Loan Readiness
 <div class="section-heading reveal">
 <div class="eyebrow">OUR SERVICES</div>
 <h2>Everything You Need To Understand Your <span>Credit.</span></h2>
-<p>
-From credit report analysis to dispute resolution,
-explore services designed around your credit-related concerns.
-</p>
+<p>From credit report analysis to dispute resolution, explore services designed around your credit-related concerns.</p>
 </div>
 
 <div class="services-grid">
@@ -1299,81 +1042,44 @@ explore services designed around your credit-related concerns.
 </div>
 </section>
 
-<!-- CREDIT SCORE EXPLAINER -->
+<!-- CREDIT SCORE -->
 
 <section class="section credit-section" id="credit">
 <div class="container credit-layout">
 
 <div class="credit-info reveal">
 <div class="eyebrow">UNDERSTAND YOUR CREDIT SCORE</div>
-
 <div class="section-heading">
 <h2>Know What Your <span>Credit Report</span> Says.</h2>
 </div>
 
-<p>
-A credit report contains important information about your
-credit history. Understanding its details can help you make
-more informed financial decisions.
-</p>
+<p>A credit report contains important information about your credit history. Understanding its details can help you make more informed financial decisions.</p>
 
 <div class="credit-points">
-<div class="credit-point">
-<span class="check">✓</span>
-Understand your credit history
+<div class="credit-point"><span class="check">✓</span>Understand your credit history</div>
+<div class="credit-point"><span class="check">✓</span>Identify possible report discrepancies</div>
+<div class="credit-point"><span class="check">✓</span>Learn about credit-related factors</div>
+<div class="credit-point"><span class="check">✓</span>Explore responsible credit practices</div>
 </div>
-
-<div class="credit-point">
-<span class="check">✓</span>
-Identify possible report discrepancies
-</div>
-
-<div class="credit-point">
-<span class="check">✓</span>
-Learn about credit-related factors
-</div>
-
-<div class="credit-point">
-<span class="check">✓</span>
-Explore responsible credit practices
-</div>
-</div>
-
 </div>
 
 <div class="credit-visual reveal">
 <h3>Understand Your Credit Profile</h3>
-<p>
-Illustrative representation of areas commonly considered
-when reviewing credit information.
-</p>
+<p>Illustrative representation of areas commonly considered when reviewing credit information.</p>
 
 <div class="credit-bars">
-
 <div>
-<div class="bar-label">
-<span>Payment History</span>
-<span>01</span>
-</div>
+<div class="bar-label"><span>Payment History</span><span>01</span></div>
 <div class="bar-track"><div class="bar-fill bar-one"></div></div>
 </div>
-
 <div>
-<div class="bar-label">
-<span>Credit Utilization</span>
-<span>02</span>
-</div>
+<div class="bar-label"><span>Credit Utilization</span><span>02</span></div>
 <div class="bar-track"><div class="bar-fill bar-two"></div></div>
 </div>
-
 <div>
-<div class="bar-label">
-<span>Credit History</span>
-<span>03</span>
-</div>
+<div class="bar-label"><span>Credit History</span><span>03</span></div>
 <div class="bar-track"><div class="bar-fill bar-three"></div></div>
 </div>
-
 </div>
 </div>
 
@@ -1392,30 +1098,16 @@ when reviewing credit information.
 
 <div class="about-copy reveal">
 <div class="eyebrow">ABOUT NS CREDIT</div>
-
 <div class="section-heading">
 <h2>Helping You Move Towards <span>Credit Clarity.</span></h2>
 </div>
 
-<p>
-NS Credit Consultant Pvt. Ltd., formerly known as Naman Services,
-was established in 2017. The company focuses on credit consulting
-and supporting individuals and businesses in understanding
-their credit profiles.
-</p>
+<p>NS Credit Consultant Pvt. Ltd., formerly known as Naman Services, was established in 2017. The company focuses on credit consulting and supporting individuals and businesses in understanding their credit profiles.</p>
 
 <div class="about-stats">
-<div class="about-stat">
-<strong>2017</strong>
-<span>Year established</span>
+<div class="about-stat"><strong>2017</strong><span>Year established</span></div>
+<div class="about-stat"><strong>65+</strong><span>District consultants, as stated on the original website</span></div>
 </div>
-
-<div class="about-stat">
-<strong>65+</strong>
-<span>District consultants, as stated on the original website</span>
-</div>
-</div>
-
 </div>
 
 </div>
@@ -1433,32 +1125,28 @@ their credit profiles.
 </div>
 
 <div class="process-grid">
-
 <article class="process-card reveal">
 <div class="process-number">01</div>
 <h3>Connect With Us</h3>
 <p>Tell us about your credit concerns and the guidance you are looking for.</p>
 </article>
-
 <article class="process-card reveal delay-1">
 <div class="process-number">02</div>
 <h3>Review Your Profile</h3>
 <p>Understand relevant details of your credit information and report.</p>
 </article>
-
 <article class="process-card reveal delay-2">
 <div class="process-number">03</div>
 <h3>Explore Solutions</h3>
 <p>Discuss possible next steps based on your credit-related concerns.</p>
 </article>
-
 <article class="process-card reveal delay-3">
 <div class="process-number">04</div>
 <h3>Move Forward</h3>
 <p>Follow an informed approach towards your financial goals.</p>
 </article>
-
 </div>
+
 </div>
 </section>
 
@@ -1466,18 +1154,9 @@ their credit profiles.
 
 <section class="cta-section" id="contact">
 <div class="cta-panel reveal">
-
 <h2>Ready To Understand<br>Your <span style="color:#c8d4ff">Credit Better?</span></h2>
-
-<p>
-Start a conversation with NS CREDIT and explore
-professional guidance for your credit-related concerns.
-</p>
-
-<a href="https://nscreditconsultant.com/" class="cta-button">
-VISIT OFFICIAL WEBSITE ↗
-</a>
-
+<p>Start a conversation with NS CREDIT and explore professional guidance for your credit-related concerns.</p>
+<a href="https://nscreditconsultant.com/" class="cta-button">VISIT OFFICIAL WEBSITE ↗</a>
 </div>
 </section>
 
@@ -1496,12 +1175,7 @@ VISIT OFFICIAL WEBSITE ↗
 <small style="color:#999">CREDIT & FINANCIAL CONSULTANCY</small>
 </div>
 </a>
-
-<p>
-NS Credit Consultant Pvt. Ltd. - Credit consulting,
-report analysis and financial guidance for individuals
-and businesses.
-</p>
+<p>NS Credit Consultant Pvt. Ltd. - Credit consulting, report analysis and financial guidance for individuals and businesses.</p>
 </div>
 
 <div class="footer-col">
@@ -1526,7 +1200,6 @@ and businesses.
 <span>© 2026 NS CREDIT. Demo website for presentation purposes.</span>
 <span>Designed for clarity. Built for confidence.</span>
 </div>
-
 </footer>
 
 <script>
