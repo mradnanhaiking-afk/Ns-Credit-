@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en" data-theme="day">
 <head>
 <meta charset="UTF-8">
@@ -10,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
-<!-- NS CREDIT ANALYTICS -->
 <script src="./analytics.js" defer></script>
 
 <style>
@@ -79,7 +78,7 @@ header.scrolled{padding:10px 0}
 .hero-trust i{display:block;width:30px;height:1px;background:var(--accent)}
 .hero-visual{height:525px;position:relative}
 .hero-photo{position:absolute;inset:0 25px 20px 0;border:1px solid var(--line);padding:12px;background:var(--card);box-shadow:var(--shadow)}
-.hero-photo img{   width:100%;   height:100%;   object-fit:cover;   object-position:center 35%; }
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
 .hero-photo:after{content:"";position:absolute;inset:12px;background:linear-gradient(0deg,rgba(10,12,11,.72),transparent 65%)}
 .photo-caption{position:absolute;bottom:40px;left:38px;z-index:2;color:white}
 .photo-caption small{font-size:9px;letter-spacing:3px}
@@ -197,8 +196,19 @@ header.scrolled{padding:10px 0}
 .about-art{height:460px;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
 .about-art:before,.about-art:after{content:"";position:absolute;width:350px;height:350px;border:1px solid var(--accent);border-radius:50%;opacity:.4}
 .about-art:after{width:245px;height:245px}
-.about-art strong{font:600 120px 'Playfair Display',serif;color:var(--accent);z-index:1}
-.about-tag{position:absolute;right:0;bottom:0;background:var(--accent);color:white;padding:20px 27px;font-size:10px;letter-spacing:2px;line-height:1.8}
+
+/* ABOUT PHOTO - REPLACES NS TEXT */
+.about-art img{
+width:270px;
+height:390px;
+object-fit:contain;
+object-position:center bottom;
+transform:scaleX(-1);
+position:relative;
+z-index:1;
+filter:drop-shadow(0 12px 18px rgba(0,0,0,.13));
+}
+.about-tag{position:absolute;right:0;bottom:0;background:var(--accent);color:white;padding:20px 27px;font-size:10px;letter-spacing:2px;line-height:1.8;z-index:2}
 .about-copy .title{margin:20px 0}
 .about-copy p{margin-bottom:18px}
 .about-points{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
@@ -327,7 +337,7 @@ header{padding:12px 0}
 .issue-list{gap:8px}
 .issue-item{padding:13px 10px;font-size:10px}
 .about-art{height:330px}
-.about-art strong{font-size:85px}
+.about-art img{width:210px;height:285px}
 .about-points{grid-template-columns:1fr}
 .steps{grid-template-columns:1fr 1fr}
 .step{padding:23px 14px;border-bottom:1px solid var(--line)}
@@ -388,7 +398,6 @@ header{padding:12px 0}
 </header>
 
 <main>
-<!-- HERO -->
 <section class="hero" id="home">
 <div class="wrap hero-grid">
 <div class="reveal">
@@ -423,7 +432,6 @@ header{padding:12px 0}
 <span>SECURE YOUR FUTURE <b>✦</b></span>
 </div></div>
 
-<!-- STATS -->
 <section class="stats">
 <div class="wrap stats-grid">
 <div class="stat reveal"><strong>5000+</strong><p>CLIENTS SERVED*</p></div>
@@ -432,7 +440,6 @@ header{padding:12px 0}
 </div>
 </section>
 
-<!-- TRACK IMPROVE SECURE -->
 <section class="features" id="track-credit">
 <div class="wrap">
 <div class="center-head reveal">
@@ -449,7 +456,6 @@ header{padding:12px 0}
 </div>
 </section>
 
-<!-- LOAN READINESS -->
 <section class="loan-section" id="loan-readiness">
 <div class="wrap">
 <div class="loan-panel reveal">
@@ -489,7 +495,6 @@ header{padding:12px 0}
 </div>
 </section>
 
-<!-- CONSULTATION -->
 <section class="consult" id="consultation">
 <div class="wrap consult-grid">
 <div class="consult-copy reveal">
@@ -533,7 +538,6 @@ header{padding:12px 0}
 </div>
 </section>
 
-<!-- CREDIT ISSUES -->
 <section class="issue">
 <div class="wrap issue-grid">
 <div class="reveal">
@@ -553,7 +557,6 @@ header{padding:12px 0}
 </div>
 </section>
 
-<!-- SERVICES -->
 <section class="services" id="services">
 <div class="wrap">
 <div class="section-head reveal">
@@ -577,7 +580,10 @@ header{padding:12px 0}
 <!-- ABOUT -->
 <section class="about" id="about">
 <div class="wrap about-grid">
-<div class="about-art reveal"><strong>NS.</strong><div class="about-tag">EXPERIENCE<br>ESTABLISHED 2017</div></div>
+<div class="about-art reveal">
+<img src="https://nscreditconsultant.com/public/images/header/Indian-man.png" alt="NS Credit Solutions representative">
+<div class="about-tag">EXPERIENCE<br>ESTABLISHED 2017</div>
+</div>
 <div class="about-copy reveal">
 <div class="eyebrow">ABOUT NS CREDIT SOLUTIONS</div>
 <h2 class="title">Restoring Credit.<br><span class="gold">Rebuilding Trust.</span></h2>
@@ -594,7 +600,6 @@ header{padding:12px 0}
 </div>
 </section>
 
-<!-- PROCESS -->
 <section class="process" id="process">
 <div class="wrap">
 <div class="center-head reveal">
@@ -611,7 +616,6 @@ header{padding:12px 0}
 </div>
 </section>
 
-<!-- RESULTS -->
 <section class="results" id="results">
 <div class="wrap">
 <div class="center-head reveal">
@@ -628,7 +632,6 @@ header{padding:12px 0}
 </div>
 </section>
 
-<!-- TESTIMONIALS -->
 <section class="testimonials">
 <div class="wrap">
 <div class="center-head reveal">
@@ -644,7 +647,6 @@ header{padding:12px 0}
 </div>
 </section>
 
-<!-- WHY CHOOSE US -->
 <section class="why" id="why-us">
 <div class="wrap why-grid">
 <div class="reveal">
@@ -664,7 +666,6 @@ header{padding:12px 0}
 </div>
 </section>
 
-<!-- FINAL CTA -->
 <section class="cta" id="contact">
 <div class="wrap">
 <div class="cta-panel reveal">
@@ -679,7 +680,6 @@ header{padding:12px 0}
 </section>
 </main>
 
-<!-- COMPLETE FOOTER -->
 <footer>
 <div class="wrap">
 <div class="footer-grid">
@@ -695,7 +695,7 @@ header{padding:12px 0}
 <div class="footer-socials" aria-label="Social media links">
 <a href="https://www.facebook.com/nscreditconsultant/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
 <a href="https://www.instagram.com/nscredit_consultant/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
-<a href="https://www.youtube.com/@nscredit-consultant" target="_blank" rel="noopener noreferrer" aria-label="YouTube">yt</a>
+<a href="https://www.youtube.com/@ns-credit-consultant" target="_blank" rel="noopener noreferrer" aria-label="YouTube">yt</a>
 <a href="https://in.linkedin.com/company/ns-credit-consultant" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
 <a href="https://x.com/NSCreditConsult" target="_blank" rel="noopener noreferrer" aria-label="X">𝕏</a>
 </div>
