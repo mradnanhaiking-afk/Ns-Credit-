@@ -1,1 +1,196 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2b">
+  <title>NS Credit | Analytics Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./analytics.css">
+  <script src="./analytics.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark">NS</span>
+        <span><strong>NS CREDIT</strong><small>Analytics Studio</small></span>
+      </a>
+
+      <div class="side-label">WORKSPACE</div>
+      <a class="side-link active" href="#overview"><span>◫</span> Overview</a>
+      <a class="side-link" href="#traffic"><span>⌁</span> Traffic analytics</a>
+      <a class="side-link" href="#engagement"><span>◎</span> Engagement</a>
+      <a class="side-link" href="#audience"><span>◉</span> Audience</a>
+
+      <div class="side-label">MANAGEMENT</div>
+      <a class="side-link" href="./index.html"><span>↗</span> View website</a>
+
+      <div class="sidebar-bottom">
+        <div class="secure-icon">✦</div>
+        <strong>Analytics Preview</strong>
+        <p>This dashboard is running in local demo mode.</p>
+        <span class="demo-pill">DEMO ENVIRONMENT</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <div>
+          <div class="eyebrow">NS CREDIT SOLUTIONS / INSIGHTS</div>
+          <h1>Analytics overview</h1>
+        </div>
+        <div class="top-actions">
+          <span class="status-dot"></span>
+          <span class="status-text">Preview mode</span>
+          <button class="icon-btn" id="refreshBtn" title="Refresh dashboard">↻</button>
+        </div>
+      </header>
+
+      <section class="welcome-row" id="overview">
+        <div>
+          <h2>Good to see you.</h2>
+          <p>Understand your website activity and customer interactions.</p>
+        </div>
+        <div class="date-control">
+          <label for="dateRange">REPORT PERIOD</label>
+          <select id="dateRange">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="all">All time</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="notice">
+        <span class="notice-icon">i</span>
+        <div><strong>Hybrid analytics is active.</strong>
+          Actual figures are collected only in this browser. Illustrative figures are marked DEMO and are not real customer data.
+        </div>
+      </div>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div><span class="eyebrow">YOUR WEBSITE</span><h2>Actual activity</h2></div>
+          <span class="actual-tag"><i></i> LOCAL TRACKING</span>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card">
+            <div class="metric-top"><span>Page views</span><span class="metric-icon">▤</span></div>
+            <strong class="metric-value" id="pageViews">0</strong>
+            <small>Recorded on this browser</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Unique visitors</span><span class="metric-icon">◉</span></div>
+            <strong class="metric-value" id="uniqueVisitors">0</strong>
+            <small>Local browser identifiers</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Interactions</span><span class="metric-icon">⌁</span></div>
+            <strong class="metric-value" id="interactions">0</strong>
+            <small>Tracked clicks and actions</small>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Enquiry submissions</span><span class="metric-icon">✉</span></div>
+            <strong class="metric-value" id="enquiries">0</strong>
+            <small>Tracked form submissions</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" id="traffic">
+        <div class="section-heading">
+          <div><span class="eyebrow">PERFORMANCE</span><h2>Website traffic</h2></div>
+          <span class="actual-tag"><i></i> ACTUAL LOCAL DATA</span>
+        </div>
+        <div class="panel chart-panel">
+          <div class="panel-heading">
+            <div><h3>Page views over time</h3><p>Activity recorded by this browser</p></div>
+            <span class="chart-legend"><i></i> Page views</span>
+          </div>
+          <div class="chart-wrap"><canvas id="trafficChart"></canvas></div>
+          <div class="empty-hint" id="trafficEmpty">Your actual traffic chart will appear here as this browser records visits.</div>
+        </div>
+      </section>
+
+      <section class="section-block" id="engagement">
+        <div class="section-heading">
+          <div><span class="eyebrow">CUSTOMER ACTIONS</span><h2>Engagement overview</h2></div>
+          <span class="actual-tag"><i></i> ACTUAL LOCAL DATA</span>
+        </div>
+        <div class="engagement-grid">
+          <div class="panel">
+            <h3>Tracked interactions</h3>
+            <p class="panel-subtitle">Clicks recorded on this browser</p>
+            <div class="action-row"><span class="action-symbol whatsapp">W</span><span>WhatsApp clicks</span><strong id="whatsappClicks">0</strong></div>
+            <div class="action-row"><span class="action-symbol phone">☎</span><span>Call clicks</span><strong id="callClicks">0</strong></div>
+            <div class="action-row"><span class="action-symbol email">✉</span><span>Email clicks</span><strong id="emailClicks">0</strong></div>
+            <div class="action-row"><span class="action-symbol form">▤</span><span>Form submissions</span><strong id="formEvents">0</strong></div>
+          </div>
+          <div class="panel">
+            <h3>Device breakdown</h3>
+            <p class="panel-subtitle">Based on recorded visits in this browser</p>
+            <div class="device-bars">
+              <div class="device-line"><span>Mobile</span><div><i id="mobileBar"></i></div><strong id="mobileCount">0</strong></div>
+              <div class="device-line"><span>Desktop</span><div><i id="desktopBar"></i></div><strong id="desktopCount">0</strong></div>
+              <div class="device-line"><span>Tablet</span><div><i id="tabletBar"></i></div><strong id="tabletCount">0</strong></div>
+            </div>
+            <small class="muted-note">Device categories are estimated from the browser user agent and screen size.</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block" id="audience">
+        <div class="section-heading">
+          <div><span class="eyebrow">ILLUSTRATIVE INSIGHTS</span><h2>Demo analytics</h2></div>
+          <span class="demo-tag">DEMO DATA</span>
+        </div>
+        <div class="metrics-grid demo-grid">
+          <article class="metric-card demo-card"><div class="metric-top"><span>Live visitors</span><span class="metric-icon">◉</span></div><strong class="metric-value" id="demoLive">18</strong><small>Simulated live activity</small></article>
+          <article class="metric-card demo-card"><div class="metric-top"><span>Traffic sources</span><span class="metric-icon">⌁</span></div><strong class="metric-value">4</strong><small>Illustrative source categories</small></article>
+          <article class="metric-card demo-card"><div class="metric-top"><span>Conversion rate</span><span class="metric-icon">↗</span></div><strong class="metric-value">4.8%</strong><small>Sample conversion metric</small></article>
+          <article class="metric-card demo-card"><div class="metric-top"><span>Avg. engagement</span><span class="metric-icon">◷</span></div><strong class="metric-value">2m 46s</strong><small>Illustrative engagement time</small></article>
+        </div>
+
+        <div class="engagement-grid demo-lower">
+          <div class="panel demo-panel">
+            <div class="panel-heading"><div><h3>Sample traffic sources</h3><p>Illustrative distribution only</p></div><span class="demo-tag">DEMO</span></div>
+            <div class="source-row"><span>Organic search</span><div><i style="width:72%"></i></div><strong>42%</strong></div>
+            <div class="source-row"><span>Social media</span><div><i style="width:55%"></i></div><strong>31%</strong></div>
+            <div class="source-row"><span>Direct</span><div><i style="width:30%"></i></div><strong>18%</strong></div>
+            <div class="source-row"><span>Referral</span><div><i style="width:15%"></i></div><strong>9%</strong></div>
+          </div>
+          <div class="panel demo-panel">
+            <div class="panel-heading"><div><h3>Sample audience locations</h3><p>Not collected from real visitors</p></div><span class="demo-tag">DEMO</span></div>
+            <div class="location-row"><span>🇮🇳 India</span><strong>68%</strong></div>
+            <div class="location-row"><span>🇦🇪 UAE</span><strong>12%</strong></div>
+            <div class="location-row"><span>🇺🇸 United States</span><strong>11%</strong></div>
+            <div class="location-row"><span>🌐 Other</span><strong>9%</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div><span class="eyebrow">CONTENT PERFORMANCE</span><h2>Most visited pages</h2></div>
+          <span class="actual-tag"><i></i> ACTUAL LOCAL DATA</span>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-head"><span>Page</span><span>Page views</span></div>
+          <div id="pageList"><div class="table-row"><span>Waiting for page activity…</span><strong>0</strong></div></div>
+        </div>
+      </section>
+
+      <footer class="dashboard-footer">
+        <span>NS CREDIT SOLUTIONS · ANALYTICS PREVIEW</span>
+        <span>Local tracking · No customer data is sent to a server</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
