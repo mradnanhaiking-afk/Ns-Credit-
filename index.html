@@ -76,11 +76,11 @@ letter-spacing:-1.6px
 .gold{color:var(--accent)}
 
 /* =====================================
-   PREMIUM CLEAN BUTTON SYSTEM
+   PREMIUM BUTTON ANIMATION SYSTEM
 ===================================== */
 
 .btn,.btn-outline,.nav-cta,.theme-toggle,.menu-btn,
-.footer-socials a,.whatsapp-float{
+.footer-socials a,.whatsapp-float,.service a{
 position:relative;
 -webkit-tap-highlight-color:transparent;
 }
@@ -108,6 +108,7 @@ color:#fff;
 padding:17px 24px;
 border:1px solid var(--accent);
 box-shadow:0 5px 0 rgba(68,42,17,.18),0 9px 20px rgba(150,102,56,.10);
+animation:buttonBreathe 5s ease-in-out infinite;
 }
 
 .btn-outline{
@@ -116,6 +117,7 @@ border:1px solid var(--line);
 color:var(--text);
 background:transparent;
 box-shadow:0 4px 0 rgba(80,60,35,.06);
+animation:outlineBreathe 5.8s ease-in-out infinite;
 }
 
 .nav-cta{
@@ -124,9 +126,28 @@ color:white;
 padding:14px 17px;
 border:1px solid var(--accent);
 box-shadow:0 4px 0 rgba(68,42,17,.16);
+animation:buttonBreathe 5.3s ease-in-out infinite;
 }
 
-/* Subtle premium hover */
+@keyframes buttonBreathe{
+0%,100%{
+box-shadow:0 5px 0 rgba(68,42,17,.16),0 8px 18px rgba(150,102,56,.10)
+}
+50%{
+box-shadow:0 5px 0 rgba(68,42,17,.12),0 12px 30px rgba(197,155,101,.34),0 0 17px rgba(197,155,101,.13)
+}
+}
+
+@keyframes outlineBreathe{
+0%,100%{
+box-shadow:0 4px 0 rgba(80,60,35,.05),0 0 0 rgba(197,155,101,0)
+}
+50%{
+box-shadow:0 5px 0 rgba(80,60,35,.04),0 9px 24px rgba(197,155,101,.16)
+}
+}
+
+/* Previous premium hover animation */
 
 .btn:hover,.nav-cta:hover{
 color:white;
@@ -135,6 +156,7 @@ box-shadow:
 0 7px 0 rgba(68,42,17,.15),
 0 12px 26px rgba(197,155,101,.22);
 letter-spacing:1.2px;
+animation-play-state:paused;
 }
 
 .btn-outline:hover{
@@ -144,6 +166,7 @@ transform:translateY(-3px);
 box-shadow:0 8px 22px rgba(197,155,101,.13);
 background:rgba(197,155,101,.045);
 letter-spacing:1.2px;
+animation-play-state:paused;
 }
 
 .theme-toggle:hover,.menu-btn:hover{
@@ -160,15 +183,17 @@ transform:translateY(-3px);
 box-shadow:0 6px 17px rgba(197,155,101,.2);
 }
 
-/* Press feedback */
-
 .btn:active,.btn-outline:active,.nav-cta:active,
 .theme-toggle:active,.menu-btn:active,
 .footer-socials a:active,.whatsapp-float:active{
-transform:scale(.97);
+transform:scale(.96);
 }
 
-/* Form submit */
+.btn:focus-visible,.btn-outline:focus-visible,
+.nav-cta:focus-visible{
+animation-play-state:paused;
+}
+
 .form-submit{width:100%;margin-top:21px}
 
 /* Theme and menu */
@@ -427,35 +452,189 @@ outline:none;font-size:12px;border-radius:0
 .issue-item{padding:18px;border:1px solid var(--line);font-size:12px;color:var(--muted);background:var(--card)}
 .issue-item b{color:var(--accent);margin-right:8px}
 
-/* SERVICES */
+/* =====================================
+   PREMIUM SERVICE CARDS
+===================================== */
+
 .services{padding:115px 0}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:49px}
 .section-head .copy{max-width:420px}
-.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
 .service{
-min-height:250px;padding:32px;background:var(--card);
-border:1px solid var(--line);position:relative;overflow:hidden;transition:.35s
+min-height:285px;
+padding:30px;
+background:var(--card);
+border:1px solid var(--line);
+position:relative;
+overflow:hidden;
+isolation:isolate;
+display:flex;
+flex-direction:column;
+align-items:flex-start;
+transition:
+transform .45s cubic-bezier(.2,.8,.2,1),
+border-color .4s,
+background .4s,
+box-shadow .4s;
+animation:cardBreathe 6.5s ease-in-out infinite;
 }
+
+.service:nth-child(2),.feature:nth-child(2),
+.review:nth-child(2),.result:nth-child(2){animation-delay:.6s}
+
+.service:nth-child(3),.feature:nth-child(3),
+.review:nth-child(3),.result:nth-child(3){animation-delay:1.2s}
+
+.service:nth-child(4),.feature:nth-child(4),
+.result:nth-child(4){animation-delay:1.8s}
+
+.service:nth-child(5){animation-delay:2.4s}
+.service:nth-child(6){animation-delay:3s}
+.service:nth-child(7){animation-delay:3.6s}
+.service:nth-child(8){animation-delay:4.2s}
+.service:nth-child(9){animation-delay:4.8s}
+
+.service:before{
+content:"";
+position:absolute;
+left:0;top:0;
+width:100%;height:3px;
+background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);
+transform:scaleX(.18);
+transform-origin:left;
+opacity:.55;
+transition:transform .5s ease,opacity .5s;
+z-index:-1
+}
+
 .service:after{
-content:"";position:absolute;width:180px;height:180px;
-border:1px solid var(--line);border-radius:50%;
-right:-100px;bottom:-100px;transition:.4s
+content:"";
+position:absolute;
+width:190px;height:190px;
+border:1px solid var(--line);
+border-radius:50%;
+right:-115px;bottom:-115px;
+transition:transform .6s ease,border-color .4s;
+z-index:-1
 }
-.service:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:var(--shadow)}
-.service:hover:after{transform:scale(1.5);border-color:var(--accent)}
-.service-icon{font-size:26px;color:var(--accent);margin-bottom:28px}
-.service h3{font:600 23px 'Playfair Display',serif;margin-bottom:13px}
-.service p{font-size:12px;line-height:1.8;color:var(--muted)}
+
+.service-number{
+position:absolute;
+top:25px;right:27px;
+font:600 13px 'Playfair Display',serif;
+letter-spacing:2px;
+color:var(--accent);
+opacity:.7;
+transition:transform .4s,opacity .4s
+}
+
+.service-icon-wrap{
+width:58px;height:58px;
+display:grid;place-items:center;
+border:1px solid var(--line);
+background:var(--surface);
+margin-bottom:26px;
+position:relative;
+transition:transform .45s,border-color .4s,background .4s;
+}
+
+.service-icon-wrap:after{
+content:"";
+position:absolute;
+inset:5px;
+border:1px solid var(--line);
+transition:transform .45s,border-color .4s
+}
+
+.service-icon{
+font-size:25px;
+color:var(--accent);
+position:relative;
+z-index:1;
+transition:transform .45s,color .4s;
+}
+
+.service h3{
+font:600 23px 'Playfair Display',serif;
+margin-bottom:13px;
+line-height:1.25;
+transition:color .35s
+}
+
+.service p{
+font-size:12px;
+line-height:1.85;
+color:var(--muted);
+flex:1
+}
+
 .service a{
-display:inline-block;margin-top:20px;font-size:10px;
-font-weight:800;color:var(--accent);letter-spacing:1px;
-position:relative;width:fit-content
+display:inline-flex;
+align-items:center;
+gap:8px;
+margin-top:22px;
+font-size:10px;
+font-weight:800;
+color:var(--accent);
+letter-spacing:1px;
+position:relative;
+width:fit-content;
+transition:gap .35s,letter-spacing .35s,color .35s;
 }
+
 .service a:after,.footer-links a:after{
-content:"";position:absolute;left:0;bottom:-4px;
-width:0;height:1px;background:var(--accent);transition:width .35s
+content:"";
+position:absolute;
+left:0;bottom:-5px;
+width:0;height:1px;
+background:var(--accent);
+transition:width .35s
 }
+
 .service a:hover:after,.footer-links a:hover:after{width:100%}
+
+.service:hover{
+transform:translateY(-10px) scale(1.012);
+border-color:var(--accent);
+background:var(--surface);
+box-shadow:0 22px 50px rgba(70,48,22,.15),0 0 22px rgba(197,155,101,.13);
+animation-play-state:paused
+}
+
+.service:hover:before{
+transform:scaleX(1);
+opacity:1
+}
+
+.service:hover:after{
+transform:scale(1.65);
+border-color:var(--accent)
+}
+
+.service:hover .service-number{
+transform:translateY(-4px);
+opacity:1
+}
+
+.service:hover .service-icon-wrap{
+transform:translateY(-5px) rotate(-5deg);
+border-color:var(--accent);
+background:var(--surface2)
+}
+
+.service:hover .service-icon-wrap:after{
+transform:scale(.82) rotate(12deg);
+border-color:var(--accent)
+}
+
+.service:hover .service-icon{
+transform:scale(1.16) rotate(7deg);
+color:var(--accent2)
+}
+
+.service:hover h3{color:var(--accent)}
+.service a:hover{gap:14px;letter-spacing:1.5px}
 
 /* ABOUT */
 .about{padding:115px 0}
@@ -638,6 +817,35 @@ pointer-events:none
 100%{transform:scale(1.55);opacity:0}
 }
 
+/* CARD BREATHING ANIMATION */
+@keyframes cardBreathe{
+0%,100%{
+box-shadow:0 0 0 rgba(197,155,101,0);
+border-color:var(--line)
+}
+50%{
+box-shadow:0 10px 28px rgba(150,102,56,.09);
+border-color:rgba(197,155,101,.42)
+}
+}
+
+/* Apply subtle pulse to the other content cards */
+.feature,.result,.review,.why-item,.issue-item,
+.loan-mini,.step,.form-card,.location-info,.location-map-wrap{
+animation:cardBreathe 6.8s ease-in-out infinite;
+}
+
+.feature:nth-child(2),.result:nth-child(2),.review:nth-child(2){animation-delay:.7s}
+.feature:nth-child(3),.result:nth-child(3),.review:nth-child(3){animation-delay:1.4s}
+.feature:nth-child(4),.result:nth-child(4){animation-delay:2.1s}
+
+.feature:hover,.result:hover,.review:hover,.why-item:hover,
+.issue-item:hover,.loan-mini:hover,.step:hover,
+.form-card:hover,.location-info:hover,.location-map-wrap:hover{
+animation-play-state:paused;
+border-color:var(--accent)
+}
+
 /* REVEAL */
 .reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
 .reveal.show{opacity:1;transform:translateY(0)}
@@ -715,8 +923,10 @@ flex-direction:column;align-items:flex-start;gap:20px
 .feature-grid,.service-grid{grid-template-columns:1fr 1fr}
 .feature{padding:21px 15px}
 .feature h3{font-size:18px}
-.service{padding:22px 17px;min-height:250px}
+.service{padding:22px 17px;min-height:270px}
 .service h3{font-size:18px}
+.service-number{top:19px;right:18px}
+.service-icon-wrap{width:51px;height:51px;margin-bottom:21px}
 .section-head{display:block}
 .section-head .copy{margin-top:18px}
 .issue-list{gap:8px}
@@ -854,6 +1064,7 @@ scroll-behavior:auto!important
 </div>
 </div>
 </section>
+
 <div class="marquee"><div class="marquee-track">
 <span>TRACK YOUR CREDIT <b>✦</b></span>
 <span>IMPROVE YOUR CREDIT <b>✦</b></span>
@@ -1001,18 +1212,81 @@ scroll-behavior:auto!important
 </div>
 
 <div class="service-grid">
-<article class="service reveal"><div class="service-icon">◈</div><h3>Check Credit Score</h3><p>Understand your credit score and learn more about the factors that can influence your credit profile.</p><a href="https://nscreditconsultant.com/get-credit-score" target="_blank" rel="noopener noreferrer">CHECK CREDIT SCORE ↗</a></article>
-<article class="service reveal"><div class="service-icon">▤</div><h3>Credit Report Analysis</h3><p>Review personal credit report information and understand entries that may need attention.</p><a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">EXPLORE SERVICE ↗</a></article>
-<article class="service reveal"><div class="service-icon">⌁</div><h3>Dispute Resolution</h3><p>Identify potentially inaccurate credit report information and understand the process for raising a dispute.</p><a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">EXPLORE SERVICE ↗</a></article>
-<article class="service reveal"><div class="service-icon">◎</div><h3>CIBIL Score Improvement</h3><p>Get guidance on credit habits, report concerns and practical steps towards improving your credit profile.</p><a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">EXPLORE SERVICE ↗</a></article>
-<article class="service reveal"><div class="service-icon">◉</div><h3>CIBIL MSME Rank</h3><p>Understand your MSME credit ranking and get insights into business credit information and eligibility factors.</p><a href="#consultation">ENQUIRE NOW ↗</a></article>
-<article class="service reveal"><div class="service-icon">▥</div><h3>Commercial Credit Report</h3><p>Understand commercial credit information to help businesses review their credit position and financial profile.</p><a href="#consultation">ENQUIRE NOW ↗</a></article>
-<article class="service reveal"><div class="service-icon">◇</div><h3>Consumer Individual Report</h3><p>Review personal credit report information and understand the factors that may affect your credit score.</p><a href="#consultation">ENQUIRE NOW ↗</a></article>
-<article class="service reveal"><div class="service-icon">♧</div><h3>Security & Support</h3><p>Dedicated professional assistance with a focus on confidentiality and careful handling of shared information.</p><a href="#consultation">ENQUIRE NOW ↗</a></article>
-<article class="service reveal"><div class="service-icon">✦</div><h3>Franchise Registration</h3><p>Interested in connecting with NS Credit Solutions as a franchise partner? Visit the official registration page to learn more.</p><a href="https://nscreditconsultant.com/franchise-register" target="_blank" rel="noopener noreferrer">FRANCHISE ENQUIRY ↗</a></article>
+
+<article class="service reveal">
+<span class="service-number">01</span>
+<div class="service-icon-wrap"><div class="service-icon">◈</div></div>
+<h3>Check Credit Score</h3>
+<p>Understand your credit score and learn more about the factors that can influence your credit profile.</p>
+<a href="https://nscreditconsultant.com/get-credit-score" target="_blank" rel="noopener noreferrer">CHECK CREDIT SCORE ↗</a>
+</article>
+
+<article class="service reveal">
+<span class="service-number">02</span>
+<div class="service-icon-wrap"><div class="service-icon">▤</div></div>
+<h3>Credit Report Analysis</h3>
+<p>Review personal credit report information and understand entries that may need attention.</p>
+<a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">EXPLORE SERVICE ↗</a>
+</article>
+
+<article class="service reveal">
+<span class="service-number">03</span>
+<div class="service-icon-wrap"><div class="service-icon">⌁</div></div>
+<h3>Dispute Resolution</h3>
+<p>Identify potentially inaccurate credit report information and understand the process for raising a dispute.</p>
+<a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">EXPLORE SERVICE ↗</a>
+</article>
+
+<article class="service reveal">
+<span class="service-number">04</span>
+<div class="service-icon-wrap"><div class="service-icon">◎</div></div>
+<h3>CIBIL Score Improvement</h3>
+<p>Get guidance on credit habits, report concerns and practical steps towards improving your credit profile.</p>
+<a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">EXPLORE SERVICE ↗</a>
+</article>
+
+<article class="service reveal">
+<span class="service-number">05</span>
+<div class="service-icon-wrap"><div class="service-icon">◉</div></div>
+<h3>CIBIL MSME Rank</h3>
+<p>Understand your MSME credit ranking and get insights into business credit information and eligibility factors.</p>
+<a href="#consultation">ENQUIRE NOW ↗</a>
+</article>
+
+<article class="service reveal">
+<span class="service-number">06</span>
+<div class="service-icon-wrap"><div class="service-icon">▥</div></div>
+<h3>Commercial Credit Report</h3>
+<p>Understand commercial credit information to help businesses review their credit position and financial profile.</p>
+<a href="#consultation">ENQUIRE NOW ↗</a>
+</article>
+
+<article class="service reveal">
+<span class="service-number">07</span>
+<div class="service-icon-wrap"><div class="service-icon">◇</div></div>
+<h3>Consumer Individual Report</h3>
+<p>Review personal credit report information and understand the factors that may affect your credit score.</p>
+<a href="#consultation">ENQUIRE NOW ↗</a>
+</article>
+
+<article class="service reveal">
+<span class="service-number">08</span>
+<div class="service-icon-wrap"><div class="service-icon">♧</div></div>
+<h3>Security & Support</h3>
+<p>Dedicated professional assistance with a focus on confidentiality and careful handling of shared information.</p>
+<a href="#consultation">ENQUIRE NOW ↗</a>
+</article>
+
+<article class="service reveal">
+<span class="service-number">09</span>
+<div class="service-icon-wrap"><div class="service-icon">✦</div></div>
+<h3>Franchise Registration</h3>
+<p>Interested in connecting with NS Credit Solutions as a franchise partner? Visit the official registration page to learn more.</p>
+<a href="https://nscreditconsultant.com/franchise-register" target="_blank" rel="noopener noreferrer">FRANCHISE ENQUIRY ↗</a>
+</article>
+
 </div>
 </div></section>
-
 <section class="about" id="about"><div class="wrap about-grid">
 <div class="about-art reveal">
 <img src="https://nscreditconsultant.com/public/images/header/Indian-man.png" alt="NS Credit Solutions representative">
