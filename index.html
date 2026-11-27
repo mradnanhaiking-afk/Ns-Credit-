@@ -266,7 +266,7 @@ header.scrolled{padding:10px 0}
 .why-item b{display:block;color:var(--accent);font:600 20px 'Playfair Display',serif;margin-bottom:11px}
 .why-item p{font-size:12px;color:var(--muted);line-height:1.7}
 
-/* NEW LIVE LOCATION MAP */
+/* LOCATION */
 .location-section{padding:105px 0;background:var(--surface);border-block:1px solid var(--line);overflow:hidden}
 .location-heading{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:40px}
 .location-heading .title{margin-top:18px}
@@ -322,6 +322,163 @@ footer h4{font-size:10px;letter-spacing:2px;margin-bottom:21px}
 .whatsapp-float svg{width:29px;height:29px;fill:currentColor}
 .reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}
 .reveal.show{opacity:1;transform:translateY(0)}
+
+/* =========================================
+   PREMIUM CONTINUOUS BUTTON ANIMATIONS
+========================================= */
+
+/* Main buttons shimmer */
+.btn,.nav-cta{
+position:relative;
+isolation:isolate;
+overflow:hidden;
+background-image:linear-gradient(
+110deg,
+transparent 0%,
+rgba(255,255,255,.02) 35%,
+rgba(255,255,255,.25) 50%,
+rgba(255,255,255,.02) 65%,
+transparent 100%
+);
+background-size:220% 100%;
+animation:buttonShimmer 4s ease-in-out infinite,buttonGlow 3s ease-in-out infinite;
+}
+
+/* Shimmer movement */
+@keyframes buttonShimmer{
+0%{background-position:200% center}
+100%{background-position:-200% center}
+}
+
+/* Subtle gold glow */
+@keyframes buttonGlow{
+0%,100%{box-shadow:0 0 0 rgba(197,155,101,0)}
+50%{box-shadow:0 5px 20px rgba(197,155,101,.24)}
+}
+
+/* Outline button animated border */
+.btn-outline{
+position:relative;
+isolation:isolate;
+animation:outlineGlow 3.5s ease-in-out infinite;
+}
+
+@keyframes outlineGlow{
+0%,100%{box-shadow:inset 0 0 0 rgba(197,155,101,0);border-color:var(--line)}
+50%{box-shadow:inset 0 0 15px rgba(197,155,101,.08);border-color:var(--accent)}
+}
+
+/* Theme and menu buttons */
+.theme-toggle,.menu-btn{
+animation:iconPulse 3s ease-in-out infinite;
+}
+
+@keyframes iconPulse{
+0%,100%{box-shadow:0 0 0 0 rgba(197,155,101,0)}
+50%{box-shadow:0 0 0 5px rgba(197,155,101,.10)}
+}
+
+/* Social links */
+.footer-socials a{
+position:relative;
+transition:background .3s,border-color .3s,color .3s,transform .3s;
+}
+
+.footer-socials a:hover{
+animation:socialBounce .45s ease;
+}
+
+@keyframes socialBounce{
+0%,100%{transform:translateY(-3px)}
+50%{transform:translateY(-7px)}
+}
+
+/* Animated underline on text links */
+.service a,.footer-links a{
+position:relative;
+width:fit-content;
+}
+
+.service a:after,.footer-links a:after{
+content:"";
+position:absolute;
+left:0;
+bottom:-4px;
+width:0;
+height:1px;
+background:var(--accent);
+transition:width .35s ease;
+}
+
+.service a:hover:after,.footer-links a:hover:after{
+width:100%;
+}
+
+/* WhatsApp continuous pulse */
+.whatsapp-float{
+animation:whatsappPulse 2.2s ease-in-out infinite;
+}
+
+.whatsapp-float:before,.whatsapp-float:after{
+content:"";
+position:absolute;
+inset:-5px;
+border:1px solid rgba(32,189,104,.55);
+border-radius:50%;
+animation:whatsappRing 2.2s ease-out infinite;
+pointer-events:none;
+}
+
+.whatsapp-float:after{
+animation-delay:1.1s;
+}
+
+@keyframes whatsappPulse{
+0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.23),0 0 0 0 rgba(32,189,104,.25)}
+50%{box-shadow:0 10px 30px rgba(0,0,0,.23),0 0 0 8px rgba(32,189,104,.10)}
+}
+
+@keyframes whatsappRing{
+0%{transform:scale(.85);opacity:.8}
+100%{transform:scale(1.55);opacity:0}
+}
+
+/* Form button */
+.form-submit{
+animation:buttonShimmer 4s ease-in-out infinite,buttonGlow 3s ease-in-out infinite;
+}
+
+/* Button press feedback */
+.btn:active,.btn-outline:active,.nav-cta:active,
+.theme-toggle:active,.menu-btn:active,.footer-socials a:active{
+transform:scale(.96);
+}
+
+/* Keyboard accessibility */
+a:focus-visible,button:focus-visible{
+outline:2px solid var(--accent);
+outline-offset:4px;
+}
+
+/* Ripple effect */
+.ripple-effect{
+position:absolute;
+width:12px;
+height:12px;
+border-radius:50%;
+background:rgba(255,255,255,.45);
+pointer-events:none;
+transform:translate(-50%,-50%) scale(0);
+animation:rippleAnimation .65s ease-out forwards;
+z-index:10;
+}
+
+@keyframes rippleAnimation{
+to{
+transform:translate(-50%,-50%) scale(15);
+opacity:0;
+}
+}
 
 /* RESPONSIVE */
 @media(max-width:1050px){
@@ -431,9 +588,16 @@ header{padding:12px 0}
 .why-list{grid-template-columns:1fr}
 .loan-mini strong{font-size:18px}
 }
+
+/* Respect device accessibility settings */
 @media(prefers-reduced-motion:reduce){
-*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+*,*:before,*:after{
+animation:none!important;
+transition:none!important;
+scroll-behavior:auto!important;
+}
 .reveal{opacity:1;transform:none}
+.ripple-effect{display:none}
 }
 </style>
 </head>
@@ -632,42 +796,31 @@ header{padding:12px 0}
 </div>
 </div></section>
 
-<!-- LIVE MAP SECTION -->
 <section class="location-section" id="location">
 <div class="wrap">
 <div class="location-heading reveal">
 <div><div class="eyebrow">FIND OUR OFFICE</div><h2 class="title">Visit <span class="gold">NS Credit Solutions.</span></h2></div>
 <p class="copy">Find our head office location and connect with our team for professional credit guidance.</p>
 </div>
-
 <div class="location-layout">
 <div class="location-info reveal">
 <div class="location-pin-icon">⌖</div>
 <h3>Our Head Office</h3>
 <p class="location-address">H/o Sunil Mahto, Murram,<br>Opp. Parallax Honda Showroom,<br>Ramgarh Cantt, Jharkhand – 829122</p>
-
 <div class="location-meta">
 <div><b>⌖</b><span>Ramgarh Cantt, Jharkhand, India</span></div>
 <div><b>☎</b><span>08069277222</span></div>
 <div><b>✉</b><span>support@nscreditconsultant.com</span></div>
 </div>
-
 <div class="location-actions">
 <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=H%2Fo%20Sunil%20Mahto%2C%20Murram%2C%20Opp.%20Parallax%20Honda%20Showroom%2C%20Ramgarh%20Cantt%2C%20Jharkhand%20829122" target="_blank" rel="noopener noreferrer">GET DIRECTIONS ↗</a>
 <a class="btn-outline" href="tel:08069277222">CALL OFFICE ↗</a>
 </div>
 <p class="map-disclaimer">Map pin is based on the address currently provided on the website. Exact building coordinates can be updated after location verification.</p>
 </div>
-
 <div class="location-map-wrap reveal">
 <div class="map-label"><strong>NS CREDIT SOLUTIONS</strong><small>HEAD OFFICE · RAMGARH</small></div>
-<iframe
-src="https://www.google.com/maps?q=H%2Fo%20Sunil%20Mahto%2C%20Murram%2C%20Opp.%20Parallax%20Honda%20Showroom%2C%20Ramgarh%20Cantt%2C%20Jharkhand%20829122&output=embed"
-title="NS Credit Solutions approximate head office map location"
-loading="lazy"
-referrerpolicy="no-referrer-when-downgrade"
-allowfullscreen>
-</iframe>
+<iframe src="https://www.google.com/maps?q=H%2Fo%20Sunil%20Mahto%2C%20Murram%2C%20Opp.%20Parallax%20Honda%20Showroom%2C%20Ramgarh%20Cantt%2C%20Jharkhand%20829122&output=embed" title="NS Credit Solutions approximate head office map location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 </div>
 </div>
 </div>
@@ -774,6 +927,7 @@ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 document.querySelectorAll(".reveal").forEach(el=>el.classList.add("show"));
 }
 
+/* CONSULTATION FORM */
 document.getElementById("consultForm").addEventListener("submit",function(e){
 e.preventDefault();
 
@@ -794,6 +948,29 @@ status.textContent="Opening WhatsApp with your consultation details...";
 const url="https://wa.me/918069277222?text="+encodeURIComponent(message);
 window.open(url,"_blank","noopener");
 });
+
+/* RIPPLE EFFECT FOR CLICKABLE BUTTONS */
+document.addEventListener("click",function(e){
+const target=e.target.closest(
+".btn,.btn-outline,.nav-cta,.theme-toggle,.menu-btn,.footer-socials a"
+);
+
+if(!target)return;
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+
+const rect=target.getBoundingClientRect();
+const ripple=document.createElement("span");
+
+ripple.className="ripple-effect";
+ripple.style.left=(e.clientX ? e.clientX-rect.left : rect.width/2)+"px";
+ripple.style.top=(e.clientY ? e.clientY-rect.top : rect.height/2)+"px";
+
+target.appendChild(ripple);
+
+ripple.addEventListener("animationend",()=>{
+ripple.remove();
+},{once:true});
+});
 </script>
 </body>
-</html> 
+</html>
