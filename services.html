@@ -2,7 +2,7 @@
 <html lang="en" data-theme="day">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f0e9dc">
 <title>Our Services | NS Credit Solutions</title>
 <meta name="description" content="Explore NS Credit Solutions credit consultancy plans and services.">
@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-:root{
+:root {
   --bg:#f0e9dc;
   --surface:#faf7f0;
   --surface2:#e9dfcf;
@@ -27,7 +27,7 @@
   --radius:18px;
 }
 
-html[data-theme="night"]{
+html[data-theme="night"] {
   --bg:#171714;
   --surface:#22221e;
   --surface2:#2b2a24;
@@ -41,18 +41,18 @@ html[data-theme="night"]{
   --shadow:0 18px 55px rgba(0,0,0,.25);
 }
 
-*{
+* {
   margin:0;
   padding:0;
   box-sizing:border-box;
 }
 
-html{
+html {
   scroll-behavior:smooth;
   scroll-padding-top:100px;
 }
 
-body{
+body {
   background:var(--bg);
   color:var(--text);
   font-family:'DM Sans',sans-serif;
@@ -60,35 +60,35 @@ body{
   transition:background .35s,color .35s;
 }
 
-a{
+a {
   color:inherit;
   text-decoration:none;
 }
 
-button,input,select,textarea{
+button,input,select {
   font:inherit;
 }
 
-button{
+button {
   cursor:pointer;
 }
 
-.container{
+.container {
   width:min(1160px,calc(100% - 42px));
   margin:auto;
 }
 
-.section{
+.section {
   padding:100px 0;
 }
 
-.muted{
+.muted {
   color:var(--muted);
 }
 
-/* BACKGROUND DETAILS */
+/* BACKGROUND */
 
-.background-glow{
+.background-glow {
   position:fixed;
   inset:0;
   z-index:-2;
@@ -96,7 +96,7 @@ button{
   overflow:hidden;
 }
 
-.background-glow:before{
+.background-glow:before {
   content:"";
   position:absolute;
   width:600px;
@@ -107,7 +107,7 @@ button{
   background:radial-gradient(circle,rgba(177,137,76,.13),transparent 68%);
 }
 
-.background-glow:after{
+.background-glow:after {
   content:"";
   position:absolute;
   width:500px;
@@ -118,9 +118,9 @@ button{
   background:radial-gradient(circle,rgba(177,137,76,.09),transparent 68%);
 }
 
-/* HEADER */
+/* NAVBAR */
 
-.header{
+.header {
   position:sticky;
   top:0;
   z-index:1000;
@@ -130,35 +130,36 @@ button{
   border-bottom:1px solid var(--line);
 }
 
-.navbar{
-  height:82px;
+.navbar {
+  min-height:82px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:25px;
+  gap:20px;
 }
 
-.brand{
+.brand {
   display:flex;
   align-items:center;
   gap:11px;
+  flex-shrink:0;
 }
 
-.brand img{
+.brand img {
   width:47px;
   height:47px;
   object-fit:contain;
   border-radius:8px;
 }
 
-.brand-text{
+.brand-text {
   font-family:'Manrope',sans-serif;
   font-size:15px;
   font-weight:800;
   letter-spacing:1px;
 }
 
-.brand-text small{
+.brand-text small {
   display:block;
   font-size:9px;
   letter-spacing:3px;
@@ -166,33 +167,65 @@ button{
   margin-top:2px;
 }
 
-.nav-links{
+.nav-links {
   display:flex;
   align-items:center;
-  gap:27px;
+  gap:25px;
 }
 
-.nav-links a{
+.nav-links a {
   color:var(--muted);
-  font-size:12px;
-  font-weight:700;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
   transition:color .25s;
 }
 
 .nav-links a:hover,
-.nav-links a.active{
+.nav-links a.active {
   color:var(--accent);
 }
 
-.nav-actions{
+.nav-actions {
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:11px;
+  flex-shrink:0;
 }
-<a href="index.html#contact" class="nav-consultation">
-  FREE CONSULTATION <span>↗</span>
-</a>
-.theme-toggle{
+
+.nav-consultation {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:13px 17px;
+  border-radius:7px;
+  background:linear-gradient(135deg,#a77b3d,#d0aa70);
+  color:#fff !important;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.7px;
+  white-space:nowrap;
+  box-shadow:0 5px 18px rgba(167,123,61,.18);
+  transition:all .3s ease;
+}
+
+.nav-consultation:hover {
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(167,123,61,.3);
+}
+
+.nav-consultation span {
+  font-size:15px;
+  transition:transform .3s;
+}
+
+.nav-consultation:hover span {
+  transform:translate(3px,-3px);
+}
+
+.theme-toggle,
+.menu-toggle {
   width:39px;
   height:39px;
   border:1px solid var(--line);
@@ -202,65 +235,24 @@ button{
   font-size:16px;
 }
 
-.menu-toggle{
+.menu-toggle {
   display:none;
-  width:42px;
-  height:42px;
-  border:1px solid var(--line);
   border-radius:10px;
-  background:var(--surface);
-  color:var(--text);
   font-size:20px;
 }
 
 /* BUTTONS */
-.nav-consultation {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 13px 19px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, #a77b3d, #d0aa70);
-  color: #fff !important;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  box-shadow: 0 5px 18px rgba(167,123,61,.18);
-  transition: all .3s ease;
-}
 
-.nav-consultation:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(167,123,61,.3);
-}
-
-.nav-consultation span {
-  font-size: 15px;
-  transition: transform .3s ease;
-}
-
-.nav-consultation:hover span {
-  transform: translate(3px,-3px);
-}
-
-@media(max-width:800px) {
-  .nav-consultation {
-    display: none;
-  }
-}
-@keyframes gentlePulse{
-  0%,100%{
+@keyframes gentlePulse {
+  0%,100% {
     box-shadow:0 0 0 0 rgba(167,123,61,0);
-    transform:scale(1);
   }
-  50%{
+  50% {
     box-shadow:0 0 0 7px rgba(167,123,61,.075);
-    transform:scale(1.018);
   }
 }
 
-.btn{
+.btn {
   display:inline-flex;
   justify-content:center;
   align-items:center;
@@ -275,40 +267,40 @@ button{
   font-weight:800;
   letter-spacing:.8px;
   text-align:center;
-  transition:transform .3s,box-shadow .3s,background .3s;
+  transition:transform .3s,box-shadow .3s;
   animation:gentlePulse 3.8s ease-in-out infinite;
 }
 
-.btn:hover{
+.btn:hover {
   transform:translateY(-3px);
   box-shadow:0 12px 28px rgba(167,123,61,.2);
   animation-play-state:paused;
 }
 
-.btn-outline{
+.btn-outline {
   background:transparent;
   color:var(--accent);
 }
 
-.btn-outline:hover{
+.btn-outline:hover {
   background:var(--accent-soft);
 }
 
-.btn-dark{
+.btn-dark {
   background:var(--text);
   border-color:var(--text);
   color:var(--bg);
 }
 
-/* SECTION HEADINGS */
+/* HEADINGS */
 
-.section-heading{
+.section-heading {
   text-align:center;
   max-width:720px;
   margin:0 auto 48px;
 }
 
-.eyebrow{
+.eyebrow {
   display:inline-flex;
   align-items:center;
   gap:10px;
@@ -322,14 +314,14 @@ button{
 }
 
 .eyebrow:before,
-.eyebrow:after{
+.eyebrow:after {
   content:"";
   width:23px;
   height:1px;
   background:var(--accent);
 }
 
-.section-heading h2{
+.section-heading h2 {
   font-family:'Playfair Display',serif;
   font-size:clamp(32px,5vw,51px);
   line-height:1.15;
@@ -337,11 +329,11 @@ button{
   margin-bottom:15px;
 }
 
-.section-heading h2 span{
+.section-heading h2 span {
   color:var(--accent);
 }
 
-.section-heading p{
+.section-heading p {
   color:var(--muted);
   font-size:14px;
   line-height:1.85;
@@ -349,13 +341,12 @@ button{
 
 /* HERO */
 
-.hero{
+.hero {
   padding:92px 0 70px;
   text-align:center;
-  position:relative;
 }
 
-.hero-kicker{
+.hero-kicker {
   display:inline-flex;
   align-items:center;
   gap:9px;
@@ -370,7 +361,7 @@ button{
   margin-bottom:26px;
 }
 
-.hero-kicker i{
+.hero-kicker i {
   width:7px;
   height:7px;
   background:var(--accent);
@@ -378,7 +369,7 @@ button{
   box-shadow:0 0 0 5px var(--accent-soft);
 }
 
-.hero h1{
+.hero h1 {
   font-family:'Playfair Display',serif;
   font-size:clamp(43px,7vw,76px);
   line-height:1.08;
@@ -387,11 +378,13 @@ button{
   margin:0 auto 22px;
 }
 
-.hero h1 span{
+.hero h1 span,
+.final-cta h2 span,
+.enquiry-info h2 span {
   color:var(--accent);
 }
 
-.hero-description{
+.hero-description {
   max-width:680px;
   margin:auto;
   color:var(--muted);
@@ -399,7 +392,7 @@ button{
   line-height:1.9;
 }
 
-.hero-buttons{
+.hero-buttons {
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
@@ -407,7 +400,7 @@ button{
   margin-top:30px;
 }
 
-.hero-contact{
+.hero-contact {
   margin-top:30px;
   display:flex;
   justify-content:center;
@@ -418,24 +411,24 @@ button{
   font-weight:700;
 }
 
-.hero-contact a:hover{
+.hero-contact a:hover {
   color:var(--accent);
 }
 
 /* PLAN CARDS */
 
-.plans-section{
+.plans-section {
   padding:45px 0 100px;
 }
 
-.plans-grid{
+.plans-grid {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:17px;
   align-items:stretch;
 }
 
-.plan-card{
+.plan-card {
   position:relative;
   display:flex;
   flex-direction:column;
@@ -448,7 +441,7 @@ button{
   transition:transform .35s,border-color .35s,box-shadow .35s;
 }
 
-.plan-card:before{
+.plan-card:before {
   content:"";
   position:absolute;
   top:0;
@@ -459,18 +452,17 @@ button{
   opacity:.7;
 }
 
-.plan-card:hover{
-  transform:translateY(-8px);
-  border-color:var(--accent);
-  box-shadow:0 25px 55px rgba(75,55,26,.14);
-}
-
-.plan-card.popular{
+.plan-card.popular {
   border:1px solid var(--accent);
   background:var(--surface2);
 }
 
-.popular-label{
+.plan-card:hover {
+  border-color:var(--accent);
+  box-shadow:0 25px 55px rgba(75,55,26,.14);
+}
+
+.popular-label {
   position:absolute;
   top:0;
   right:18px;
@@ -483,7 +475,7 @@ button{
   font-weight:800;
 }
 
-.plan-index{
+.plan-index {
   font-size:10px;
   color:var(--accent);
   letter-spacing:2px;
@@ -491,21 +483,21 @@ button{
   margin-bottom:19px;
 }
 
-.plan-card h3{
+.plan-card h3 {
   font-family:'Playfair Display',serif;
   font-size:24px;
   font-weight:600;
   margin-bottom:11px;
 }
 
-.plan-summary{
+.plan-summary {
   color:var(--muted);
   font-size:12px;
   line-height:1.8;
   min-height:66px;
 }
 
-.plan-price{
+.plan-price {
   display:flex;
   flex-wrap:wrap;
   align-items:baseline;
@@ -513,32 +505,32 @@ button{
   margin:23px 0 5px;
 }
 
-.plan-price strong{
+.plan-price strong {
   font-family:'Manrope',sans-serif;
   font-size:29px;
   font-weight:800;
   letter-spacing:-1px;
 }
 
-.plan-price span{
+.plan-price span {
   color:var(--muted);
   font-size:11px;
 }
 
-.plan-duration{
+.plan-duration {
   color:var(--accent);
   font-size:10px;
   font-weight:800;
   letter-spacing:1px;
 }
 
-.plan-rule{
+.plan-rule {
   height:1px;
   background:var(--line);
   margin:21px 0;
 }
 
-.plan-includes{
+.plan-includes {
   font-size:9px;
   font-weight:800;
   color:var(--accent);
@@ -546,7 +538,7 @@ button{
   margin-bottom:16px;
 }
 
-.plan-features{
+.plan-features {
   list-style:none;
   display:grid;
   gap:13px;
@@ -554,7 +546,7 @@ button{
   flex:1;
 }
 
-.plan-features li{
+.plan-features li {
   display:flex;
   align-items:flex-start;
   gap:9px;
@@ -563,43 +555,42 @@ button{
   line-height:1.65;
 }
 
-.plan-features li b{
+.plan-features li b {
   color:var(--accent);
   font-size:13px;
 }
 
-.plan-card .btn{
+.plan-card .btn {
   width:100%;
   min-height:44px;
   font-size:10px;
   padding:11px 12px;
 }
 
-.plan-contact{
+.plan-contact {
   display:flex;
   justify-content:space-between;
   gap:8px;
   margin-top:15px;
 }
 
-.plan-contact a{
+.plan-contact a {
   color:var(--muted);
   font-size:10px;
   font-weight:700;
-  transition:color .25s;
 }
 
-.plan-contact a:hover{
+.plan-contact a:hover {
   color:var(--accent);
 }
 
-/* TRUST STRIP */
+/* TRUST */
 
-.trust-section{
+.trust-section {
   padding:0 0 100px;
 }
 
-.trust-grid{
+.trust-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   border:1px solid var(--line);
@@ -609,7 +600,7 @@ button{
   box-shadow:var(--shadow);
 }
 
-.trust-item{
+.trust-item {
   padding:28px 20px;
   display:flex;
   align-items:center;
@@ -618,11 +609,11 @@ button{
   border-right:1px solid var(--line);
 }
 
-.trust-item:last-child{
+.trust-item:last-child {
   border-right:0;
 }
 
-.trust-icon{
+.trust-icon {
   width:43px;
   height:43px;
   flex-shrink:0;
@@ -634,33 +625,32 @@ button{
   font-size:20px;
 }
 
-.trust-item strong{
+.trust-item strong {
   display:block;
   font-family:'Manrope',sans-serif;
   font-size:13px;
-  font-weight:800;
   margin-bottom:5px;
 }
 
-.trust-item small{
+.trust-item small {
   color:var(--muted);
   font-size:10px;
 }
 
-/* PLAN DEEP DIVE */
+/* PLAN DETAILS */
 
-.deep-section{
+.deep-section {
   background:var(--surface2);
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
 }
 
-.deep-list{
+.deep-list {
   display:grid;
   gap:18px;
 }
 
-.deep-card{
+.deep-card {
   display:grid;
   grid-template-columns:190px 1fr;
   background:var(--surface);
@@ -670,7 +660,7 @@ button{
   box-shadow:var(--shadow);
 }
 
-.deep-side{
+.deep-side {
   padding:30px 24px;
   background:var(--accent-soft);
   border-right:1px solid var(--line);
@@ -679,7 +669,7 @@ button{
   justify-content:center;
 }
 
-.deep-side small{
+.deep-side small {
   color:var(--accent);
   font-size:9px;
   letter-spacing:2px;
@@ -687,45 +677,45 @@ button{
   margin-bottom:13px;
 }
 
-.deep-side strong{
+.deep-side strong {
   font-family:'Playfair Display',serif;
   font-size:25px;
   line-height:1.2;
 }
 
-.deep-side span{
+.deep-side span {
   margin-top:14px;
   color:var(--accent);
   font-size:13px;
   font-weight:800;
 }
 
-.deep-content{
+.deep-content {
   padding:29px 32px;
 }
 
-.deep-content p{
+.deep-content p {
   color:var(--muted);
   font-size:13px;
   line-height:1.8;
   margin-bottom:18px;
 }
 
-.deep-content h4{
+.deep-content h4 {
   font-size:10px;
   color:var(--accent);
   letter-spacing:1.5px;
   margin-bottom:15px;
 }
 
-.deep-features{
+.deep-features {
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:12px 25px;
   list-style:none;
 }
 
-.deep-features li{
+.deep-features li {
   display:flex;
   align-items:flex-start;
   gap:9px;
@@ -734,16 +724,17 @@ button{
   line-height:1.6;
 }
 
-.deep-features b{
+.deep-features b {
   color:var(--accent);
 }
-/* ENQUIRY FORM */
 
-.enquiry-section{
+/* ENQUIRY */
+
+.enquiry-section {
   padding:100px 0;
 }
 
-.enquiry-wrap{
+.enquiry-wrap {
   display:grid;
   grid-template-columns:.85fr 1.15fr;
   background:var(--surface);
@@ -753,7 +744,7 @@ button{
   box-shadow:var(--shadow);
 }
 
-.enquiry-info{
+.enquiry-info {
   padding:45px;
   background:var(--surface2);
   display:flex;
@@ -761,30 +752,26 @@ button{
   justify-content:center;
 }
 
-.enquiry-info h2{
+.enquiry-info h2 {
   font-family:'Playfair Display',serif;
   font-size:36px;
   line-height:1.2;
   margin-bottom:17px;
 }
 
-.enquiry-info h2 span{
-  color:var(--accent);
-}
-
-.enquiry-info p{
+.enquiry-info p {
   color:var(--muted);
   font-size:13px;
   line-height:1.9;
 }
 
-.enquiry-points{
+.enquiry-points {
   display:grid;
   gap:17px;
   margin-top:30px;
 }
 
-.enquiry-points div{
+.enquiry-points div {
   display:flex;
   align-items:center;
   gap:12px;
@@ -792,7 +779,7 @@ button{
   font-weight:700;
 }
 
-.enquiry-points b{
+.enquiry-points b {
   width:30px;
   height:30px;
   display:grid;
@@ -802,47 +789,47 @@ button{
   color:var(--accent);
 }
 
-.enquiry-form{
+.enquiry-form {
   padding:45px;
 }
 
-.enquiry-form h3{
+.enquiry-form h3 {
   font-family:'Playfair Display',serif;
   font-size:27px;
   margin-bottom:9px;
 }
 
-.enquiry-form>p{
+.enquiry-form>p {
   color:var(--muted);
   font-size:12px;
   line-height:1.8;
   margin-bottom:27px;
 }
 
-.form-grid{
+.form-grid {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:18px;
 }
 
-.form-field{
+.form-field {
   display:flex;
   flex-direction:column;
   gap:8px;
 }
 
-.form-field.full{
+.form-field.full {
   grid-column:1/-1;
 }
 
-.form-field label{
+.form-field label {
   color:var(--text);
   font-size:11px;
   font-weight:800;
 }
 
 .form-field input,
-.form-field select{
+.form-field select {
   width:100%;
   min-height:48px;
   padding:12px 14px;
@@ -852,26 +839,25 @@ button{
   border-radius:8px;
   outline:none;
   font-size:12px;
-  transition:border-color .25s,box-shadow .25s;
 }
 
 .form-field input:focus,
-.form-field select:focus{
+.form-field select:focus {
   border-color:var(--accent);
   box-shadow:0 0 0 3px var(--accent-soft);
 }
 
-.form-field select option{
+.form-field select option {
   background:var(--surface);
   color:var(--text);
 }
 
-.enquiry-form button{
+.enquiry-form button {
   width:100%;
   margin-top:22px;
 }
 
-.form-note{
+.form-note {
   text-align:center;
   color:var(--muted);
   font-size:10px;
@@ -880,27 +866,27 @@ button{
 
 /* FAQ */
 
-.faq-section{
+.faq-section {
   background:var(--surface2);
   border-top:1px solid var(--line);
   padding:100px 0;
 }
 
-.faq-list{
+.faq-list {
   max-width:820px;
   margin:auto;
   display:grid;
   gap:12px;
 }
 
-.faq-item{
+.faq-item {
   background:var(--surface);
   border:1px solid var(--line);
   border-radius:11px;
   overflow:hidden;
 }
 
-.faq-question{
+.faq-question {
   width:100%;
   display:flex;
   justify-content:space-between;
@@ -915,53 +901,49 @@ button{
   font-weight:800;
 }
 
-.faq-question span:last-child{
+.faq-question span:last-child {
   color:var(--accent);
   font-size:21px;
   transition:transform .3s;
 }
 
-.faq-answer{
+.faq-answer {
   max-height:0;
   overflow:hidden;
   transition:max-height .4s ease;
 }
 
-.faq-answer p{
+.faq-answer p {
   padding:0 23px 22px;
   color:var(--muted);
   font-size:12px;
   line-height:1.9;
 }
 
-.faq-item.active .faq-answer{
+.faq-item.active .faq-answer {
   max-height:180px;
 }
 
-.faq-item.active .faq-question span:last-child{
+.faq-item.active .faq-question span:last-child {
   transform:rotate(45deg);
 }
 
 /* FINAL CTA */
 
-.final-cta{
+.final-cta {
   padding:85px 20px;
   text-align:center;
   background:var(--bg);
 }
 
-.final-cta h2{
+.final-cta h2 {
   font-family:'Playfair Display',serif;
   font-size:clamp(32px,5vw,52px);
   line-height:1.15;
   margin-bottom:17px;
 }
 
-.final-cta h2 span{
-  color:var(--accent);
-}
-
-.final-cta p{
+.final-cta p {
   max-width:630px;
   margin:0 auto 27px;
   color:var(--muted);
@@ -969,7 +951,7 @@ button{
   line-height:1.9;
 }
 
-.final-trust{
+.final-trust {
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
@@ -977,26 +959,26 @@ button{
   margin:25px 0 30px;
 }
 
-.final-trust span{
+.final-trust span {
   color:var(--muted);
   font-size:11px;
   font-weight:700;
 }
 
-.final-trust b{
+.final-trust b {
   color:var(--accent);
   margin-right:6px;
 }
 
 /* FOOTER */
 
-.footer{
+.footer {
   padding:55px 0 25px;
   background:var(--surface);
   border-top:1px solid var(--line);
 }
 
-.footer-grid{
+.footer-grid {
   display:grid;
   grid-template-columns:1.4fr 1fr 1fr 1.2fr;
   gap:35px;
@@ -1004,7 +986,7 @@ button{
   border-bottom:1px solid var(--line);
 }
 
-.footer-about p{
+.footer-about p {
   max-width:290px;
   margin-top:17px;
   color:var(--muted);
@@ -1012,7 +994,7 @@ button{
   line-height:1.9;
 }
 
-.footer-column h4{
+.footer-column h4 {
   color:var(--accent);
   font-size:11px;
   letter-spacing:1.3px;
@@ -1020,7 +1002,7 @@ button{
 }
 
 .footer-column a,
-.footer-column p{
+.footer-column p {
   display:block;
   color:var(--muted);
   font-size:11px;
@@ -1028,11 +1010,11 @@ button{
   margin-bottom:11px;
 }
 
-.footer-column a:hover{
+.footer-column a:hover {
   color:var(--accent);
 }
 
-.footer-bottom{
+.footer-bottom {
   display:flex;
   justify-content:space-between;
   gap:20px;
@@ -1043,13 +1025,13 @@ button{
   line-height:1.8;
 }
 
-.footer-disclaimer{
+.footer-disclaimer {
   max-width:670px;
 }
 
-/* FLOATING WHATSAPP */
+/* WHATSAPP */
 
-.whatsapp-float{
+.whatsapp-float {
   position:fixed;
   right:22px;
   bottom:22px;
@@ -1066,43 +1048,88 @@ button{
   animation:gentlePulse 3.8s ease-in-out infinite;
 }
 
-/* REVEAL ANIMATION */
+/* SCROLL REVEAL */
 
-.reveal{
+.reveal {
   opacity:0;
   transform:translateY(24px);
   transition:opacity .7s ease,transform .7s ease;
 }
 
-.reveal.show{
+.reveal.show {
   opacity:1;
   transform:translateY(0);
 }
 
+/* PLAN CARD ANIMATION */
+
+.plan-card.reveal {
+  transition:
+    opacity .7s ease,
+    transform .7s ease,
+    box-shadow .4s ease,
+    border-color .4s ease;
+}
+
+.plan-card.reveal.show:hover {
+  transform:translateY(-9px);
+  border-color:var(--accent);
+  box-shadow:0 20px 45px rgba(167,123,61,.2);
+}
+
+.plan-card:nth-child(2) {
+  transition-delay:.1s;
+}
+
+.plan-card:nth-child(3) {
+  transition-delay:.2s;
+}
+
+.plan-card:nth-child(4) {
+  transition-delay:.3s;
+}
+
 /* RESPONSIVE */
 
-@media(max-width:1050px){
-  .plans-grid{
+@media(max-width:1100px) {
+  .navbar {
+    gap:12px;
+  }
+
+  .nav-links {
+    gap:15px;
+  }
+
+  .nav-links a {
+    font-size:10px;
+  }
+
+  .nav-consultation {
+    padding:12px;
+    font-size:9px;
+  }
+
+  .plans-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 
-  .plan-summary{
-    min-height:auto;
-  }
-
-  .footer-grid{
+  .footer-grid {
     grid-template-columns:repeat(2,1fr);
   }
 }
 
-@media(max-width:800px){
-  .nav-links{
+@media(max-width:800px) {
+  .navbar {
+    min-height:72px;
+  }
+
+  .nav-links {
     display:none;
     position:absolute;
-    top:81px;
+    top:71px;
     left:0;
     right:0;
-    padding:20px 25px 25px;
+    padding:15px 25px 22px;
     background:var(--surface);
     border-bottom:1px solid var(--line);
     flex-direction:column;
@@ -1110,244 +1137,197 @@ button{
     gap:0;
   }
 
-  .nav-links.open{
+  .nav-links.open {
     display:flex;
   }
 
-  .nav-links a{
+  .nav-links a {
     padding:14px 0;
     border-bottom:1px solid var(--line);
+    font-size:11px;
   }
 
-  .menu-toggle{
+  .menu-toggle {
     display:block;
   }
 
-  .enquiry-wrap{
+  .nav-consultation {
+    display:none;
+  }
+
+  .enquiry-wrap {
     grid-template-columns:1fr;
   }
 
-  .deep-card{
+  .deep-card {
     grid-template-columns:150px 1fr;
   }
 
-  .trust-item{
+  .trust-item {
     padding:23px 13px;
   }
 }
 
-@media(max-width:600px){
-  .container{
+@media(max-width:600px) {
+  .container {
     width:calc(100% - 30px);
   }
 
-  .section{
+  .section {
     padding:75px 0;
   }
 
-  .navbar{
-    height:72px;
-  }
-
-  .brand img{
+  .brand img {
     width:41px;
     height:41px;
   }
 
-  .brand-text{
+  .brand-text {
     font-size:13px;
   }
 
-  .nav-links{
-    top:71px;
-  }
-
-  .nav-actions{
+  .nav-actions {
     gap:8px;
   }
 
   .theme-toggle,
-  .menu-toggle{
+  .menu-toggle {
     width:37px;
     height:37px;
   }
 
-  .hero{
+  .hero {
     padding:72px 0 55px;
   }
 
-  .hero-description{
+  .hero-description {
     font-size:13px;
   }
 
-  .hero-buttons{
+  .hero-buttons {
     flex-direction:column;
   }
 
-  .hero-buttons .btn{
+  .hero-buttons .btn {
     width:100%;
   }
 
-  .hero-contact{
+  .hero-contact {
     gap:13px;
     flex-direction:column;
   }
 
-  .plans-section{
+  .plans-section {
     padding:35px 0 75px;
   }
 
-  .plans-grid{
+  .plans-grid {
     grid-template-columns:1fr;
     gap:17px;
   }
 
-  .plan-card{
+  .plan-card {
     padding:27px 24px;
   }
 
-  .plan-card h3{
+  .plan-card h3 {
     font-size:27px;
   }
 
-  .plan-price strong{
+  .plan-price strong {
     font-size:33px;
   }
 
-  .trust-grid{
+  .trust-grid {
     grid-template-columns:1fr;
   }
 
-  .trust-item{
+  .trust-item {
     justify-content:flex-start;
     padding:20px 25px;
     border-right:0;
     border-bottom:1px solid var(--line);
   }
 
-  .trust-item:last-child{
+  .trust-item:last-child {
     border-bottom:0;
   }
 
-  .deep-card{
+  .deep-card {
     grid-template-columns:1fr;
   }
 
-  .deep-side{
+  .deep-side {
     padding:22px 24px;
     border-right:0;
     border-bottom:1px solid var(--line);
   }
 
-  .deep-side strong{
+  .deep-side strong {
     font-size:23px;
   }
 
-  .deep-content{
+  .deep-content {
     padding:24px;
   }
 
-  .deep-features{
+  .deep-features {
     grid-template-columns:1fr;
     gap:12px;
   }
 
   .enquiry-info,
-  .enquiry-form{
+  .enquiry-form {
     padding:29px 23px;
   }
 
-  .enquiry-info h2{
+  .enquiry-info h2 {
     font-size:31px;
   }
 
-  .form-grid{
+  .form-grid {
     grid-template-columns:1fr;
   }
 
-  .form-field.full{
+  .form-field.full {
     grid-column:auto;
   }
 
-  .final-trust{
+  .final-trust {
     flex-direction:column;
     gap:12px;
   }
 
-  .footer-grid{
+  .footer-grid {
     grid-template-columns:1fr;
     gap:27px;
   }
 
-  .footer-bottom{
+  .footer-bottom {
     flex-direction:column;
   }
 }
 
-@media(prefers-reduced-motion:reduce){
+@media(prefers-reduced-motion:reduce) {
   *,
   *:before,
-  *:after{
+  *:after {
     scroll-behavior:auto!important;
     animation:none!important;
     transition:none!important;
   }
 
-  .reveal{
+  .reveal {
     opacity:1;
     transform:none;
   }
 }
-/* PREMIUM SERVICE CARD ANIMATIONS */
-
-.service-card {
-    opacity: 0;
-    transform: translateY(35px);
-    transition:
-        opacity 0.7s ease,
-        transform 0.7s ease,
-        box-shadow 0.4s ease,
-        border-color 0.4s ease;
-}
-
-.service-card.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.service-card:hover {
-    transform: translateY(-10px);
-    border-color: #d6ad55;
-    box-shadow: 0 15px 40px rgba(214, 173, 85, 0.16);
-}
-
-.service-card:nth-child(2) {
-    transition-delay: 0.1s;
-}
-
-.service-card:nth-child(3) {
-    transition-delay: 0.2s;
-}
-
-.service-card:nth-child(4) {
-    transition-delay: 0.3s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .service-card {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-}  
 </style>
 </head>
 
 <body>
 
 <div class="background-glow"></div>
-
-<!-- NAVIGATION -->
 
 <header class="header">
   <div class="container navbar">
@@ -1361,16 +1341,18 @@ button{
     </a>
 
     <nav class="nav-links" id="navLinks">
-     <nav class="nav-links" id="navLinks">
-  <a href="index.html#about">ABOUT</a>
-  <a href="services.html" class="active">SERVICES</a>
-  <a href="index.html#process">PROCESS</a>
-  <a href="index.html#contact">CONTACT</a>
-  <a href="index.html#location">LOCATION</a>
-</nav>
+      <a href="index.html#about">ABOUT</a>
+      <a href="services.html" class="active">SERVICES</a>
+      <a href="index.html#process">PROCESS</a>
+      <a href="index.html#contact">CONTACT</a>
+      <a href="index.html#location">LOCATION</a>
     </nav>
 
     <div class="nav-actions">
+      <a href="#choose-plan" class="nav-consultation">
+        FREE CONSULTATION <span>↗</span>
+      </a>
+
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">☾</button>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
     </div>
@@ -1390,9 +1372,7 @@ button{
       NS CREDIT SOLUTIONS
     </div>
 
-    <h1>
-      Choose Your <span>Credit Repair</span> Plan
-    </h1>
+    <h1>Choose Your <span>Credit Repair</span> Plan</h1>
 
     <p class="hero-description">
       Flexible plans designed for every stage of your credit journey.
@@ -1432,10 +1412,7 @@ button{
       <article class="plan-card reveal">
         <div class="plan-index">PACKAGE 01</div>
         <h3>Starter Plan</h3>
-
-        <p class="plan-summary">
-          A practical starting point to understand your current credit position.
-        </p>
+        <p class="plan-summary">A practical starting point to understand your current credit position.</p>
 
         <div class="plan-price">
           <strong>₹9,999</strong>
@@ -1444,7 +1421,6 @@ button{
 
         <div class="plan-duration">3 MONTH PROGRAM</div>
         <div class="plan-rule"></div>
-
         <div class="plan-includes">WHAT'S INCLUDED</div>
 
         <ul class="plan-features">
@@ -1454,8 +1430,7 @@ button{
           <li><b>✓</b> Support during the program period</li>
         </ul>
 
-        <a href="https://wa.me/918069277222?text=Hello%20NS%20Credit%20Solutions%2C%20I%20am%20interested%20in%20the%20Starter%20Plan."
-           class="btn">GET STARTED →</a>
+        <a href="https://wa.me/918069277222?text=Hello%20NS%20Credit%20Solutions%2C%20I%20am%20interested%20in%20the%20Starter%20Plan." class="btn">GET STARTED →</a>
 
         <div class="plan-contact">
           <a href="https://wa.me/918069277222">◉ WhatsApp</a>
@@ -1467,11 +1442,7 @@ button{
         <div class="popular-label">MOST POPULAR</div>
         <div class="plan-index">PACKAGE 02</div>
         <h3>Growth Plan</h3>
-
-        <p class="plan-summary">
-          A structured program focused on improving credit discipline
-          and profile quality.
-        </p>
+        <p class="plan-summary">A structured program focused on improving credit discipline and profile quality.</p>
 
         <div class="plan-price">
           <strong>₹14,999</strong>
@@ -1480,7 +1451,6 @@ button{
 
         <div class="plan-duration">6 MONTH PROGRAM</div>
         <div class="plan-rule"></div>
-
         <div class="plan-includes">WHAT'S INCLUDED</div>
 
         <ul class="plan-features">
@@ -1491,8 +1461,7 @@ button{
           <li><b>✓</b> Credit counselling support</li>
         </ul>
 
-        <a href="https://wa.me/918069277222?text=Hello%20NS%20Credit%20Solutions%2C%20I%20am%20interested%20in%20the%20Growth%20Plan."
-           class="btn">CHOOSE PLAN →</a>
+        <a href="https://wa.me/918069277222?text=Hello%20NS%20Credit%20Solutions%2C%20I%20am%20interested%20in%20the%20Growth%20Plan." class="btn">CHOOSE PLAN →</a>
 
         <div class="plan-contact">
           <a href="https://wa.me/918069277222">◉ WhatsApp</a>
@@ -1503,10 +1472,7 @@ button{
       <article class="plan-card reveal">
         <div class="plan-index">PACKAGE 03</div>
         <h3>Priority Plan</h3>
-
-        <p class="plan-summary">
-          Longer-term engagement with focused guidance and continuous oversight.
-        </p>
+        <p class="plan-summary">Longer-term engagement with focused guidance and continuous oversight.</p>
 
         <div class="plan-price">
           <strong>₹18,999</strong>
@@ -1515,7 +1481,6 @@ button{
 
         <div class="plan-duration">12 MONTH PROGRAM</div>
         <div class="plan-rule"></div>
-
         <div class="plan-includes">WHAT'S INCLUDED</div>
 
         <ul class="plan-features">
@@ -1526,8 +1491,7 @@ button{
           <li><b>✓</b> Strategic recommendations</li>
         </ul>
 
-        <a href="https://wa.me/918069277222?text=Hello%20NS%20Credit%20Solutions%2C%20I%20am%20interested%20in%20the%20Priority%20Plan."
-           class="btn">CHOOSE PLAN →</a>
+        <a href="https://wa.me/918069277222?text=Hello%20NS%20Credit%20Solutions%2C%20I%20am%20interested%20in%20the%20Priority%20Plan." class="btn">CHOOSE PLAN →</a>
 
         <div class="plan-contact">
           <a href="https://wa.me/918069277222">◉ WhatsApp</a>
@@ -1538,10 +1502,7 @@ button{
       <article class="plan-card reveal">
         <div class="plan-index">PACKAGE 04</div>
         <h3>Enterprise Plan</h3>
-
-        <p class="plan-summary">
-          Built for businesses aiming to strengthen commercial credit standing.
-        </p>
+        <p class="plan-summary">Built for businesses aiming to strengthen commercial credit standing.</p>
 
         <div class="plan-price">
           <strong>₹29,999</strong>
@@ -1550,7 +1511,6 @@ button{
 
         <div class="plan-duration">12 MONTH PROGRAM</div>
         <div class="plan-rule"></div>
-
         <div class="plan-includes">WHAT'S INCLUDED</div>
 
         <ul class="plan-features">
@@ -1562,8 +1522,7 @@ button{
           <li><b>✓</b> Financial health check for partners</li>
         </ul>
 
-        <a href="https://wa.me/918069277222?text=Hello%20NS%20Credit%20Solutions%2C%20I%20am%20interested%20in%20the%20Enterprise%20Plan."
-           class="btn">CONTACT US →</a>
+        <a href="https://wa.me/918069277222?text=Hello%20NS%20Credit%20Solutions%2C%20I%20am%20interested%20in%20the%20Enterprise%20Plan." class="btn">CONTACT US →</a>
 
         <div class="plan-contact">
           <a href="https://wa.me/918069277222">◉ WhatsApp</a>
@@ -1579,7 +1538,6 @@ button{
 
 <section class="trust-section">
   <div class="container">
-
     <div class="trust-grid reveal">
 
       <div class="trust-item">
@@ -1610,7 +1568,7 @@ button{
   </div>
 </section>
 
-<!-- PLAN DEEP DIVE -->
+<!-- PLAN DETAILS -->
 
 <section class="section deep-section" id="plan-details">
   <div class="container">
@@ -1618,10 +1576,7 @@ button{
     <div class="section-heading reveal">
       <div class="eyebrow">MORE INFORMATION</div>
       <h2>Plan <span>Deep Dive</span></h2>
-      <p>
-        Take a closer look at what each package includes before
-        choosing the right service for your requirements.
-      </p>
+      <p>Take a closer look at what each package includes before choosing the right service for your requirements.</p>
     </div>
 
     <div class="deep-list">
@@ -1633,11 +1588,8 @@ button{
           <span>₹9,999*</span>
           <small>3 MONTHS</small>
         </div>
-
         <div class="deep-content">
-          <p>
-            A practical starting point to understand your current credit position.
-          </p>
+          <p>A practical starting point to understand your current credit position.</p>
           <h4>WHAT'S INCLUDED</h4>
           <ul class="deep-features">
             <li><b>✓</b> Review of existing credit profile</li>
@@ -1655,12 +1607,8 @@ button{
           <span>₹14,999*</span>
           <small>6 MONTHS</small>
         </div>
-
         <div class="deep-content">
-          <p>
-            A structured program focused on improving credit discipline
-            and profile quality.
-          </p>
+          <p>A structured program focused on improving credit discipline and profile quality.</p>
           <h4>WHAT'S INCLUDED</h4>
           <ul class="deep-features">
             <li><b>✓</b> In-depth credit assessment</li>
@@ -1679,11 +1627,8 @@ button{
           <span>₹18,999*</span>
           <small>12 MONTHS</small>
         </div>
-
         <div class="deep-content">
-          <p>
-            Longer-term engagement with focused guidance and continuous oversight.
-          </p>
+          <p>Longer-term engagement with focused guidance and continuous oversight.</p>
           <h4>WHAT'S INCLUDED</h4>
           <ul class="deep-features">
             <li><b>✓</b> Dedicated relationship support</li>
@@ -1702,11 +1647,8 @@ button{
           <span>₹29,999*</span>
           <small>12 MONTHS</small>
         </div>
-
         <div class="deep-content">
-          <p>
-            Built for businesses aiming to strengthen commercial credit standing.
-          </p>
+          <p>Built for businesses aiming to strengthen commercial credit standing.</p>
           <h4>WHAT'S INCLUDED</h4>
           <ul class="deep-features">
             <li><b>✓</b> Commercial credit profile evaluation</li>
@@ -1732,9 +1674,7 @@ button{
 
       <div class="enquiry-info">
         <div class="eyebrow">LET'S CONNECT</div>
-
         <h2>Let's Find Your <span>Right Plan.</span></h2>
-
         <p>
           Tell us a little about your requirements.
           Our team can contact you to discuss the selected plan
@@ -1750,11 +1690,7 @@ button{
 
       <form class="enquiry-form" id="planForm">
         <h3>Choose Plan</h3>
-
-        <p>
-          Tell us how to reach you. Our expert will contact you
-          about your selected plan.
-        </p>
+        <p>Tell us how to reach you. Our expert will contact you about your selected plan.</p>
 
         <div class="form-grid">
 
@@ -1771,38 +1707,28 @@ button{
 
           <div class="form-field">
             <label for="fullName">Full Name *</label>
-            <input id="fullName" name="name" type="text"
-              placeholder="Enter your full name" required>
+            <input id="fullName" name="name" type="text" placeholder="Enter your full name" required>
           </div>
 
           <div class="form-field">
             <label for="mobile">Mobile Number *</label>
-            <input id="mobile" name="mobile" type="tel"
-              placeholder="10-digit mobile number"
-              pattern="[6-9][0-9]{9}" maxlength="10" required>
+            <input id="mobile" name="mobile" type="tel" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" maxlength="10" required>
           </div>
 
           <div class="form-field">
             <label for="city">City *</label>
-            <input id="city" name="city" type="text"
-              placeholder="Enter your city" required>
+            <input id="city" name="city" type="text" placeholder="Enter your city" required>
           </div>
 
           <div class="form-field">
             <label for="email">Email Address</label>
-            <input id="email" name="email" type="email"
-              placeholder="Optional">
+            <input id="email" name="email" type="email" placeholder="Optional">
           </div>
 
         </div>
 
-        <button type="submit" class="btn">
-          REQUEST A CALL BACK →
-        </button>
-
-        <div class="form-note">
-          Your data is safe & confidential.
-        </div>
+        <button type="submit" class="btn">REQUEST A CALL BACK →</button>
+        <div class="form-note">Your data is safe & confidential.</div>
       </form>
 
     </div>
@@ -1817,53 +1743,35 @@ button{
     <div class="section-heading reveal">
       <div class="eyebrow">NEED CLARITY?</div>
       <h2>Frequently Asked <span>Questions</span></h2>
-      <p>
-        Find answers to common questions about our credit consultancy services.
-      </p>
+      <p>Find answers to common questions about our credit consultancy services.</p>
     </div>
 
     <div class="faq-list">
 
       <div class="faq-item reveal">
         <button class="faq-question" type="button">
-          <span>How long does it take?</span>
-          <span>+</span>
+          <span>How long does it take?</span><span>+</span>
         </button>
         <div class="faq-answer">
-          <p>
-            Improvement timelines vary from person to person.
-            We work consistently to provide guidance and support
-            throughout the selected program.
-          </p>
+          <p>Improvement timelines vary from person to person. We work consistently to provide guidance and support throughout the selected program.</p>
         </div>
       </div>
 
       <div class="faq-item reveal">
         <button class="faq-question" type="button">
-          <span>Is my data safe?</span>
-          <span>+</span>
+          <span>Is my data safe?</span><span>+</span>
         </button>
         <div class="faq-answer">
-          <p>
-            We follow privacy-focused practices and handle client
-            information with care. Your personal information should
-            only be shared through authorised company channels.
-          </p>
+          <p>We follow privacy-focused practices and handle client information with care. Your personal information should only be shared through authorised company channels.</p>
         </div>
       </div>
 
       <div class="faq-item reveal">
         <button class="faq-question" type="button">
-          <span>Will my score improve?</span>
-          <span>+</span>
+          <span>Will my score improve?</span><span>+</span>
         </button>
         <div class="faq-answer">
-          <p>
-            Credit outcomes depend on your individual credit history,
-            reporting accuracy and other factors. We provide guidance
-            to help you take informed steps, but a specific score
-            improvement cannot be guaranteed.
-          </p>
+          <p>Credit outcomes depend on your individual credit history, reporting accuracy and other factors. We provide guidance to help you take informed steps, but a specific score improvement cannot be guaranteed.</p>
         </div>
       </div>
 
@@ -1956,9 +1864,7 @@ button{
     </div>
 
     <div class="footer-bottom">
-      <div>
-        © <span id="currentYear"></span> NS Credit Solutions. All Rights Reserved.
-      </div>
+      <div>© <span id="currentYear"></span> NS Credit Solutions. All Rights Reserved.</div>
 
       <div class="footer-disclaimer">
         Disclaimer: We are a CIBIL improvement consultancy and not a bank
@@ -1983,100 +1889,79 @@ button{
 const themeToggle = document.getElementById("themeToggle");
 const html = document.documentElement;
 
-function updateThemeIcon(){
+function updateThemeIcon() {
   themeToggle.textContent =
     html.getAttribute("data-theme") === "day" ? "☾" : "☀";
 }
 
-themeToggle.addEventListener("click",function(){
-
+themeToggle.addEventListener("click", function() {
   const current = html.getAttribute("data-theme");
   const next = current === "day" ? "night" : "day";
 
-  html.setAttribute("data-theme",next);
-
+  html.setAttribute("data-theme", next);
   updateThemeIcon();
-
 });
 
 updateThemeIcon();
-
 
 /* MOBILE MENU */
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click",function(){
-
+menuToggle.addEventListener("click", function() {
   navLinks.classList.toggle("open");
 
   menuToggle.textContent =
     navLinks.classList.contains("open") ? "×" : "☰";
-
 });
 
-document.querySelectorAll(".nav-links a").forEach(function(link){
-
-  link.addEventListener("click",function(){
-
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+  link.addEventListener("click", function() {
     navLinks.classList.remove("open");
     menuToggle.textContent = "☰";
-
   });
-
 });
 
+/* FAQ */
 
-/* FAQ ACCORDION */
-
-document.querySelectorAll(".faq-question").forEach(function(button){
-
-  button.addEventListener("click",function(){
-
+document.querySelectorAll(".faq-question").forEach(function(button) {
+  button.addEventListener("click", function() {
     const item = button.closest(".faq-item");
     const wasOpen = item.classList.contains("active");
 
-    document.querySelectorAll(".faq-item").forEach(function(faq){
+    document.querySelectorAll(".faq-item").forEach(function(faq) {
       faq.classList.remove("active");
     });
 
-    if(!wasOpen){
+    if (!wasOpen) {
       item.classList.add("active");
     }
-
   });
-
 });
-
 
 /* PLAN SELECTION FROM URL */
 
 const urlParams = new URLSearchParams(window.location.search);
 const selectedPlan = urlParams.get("plan");
 
-if(selectedPlan){
-
+if (selectedPlan) {
   const planSelect = document.getElementById("plan");
-
   const options = Array.from(planSelect.options);
 
-  const match = options.find(function(option){
+  const match = options.find(function(option) {
     return option.value.toLowerCase().includes(selectedPlan.toLowerCase());
   });
 
-  if(match){
+  if (match) {
     planSelect.value = match.value;
     document.getElementById("choose-plan").scrollIntoView();
   }
-
 }
 
+/* PLAN FORM - WHATSAPP */
 
-/* PLAN FORM - WHATSAPP ENQUIRY */
-
-document.getElementById("planForm").addEventListener("submit",function(event){
-
+document.getElementById("planForm").addEventListener("submit", function(event) {
   event.preventDefault();
 
   const name = document.getElementById("fullName").value.trim();
@@ -2085,7 +1970,7 @@ document.getElementById("planForm").addEventListener("submit",function(event){
   const email = document.getElementById("email").value.trim();
   const plan = document.getElementById("plan").value;
 
-  if(!/^[6-9][0-9]{9}$/.test(mobile)){
+  if (!/^[6-9][0-9]{9}$/.test(mobile)) {
     alert("Please enter a valid 10-digit Indian mobile number.");
     return;
   }
@@ -2109,48 +1994,35 @@ Thank you.`;
     "https://wa.me/918069277222?text=" +
     encodeURIComponent(message);
 
-  window.open(whatsappURL,"_blank","noopener");
-
+  window.open(whatsappURL, "_blank", "noopener");
 });
-
 
 /* SCROLL REVEAL */
 
 const revealItems = document.querySelectorAll(".reveal");
 
-if("IntersectionObserver" in window){
-
-  const revealObserver = new IntersectionObserver(function(entries){
-
-    entries.forEach(function(entry){
-
-      if(entry.isIntersecting){
-
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
         entry.target.classList.add("show");
         revealObserver.unobserve(entry.target);
-
       }
-
     });
-
-  },{
+  }, {
     threshold:0.12
   });
 
-  revealItems.forEach(function(item){
+  revealItems.forEach(function(item) {
     revealObserver.observe(item);
   });
-
-}else{
-
-  revealItems.forEach(function(item){
+} else {
+  revealItems.forEach(function(item) {
     item.classList.add("show");
   });
-
 }
 
-
-/* YEAR */
+/* CURRENT YEAR */
 
 document.getElementById("currentYear").textContent =
   new Date().getFullYear();
@@ -2158,4 +2030,4 @@ document.getElementById("currentYear").textContent =
 </script>
 
 </body>
-</html>  
+</html>
