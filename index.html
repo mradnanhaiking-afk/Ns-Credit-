@@ -78,7 +78,9 @@ letter-spacing:-1.6px
 .gold{color:var(--accent)}
 
 /* =====================================
-   PREMIUM INTERACTIVE BUTTON SYSTEM
+   NS CREDIT PREMIUM BUTTON SYSTEM
+   Primary: continuous golden shine
+   Secondary: transparent + golden shine
 ===================================== */
 
 .btn,.btn-outline,.nav-cta,.theme-toggle,.menu-btn,
@@ -88,6 +90,7 @@ isolation:isolate;
 transform-style:preserve-3d;
 will-change:transform;
 -webkit-tap-highlight-color:transparent;
+overflow:hidden;
 }
 
 .btn,.btn-outline,.nav-cta{
@@ -104,9 +107,11 @@ background .35s ease,
 border-color .35s ease,
 box-shadow .35s ease,
 letter-spacing .35s ease,
-filter .35s ease;
+filter .35s ease,
+translate .35s ease;
 }
 
+/* PRIMARY BUTTON */
 .btn{
 background:var(--accent);
 color:#fff;
@@ -117,14 +122,16 @@ box-shadow:
 0 9px 20px rgba(150,102,56,.13);
 }
 
+/* SECONDARY BUTTON - TRANSPARENT */
 .btn-outline{
 padding:16px 22px;
-border:1px solid var(--line);
+border:1px solid var(--accent);
 color:var(--text);
 background:transparent;
 box-shadow:0 4px 0 rgba(80,60,35,.08);
 }
 
+/* NAVIGATION CTA */
 .nav-cta{
 background:var(--accent);
 color:white;
@@ -194,7 +201,7 @@ letter-spacing:1.35px;
 
 .btn-outline:hover{
 color:var(--accent);
-border-color:var(--accent);
+border-color:var(--accent2);
 translate:0 -5px;
 box-shadow:
 0 7px 0 rgba(150,102,56,.09),
@@ -218,23 +225,37 @@ translate:0 -5px;
 box-shadow:0 8px 22px rgba(197,155,101,.35);
 }
 
-/* Shine sweep */
+/* Continuous golden light sweep */
 .button-shine{
 position:absolute;
 top:-80%;
-left:-90%;
+left:-100%;
 width:38%;
 height:260%;
 background:linear-gradient(
 90deg,
-transparent,
-rgba(255,255,255,.4),
-transparent
+transparent 0%,
+rgba(255,255,255,.08) 25%,
+rgba(255,255,255,.48) 50%,
+rgba(255,255,255,.08) 75%,
+transparent 100%
 );
 transform:rotate(25deg);
 pointer-events:none;
 z-index:3;
-animation:shinePass 4.5s ease-in-out infinite;
+animation:shinePass 4.2s ease-in-out infinite;
+}
+
+/* Secondary shine remains soft and transparent */
+.btn-outline .button-shine{
+background:linear-gradient(
+90deg,
+transparent,
+rgba(197,155,101,.08),
+rgba(255,241,207,.55),
+rgba(197,155,101,.08),
+transparent
+);
 }
 
 .btn:hover .button-shine,
@@ -244,12 +265,12 @@ animation:shineHover .75s ease forwards;
 }
 
 @keyframes shinePass{
-0%,35%{left:-90%}
+0%,30%{left:-100%}
 75%,100%{left:150%}
 }
 
 @keyframes shineHover{
-from{left:-90%}
+from{left:-100%}
 to{left:150%}
 }
 
@@ -1475,12 +1496,16 @@ function createParticleBurst(x,y,button){
   }
 }
 
-/* BUTTON INTERACTIONS */
+/* BUTTON INTERACTIONS + AUTOMATIC SHINE */
 document.querySelectorAll(".btn,.btn-outline,.nav-cta,.theme-toggle,.menu-btn,.footer-socials a").forEach(button=>{
-  if(!button.querySelector(".button-shine") && button.matches(".btn,.btn-outline,.nav-cta")){
-    const shine = document.createElement("span");
-    shine.className = "button-shine";
-    button.appendChild(shine);
+
+  if(button.matches(".btn,.btn-outline,.nav-cta")){
+    if(!button.querySelector(".button-shine")){
+      const shine = document.createElement("span");
+      shine.className = "button-shine";
+      shine.setAttribute("aria-hidden","true");
+      button.appendChild(shine);
+    }
   }
 
   button.addEventListener("click",event=>{
