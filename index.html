@@ -976,7 +976,7 @@ flex-direction:column;align-items:flex-start;gap:20px
 .loan-mini strong{font-size:18px}
 }
 
-/* Reduced motion accessibility */
+/* REDUCED MOTION ACCESSIBILITY */
 @media(prefers-reduced-motion:reduce){
 *,*:before,*:after{
 animation:none!important;
@@ -987,10 +987,234 @@ scroll-behavior:auto!important
 .button-particle,.button-flash{display:none}
 .button-shine{display:none}
 }
+
+/* WHY NS CREDIT POPUP */
+.ns-popup-overlay{
+position:fixed;
+inset:0;
+z-index:10000;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+background:rgba(8,9,8,.78);
+backdrop-filter:blur(12px);
+-webkit-backdrop-filter:blur(12px);
+opacity:0;
+visibility:hidden;
+transition:opacity .4s ease,visibility .4s ease;
+}
+.ns-popup-overlay.active{
+opacity:1;
+visibility:visible;
+}
+.ns-popup{
+position:relative;
+width:min(590px,100%);
+max-height:90vh;
+overflow-y:auto;
+padding:42px;
+background:var(--surface);
+border:1px solid var(--accent);
+box-shadow:0 30px 100px rgba(0,0,0,.45);
+transform:translateY(25px) scale(.97);
+transition:transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.ns-popup-overlay.active .ns-popup{
+transform:translateY(0) scale(1);
+}
+.ns-popup:before{
+content:"";
+position:absolute;
+inset:7px;
+border:1px solid var(--line);
+pointer-events:none;
+}
+.ns-popup-close{
+position:absolute;
+top:17px;
+right:19px;
+width:34px;
+height:34px;
+border:1px solid var(--line);
+background:var(--card);
+color:var(--text);
+font-size:20px;
+z-index:2;
+}
+.ns-popup-top{
+position:relative;
+z-index:1;
+text-align:center;
+}
+.ns-popup-mark{
+width:48px;
+height:48px;
+margin:0 auto 19px;
+border:1px solid var(--accent);
+border-radius:50%;
+display:grid;
+place-items:center;
+color:var(--accent);
+font-size:21px;
+}
+.ns-popup-kicker{
+font-size:9px;
+font-weight:800;
+letter-spacing:3px;
+color:var(--accent);
+}
+.ns-popup h2{
+font:600 clamp(32px,6vw,45px)/1.1 'Playfair Display',serif;
+margin:13px 0 10px;
+}
+.ns-popup-subtitle{
+font-size:12px;
+line-height:1.7;
+color:var(--muted);
+}
+.ns-popup-options{
+position:relative;
+z-index:1;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:11px;
+margin:29px 0 23px;
+}
+.ns-popup-option{
+min-height:66px;
+display:flex;
+align-items:center;
+gap:12px;
+padding:13px;
+text-align:left;
+background:var(--card);
+border:1px solid var(--line);
+color:var(--text);
+font-size:11px;
+font-weight:700;
+line-height:1.5;
+transition:.25s ease;
+}
+.ns-popup-option:hover{
+border-color:var(--accent);
+transform:translateY(-2px);
+}
+.ns-popup-option.selected{
+border-color:var(--accent);
+background:rgba(197,155,101,.13);
+box-shadow:inset 0 0 0 1px var(--accent);
+}
+.ns-popup-option .option-icon{
+width:29px;
+height:29px;
+flex-shrink:0;
+display:grid;
+place-items:center;
+border:1px solid var(--line);
+border-radius:50%;
+color:var(--accent);
+font-size:13px;
+}
+.ns-popup-option.selected .option-icon{
+background:var(--accent);
+color:white;
+border-color:var(--accent);
+}
+.ns-popup-continue{
+position:relative;
+z-index:1;
+width:100%;
+padding:17px;
+border:1px solid var(--accent);
+background:var(--accent);
+color:white;
+font-size:10px;
+font-weight:800;
+letter-spacing:1.5px;
+opacity:.45;
+cursor:not-allowed;
+transition:.3s ease;
+}
+.ns-popup-continue.ready{
+opacity:1;
+cursor:pointer;
+}
+.ns-popup-continue.ready:hover{
+background:var(--accent2);
+box-shadow:0 8px 25px rgba(197,155,101,.25);
+}
+.ns-popup-foot{
+position:relative;
+z-index:1;
+margin-top:15px;
+text-align:center;
+font-size:9px;
+color:var(--muted);
+}
+body.popup-open{overflow:hidden}
+@media(max-width:520px){
+.ns-popup{padding:34px 20px 25px}
+.ns-popup-options{grid-template-columns:1fr;gap:9px;margin:23px 0 18px}
+.ns-popup-option{min-height:57px}
+.ns-popup h2{font-size:34px}
+}
 </style>
 </head>
 
 <body>
+
+<!-- WHY NS CREDIT POPUP -->
+<div class="ns-popup-overlay" id="nsPopup" aria-hidden="true">
+  <div class="ns-popup" role="dialog" aria-modal="true" aria-labelledby="nsPopupTitle">
+    <button class="ns-popup-close" id="nsPopupClose" type="button" aria-label="Close popup">×</button>
+
+    <div class="ns-popup-top">
+      <div class="ns-popup-mark">✦</div>
+      <div class="ns-popup-kicker">WELCOME TO NS CREDIT SOLUTIONS</div>
+      <h2 id="nsPopupTitle">WHY NS CREDIT?</h2>
+      <p class="ns-popup-subtitle">What brings you to NS Credit Solutions today?</p>
+    </div>
+
+    <div class="ns-popup-options" id="nsPopupOptions">
+      <button class="ns-popup-option" type="button" data-value="CIBIL Score Improvement">
+        <span class="option-icon">↗</span>
+        <span>Improve my CIBIL score</span>
+      </button>
+
+      <button class="ns-popup-option" type="button" data-value="Written-Off Loan Issue">
+        <span class="option-icon">▤</span>
+        <span>Resolve a Written-Off loan issue</span>
+      </button>
+
+      <button class="ns-popup-option" type="button" data-value="Business Loan">
+        <span class="option-icon">◈</span>
+        <span>Get a Business Loan</span>
+      </button>
+
+      <button class="ns-popup-option" type="button" data-value="Personal / Job Loan">
+        <span class="option-icon">◇</span>
+        <span>Get a Personal / Job Loan</span>
+      </button>
+
+      <button class="ns-popup-option" type="button" data-value="Credit Report Correction">
+        <span class="option-icon">⌁</span>
+        <span>Correct my Credit Report</span>
+      </button>
+
+      <button class="ns-popup-option" type="button" data-value="Explore Loan Options">
+        <span class="option-icon">✦</span>
+        <span>Explore my loan options</span>
+      </button>
+    </div>
+
+    <button class="ns-popup-continue" id="nsPopupContinue" type="button" disabled>
+      CONTINUE ↗
+    </button>
+
+    <p class="ns-popup-foot">Choose an option to continue to your consultation.</p>
+  </div>
+</div>
 
 <iframe id="animationLayer" src="./animation.html" title="NS Credit animated background" style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:0;pointer-events:none"></iframe>
 
@@ -1205,6 +1429,7 @@ scroll-behavior:auto!important
 <div class="issue-item"><b>✦</b> Business credit concerns</div>
 </div>
 </div></section>
+
 <section class="services" id="services"><div class="wrap">
 <div class="section-head reveal">
 <div>
@@ -1234,7 +1459,6 @@ scroll-behavior:auto!important
 <article class="service reveal"><div class="service-icon">✦</div><h3>Franchise Registration</h3><p>Interested in connecting with NS Credit Solutions as a franchise partner? Visit the official registration page to learn more.</p><a class="btn-outline service-btn" href="https://nscreditconsultant.com/franchise-register" target="_blank" rel="noopener noreferrer">FRANCHISE ENQUIRY ↗</a></article>
 </div>
 </div></section>
-
 <section class="about" id="about"><div class="wrap about-grid">
 <div class="about-art reveal">
 <img src="https://nscreditconsultant.com/public/images/header/Indian-man.png" alt="NS Credit Solutions representative">
@@ -1575,6 +1799,99 @@ document.querySelectorAll(".btn,.btn-outline,.nav-cta,.theme-toggle,.menu-btn,.f
     createParticleBurst(x,y,button);
   });
 });
+
+/* WHY NS CREDIT POPUP */
+const nsPopup = document.getElementById("nsPopup");
+const nsPopupClose = document.getElementById("nsPopupClose");
+const nsPopupContinue = document.getElementById("nsPopupContinue");
+const nsPopupOptions = document.querySelectorAll(".ns-popup-option");
+
+let selectedPopupValue = "";
+
+function openNsPopup(){
+  if(sessionStorage.getItem("ns-credit-popup-seen") === "yes")return;
+
+  sessionStorage.setItem("ns-credit-popup-seen","yes");
+  nsPopup.classList.add("active");
+  nsPopup.setAttribute("aria-hidden","false");
+  document.body.classList.add("popup-open");
+}
+
+function closeNsPopup(){
+  nsPopup.classList.remove("active");
+  nsPopup.setAttribute("aria-hidden","true");
+  document.body.classList.remove("popup-open");
+}
+
+nsPopupOptions.forEach(option=>{
+  option.addEventListener("click",()=>{
+    nsPopupOptions.forEach(item=>item.classList.remove("selected"));
+
+    option.classList.add("selected");
+    selectedPopupValue = option.dataset.value;
+
+    nsPopupContinue.disabled = false;
+    nsPopupContinue.classList.add("ready");
+  });
+});
+
+nsPopupContinue.addEventListener("click",()=>{
+  if(!selectedPopupValue)return;
+
+  const issueSelect = document.getElementById("issue");
+
+  const optionMap = {
+    "CIBIL Score Improvement":"Low CIBIL Score",
+    "Written-Off Loan Issue":"Written-Off Loan Issue",
+    "Business Loan":"Business Loan",
+    "Personal / Job Loan":"Personal / Job Loan",
+    "Credit Report Correction":"Incorrect Credit Report Entry",
+    "Explore Loan Options":"Other"
+  };
+
+  const selectedIssue = optionMap[selectedPopupValue];
+
+  let matchingOption = Array.from(issueSelect.options).find(
+    option=>option.value === selectedIssue || option.textContent.trim() === selectedIssue
+  );
+
+  if(!matchingOption){
+    matchingOption = new Option(selectedIssue,selectedIssue);
+    issueSelect.add(matchingOption);
+  }
+
+  issueSelect.value = selectedIssue;
+
+  closeNsPopup();
+
+  document.getElementById("consultation").scrollIntoView({
+    behavior:reducedMotion ? "auto" : "smooth",
+    block:"start"
+  });
+
+  setTimeout(()=>{
+    issueSelect.focus();
+  },700);
+});
+
+nsPopupClose.addEventListener("click",closeNsPopup);
+
+nsPopup.addEventListener("click",event=>{
+  if(event.target === nsPopup){
+    closeNsPopup();
+  }
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key === "Escape" && nsPopup.classList.contains("active")){
+    closeNsPopup();
+  }
+});
+
+/* SHOW POPUP AFTER 3 SECONDS */
+if(sessionStorage.getItem("ns-credit-popup-seen") !== "yes"){
+  setTimeout(openNsPopup,3000);
+}
 
 /* CONSULTATION FORM */
 const consultForm = document.getElementById("consultForm");
