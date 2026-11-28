@@ -77,12 +77,7 @@ letter-spacing:-1.6px
 .copy{font-size:14px;line-height:1.9;color:var(--muted)}
 .gold{color:var(--accent)}
 
-/* =====================================
-   NS CREDIT PREMIUM BUTTON SYSTEM
-   Primary: continuous golden shine
-   Secondary: transparent + golden shine
-===================================== */
-
+/* PREMIUM BUTTON SYSTEM */
 .btn,.btn-outline,.nav-cta,.theme-toggle,.menu-btn,
 .footer-socials a,.whatsapp-float{
 position:relative;
@@ -111,7 +106,6 @@ filter .35s ease,
 translate .35s ease;
 }
 
-/* PRIMARY BUTTON */
 .btn{
 background:var(--accent);
 color:#fff;
@@ -122,7 +116,6 @@ box-shadow:
 0 9px 20px rgba(150,102,56,.13);
 }
 
-/* SECONDARY BUTTON - TRANSPARENT */
 .btn-outline{
 padding:16px 22px;
 border:1px solid var(--accent);
@@ -131,7 +124,6 @@ background:transparent;
 box-shadow:0 4px 0 rgba(80,60,35,.08);
 }
 
-/* NAVIGATION CTA */
 .nav-cta{
 background:var(--accent);
 color:white;
@@ -140,7 +132,6 @@ border:1px solid var(--accent);
 box-shadow:0 4px 0 rgba(68,42,17,.2);
 }
 
-/* Animated golden border */
 .btn:before,.btn-outline:before,.nav-cta:before,
 .theme-toggle:before,.menu-btn:before,.footer-socials a:before{
 content:"";
@@ -187,7 +178,6 @@ initial-value:0deg;
 inherits:false;
 }
 
-/* Hover lift and glow */
 .btn:hover,.nav-cta:hover{
 color:white;
 translate:0 -5px;
@@ -225,7 +215,6 @@ translate:0 -5px;
 box-shadow:0 8px 22px rgba(197,155,101,.35);
 }
 
-/* Continuous golden light sweep */
 .button-shine{
 position:absolute;
 top:-80%;
@@ -246,7 +235,6 @@ z-index:3;
 animation:shinePass 4.2s ease-in-out infinite;
 }
 
-/* Secondary shine remains soft and transparent */
 .btn-outline .button-shine{
 background:linear-gradient(
 90deg,
@@ -274,7 +262,6 @@ from{left:-100%}
 to{left:150%}
 }
 
-/* Ripple */
 .button-ripple{
 position:absolute;
 border-radius:50%;
@@ -286,13 +273,9 @@ animation:rippleEffect .65s ease-out forwards;
 }
 
 @keyframes rippleEffect{
-to{
-transform:scale(4);
-opacity:0
-}
+to{transform:scale(4);opacity:0}
 }
 
-/* Press feedback */
 .btn:active,.btn-outline:active,.nav-cta:active,
 .theme-toggle:active,.menu-btn:active,
 .footer-socials a:active,.whatsapp-float:active{
@@ -300,10 +283,8 @@ scale:.94;
 filter:brightness(.9);
 }
 
-/* Form submit */
 .form-submit{width:100%;margin-top:21px}
 
-/* Theme and menu */
 .theme-toggle,.menu-btn{
 width:41px;height:41px;
 border:1px solid var(--line);
@@ -572,23 +553,99 @@ border:1px solid var(--line);position:relative;overflow:hidden;transition:.35s
 .service:after{
 content:"";position:absolute;width:180px;height:180px;
 border:1px solid var(--line);border-radius:50%;
-right:-100px;bottom:-100px;transition:.4s
+right:-100px;bottom:-100px;transition:.4s;
+pointer-events:none;
 }
 .service:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:var(--shadow)}
 .service:hover:after{transform:scale(1.5);border-color:var(--accent)}
 .service-icon{font-size:26px;color:var(--accent);margin-bottom:28px}
 .service h3{font:600 23px 'Playfair Display',serif;margin-bottom:13px}
 .service p{font-size:12px;line-height:1.8;color:var(--muted)}
-.service a{
-display:inline-block;margin-top:20px;font-size:10px;
-font-weight:800;color:var(--accent);letter-spacing:1px;
-position:relative;width:fit-content
+
+/* PREMIUM SERVICE BUTTONS */
+.service a.service-btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+width:fit-content;
+margin-top:20px;
+padding:12px 15px;
+font-size:9px;
+font-weight:800;
+letter-spacing:1px;
+color:var(--text);
+background:transparent;
+border:1px solid var(--accent);
+box-shadow:0 4px 0 rgba(80,60,35,.08);
+position:relative;
+overflow:hidden;
+isolation:isolate;
+transition:
+color .35s ease,
+background .35s ease,
+box-shadow .35s ease,
+translate .35s ease,
+letter-spacing .35s ease;
 }
-.service a:after,.footer-links a:after{
-content:"";position:absolute;left:0;bottom:-4px;
-width:0;height:1px;background:var(--accent);transition:width .35s
+
+.service a.service-btn:before{
+content:"";
+position:absolute;
+inset:-2px;
+z-index:-2;
+background:conic-gradient(
+from var(--neon-angle,0deg),
+transparent 0deg,
+transparent 55deg,
+var(--accent2) 100deg,
+#fff1cf 125deg,
+var(--accent) 155deg,
+transparent 210deg,
+transparent 360deg
+);
+animation:neonRotate 4s linear infinite;
+pointer-events:none;
 }
-.service a:hover:after,.footer-links a:hover:after{width:100%}
+
+.service a.service-btn:after{
+content:"";
+position:absolute;
+inset:1px;
+z-index:-1;
+background:var(--bg);
+border:0;
+width:auto;
+height:auto;
+left:1px;
+bottom:1px;
+pointer-events:none;
+}
+
+.service a.service-btn:hover{
+color:var(--accent);
+translate:0 -5px;
+box-shadow:
+0 7px 0 rgba(150,102,56,.09),
+0 12px 28px rgba(197,155,101,.2),
+0 0 20px rgba(197,155,101,.13);
+letter-spacing:1.35px;
+}
+
+.service a.service-btn .button-shine{z-index:3}
+
+/* FOOTER LINK UNDERLINE */
+.footer-links a:after{
+content:"";
+position:absolute;
+left:0;
+bottom:-4px;
+width:0;
+height:1px;
+background:var(--accent);
+transition:width .35s;
+}
+.footer-links a:hover:after{width:100%}
 
 /* ABOUT */
 .about{padding:115px 0}
@@ -874,6 +931,7 @@ flex-direction:column;align-items:flex-start;gap:20px
 .feature h3{font-size:18px}
 .service{padding:22px 17px;min-height:250px}
 .service h3{font-size:18px}
+.service a.service-btn{font-size:8px;padding:11px 10px}
 .section-head{display:block}
 .section-head .copy{margin-top:18px}
 .issue-list{gap:8px}
@@ -946,14 +1004,10 @@ scroll-behavior:auto!important
 </a>
 
 <nav class="nav-links" id="navLinks">
-<a href="#home">HOME</a>
-<a href="#about">ABOUT</a>
 <a href="./services.html">SERVICES</a>
-<a href="#loan-readiness">LOAN CHECK</a>
 <a href="#process">PROCESS</a>
-<a href="#results">RESULTS</a>
-<a href="#location">LOCATION</a>
 <a href="#contact">CONTACT</a>
+<a href="#location">LOCATION</a>
 </nav>
 
 <div class="nav-actions">
@@ -1151,7 +1205,6 @@ scroll-behavior:auto!important
 <div class="issue-item"><b>✦</b> Business credit concerns</div>
 </div>
 </div></section>
-
 <section class="services" id="services"><div class="wrap">
 <div class="section-head reveal">
 <div>
@@ -1162,15 +1215,23 @@ scroll-behavior:auto!important
 </div>
 
 <div class="service-grid">
-<article class="service reveal"><div class="service-icon">◈</div><h3>Check Credit Score</h3><p>Understand your credit score and learn more about the factors that can influence your credit profile.</p><a href="https://nscreditconsultant.com/get-credit-score" target="_blank" rel="noopener noreferrer">CHECK CREDIT SCORE ↗</a></article>
-<article class="service reveal"><div class="service-icon">▤</div><h3>Credit Report Analysis</h3><p>Review personal credit report information and understand entries that may need attention.</p><a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">EXPLORE SERVICE ↗</a></article>
-<article class="service reveal"><div class="service-icon">⌁</div><h3>Dispute Resolution</h3><p>Identify potentially inaccurate credit report information and understand the process for raising a dispute.</p><a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">EXPLORE SERVICE ↗</a></article>
-<article class="service reveal"><div class="service-icon">◎</div><h3>CIBIL Score Improvement</h3><p>Get guidance on credit habits, report concerns and practical steps towards improving your credit profile.</p><a href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">EXPLORE SERVICE ↗</a></article>
-<article class="service reveal"><div class="service-icon">◉</div><h3>CIBIL MSME Rank</h3><p>Understand your MSME credit ranking and get insights into business credit information and eligibility factors.</p><a href="#consultation">ENQUIRE NOW ↗</a></article>
-<article class="service reveal"><div class="service-icon">▥</div><h3>Commercial Credit Report</h3><p>Understand commercial credit information to help businesses review their credit position and financial profile.</p><a href="#consultation">ENQUIRE NOW ↗</a></article>
-<article class="service reveal"><div class="service-icon">◇</div><h3>Consumer Individual Report</h3><p>Review personal credit report information and understand the factors that may affect your credit score.</p><a href="#consultation">ENQUIRE NOW ↗</a></article>
-<article class="service reveal"><div class="service-icon">♧</div><h3>Security & Support</h3><p>Dedicated professional assistance with a focus on confidentiality and careful handling of shared information.</p><a href="#consultation">ENQUIRE NOW ↗</a></article>
-<article class="service reveal"><div class="service-icon">✦</div><h3>Franchise Registration</h3><p>Interested in connecting with NS Credit Solutions as a franchise partner? Visit the official registration page to learn more.</p><a href="https://nscreditconsultant.com/franchise-register" target="_blank" rel="noopener noreferrer">FRANCHISE ENQUIRY ↗</a></article>
+<article class="service reveal"><div class="service-icon">◈</div><h3>Check Credit Score</h3><p>Understand your credit score and learn more about the factors that can influence your credit profile.</p><a class="btn-outline service-btn" href="https://nscreditconsultant.com/get-credit-score" target="_blank" rel="noopener noreferrer">CHECK CREDIT SCORE ↗</a></article>
+
+<article class="service reveal"><div class="service-icon">▤</div><h3>Credit Report Analysis</h3><p>Review personal credit report information and understand entries that may need attention.</p><a class="btn-outline service-btn" href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">EXPLORE SERVICE ↗</a></article>
+
+<article class="service reveal"><div class="service-icon">⌁</div><h3>Dispute Resolution</h3><p>Identify potentially inaccurate credit report information and understand the process for raising a dispute.</p><a class="btn-outline service-btn" href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">EXPLORE SERVICE ↗</a></article>
+
+<article class="service reveal"><div class="service-icon">◎</div><h3>CIBIL Score Improvement</h3><p>Get guidance on credit habits, report concerns and practical steps towards improving your credit profile.</p><a class="btn-outline service-btn" href="https://nscreditconsultant.com/service" target="_blank" rel="noopener noreferrer">EXPLORE SERVICE ↗</a></article>
+
+<article class="service reveal"><div class="service-icon">◉</div><h3>CIBIL MSME Rank</h3><p>Understand your MSME credit ranking and get insights into business credit information and eligibility factors.</p><a class="btn-outline service-btn" href="#consultation">ENQUIRE NOW ↗</a></article>
+
+<article class="service reveal"><div class="service-icon">▥</div><h3>Commercial Credit Report</h3><p>Understand commercial credit information to help businesses review their credit position and financial profile.</p><a class="btn-outline service-btn" href="#consultation">ENQUIRE NOW ↗</a></article>
+
+<article class="service reveal"><div class="service-icon">◇</div><h3>Consumer Individual Report</h3><p>Review personal credit report information and understand the factors that may affect your credit score.</p><a class="btn-outline service-btn" href="#consultation">ENQUIRE NOW ↗</a></article>
+
+<article class="service reveal"><div class="service-icon">♧</div><h3>Security & Support</h3><p>Dedicated professional assistance with a focus on confidentiality and careful handling of shared information.</p><a class="btn-outline service-btn" href="#consultation">ENQUIRE NOW ↗</a></article>
+
+<article class="service reveal"><div class="service-icon">✦</div><h3>Franchise Registration</h3><p>Interested in connecting with NS Credit Solutions as a franchise partner? Visit the official registration page to learn more.</p><a class="btn-outline service-btn" href="https://nscreditconsultant.com/franchise-register" target="_blank" rel="noopener noreferrer">FRANCHISE ENQUIRY ↗</a></article>
 </div>
 </div></section>
 
@@ -1230,7 +1291,9 @@ scroll-behavior:auto!important
 </div>
 <div class="review-grid">
 <article class="review reveal"><div class="stars">★★★★★</div><blockquote>“NS CREDIT SOLUTIONS helped me improve my CIBIL score and I got my personal loan approved within weeks. Highly recommended!”</blockquote><div class="review-person"><div class="avatar">R</div><div><strong>Ravi Kumar</strong><small>Published client testimonial</small></div></div></article>
+
 <article class="review reveal"><div class="stars">★★★★★</div><blockquote>“Their highly professional and supportive team explained everything clearly, removing the bad entries on my report quickly and very efficiently.”</blockquote><div class="review-person"><div class="avatar">P</div><div><strong>Pooja Singh</strong><small>Published client testimonial</small></div></div></article>
+
 <article class="review reveal"><div class="stars">★★★★★</div><blockquote>“Excellent service and a transparent process! My frustrating credit issues were resolved surprisingly fast, getting my business loan finally approved.”</blockquote><div class="review-person"><div class="avatar">R</div><div><strong>Rishika Singh</strong><small>Published client testimonial</small></div></div></article>
 </div>
 </div></section>
@@ -1369,10 +1432,6 @@ scroll-behavior:auto!important
 </a>
 
 <script>
-/* =====================================
-   NS CREDIT SOLUTIONS - INTERACTIONS
-===================================== */
-
 const root = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
 const menuBtn = document.getElementById("menuBtn");
