@@ -189,7 +189,9 @@ button{
   align-items:center;
   gap:12px;
 }
-
+<a href="index.html#contact" class="nav-consultation">
+  FREE CONSULTATION <span>↗</span>
+</a>
 .theme-toggle{
   width:39px;
   height:39px;
@@ -212,7 +214,41 @@ button{
 }
 
 /* BUTTONS */
+.nav-consultation {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 19px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #a77b3d, #d0aa70);
+  color: #fff !important;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 18px rgba(167,123,61,.18);
+  transition: all .3s ease;
+}
 
+.nav-consultation:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(167,123,61,.3);
+}
+
+.nav-consultation span {
+  font-size: 15px;
+  transition: transform .3s ease;
+}
+
+.nav-consultation:hover span {
+  transform: translate(3px,-3px);
+}
+
+@media(max-width:800px) {
+  .nav-consultation {
+    display: none;
+  }
+}
 @keyframes gentlePulse{
   0%,100%{
     box-shadow:0 0 0 0 rgba(167,123,61,0);
@@ -1325,10 +1361,13 @@ button{
     </a>
 
     <nav class="nav-links" id="navLinks">
-      <a href="index.html">Home</a>
-      <a href="index.html#about">About</a>
-      <a href="services.html" class="active">Services</a>
-      <a href="index.html#contact">Contact</a>
+     <nav class="nav-links" id="navLinks">
+  <a href="index.html#about">ABOUT</a>
+  <a href="services.html" class="active">SERVICES</a>
+  <a href="index.html#process">PROCESS</a>
+  <a href="index.html#contact">CONTACT</a>
+  <a href="index.html#location">LOCATION</a>
+</nav>
     </nav>
 
     <div class="nav-actions">
